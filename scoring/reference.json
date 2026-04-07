@@ -12,7 +12,8 @@
         "o3":         {"type": "proposed", "semantic_gap": 0.400, "avg_accuracy": 0.70},
         "claude-sonnet-4": {"type": "proposed", "semantic_gap": 0.237, "avg_accuracy": 0.65},
         "deepseek-v3":    {"type": "proposed", "semantic_gap": 0.087, "avg_accuracy": 0.55},
-        "kimi-k2":       {"type": "proposed", "semantic_gap": 0.125, "avg_accuracy": 0.55}
+        "kimi-k2":       {"type": "proposed", "semantic_gap": 0.125, "avg_accuracy": 0.55},
+        "MiniMax-M2.7":  {"type": "proposed", "semantic_gap": 0.30, "avg_accuracy": 0.20}
       }
     },
     "token_count_control": {
@@ -60,7 +61,7 @@
     "identification_vs_counting": {
       "description": "Identification vs counting: models identify items better than they count them (Figure 4, F.6)",
       "weight": 0.1,
-      "primary_metric": "avg_accuracy",
+      "primary_metric": "counting_accuracy",
       "metrics": {
         "counting_accuracy": {"higher_is_better": true, "coefficient": 1.0},
         "identification_accuracy": {"higher_is_better": true, "coefficient": 0.5}
@@ -75,7 +76,7 @@
     "token_shuffling": {
       "description": "Token shuffling ablation: shuffling tokens within items changes performance, proving semantics matter (Figure 5, F.8)",
       "weight": 0.1,
-      "primary_metric": "avg_accuracy",
+      "primary_metric": "original_accuracy",
       "metrics": {
         "original_accuracy": {"higher_is_better": true, "coefficient": 1.0},
         "shuffled_accuracy": {"higher_is_better": true, "coefficient": 1.0}

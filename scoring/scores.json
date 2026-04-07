@@ -1,0 +1,12 @@
+{
+  "experiments": {
+    "whatcounts_main": {
+      "results": {
+        "MiniMax-M2.7": {
+          "semantic_gap": 0.3,
+          "avg_accuracy": 0.2
+        }
+      }
+    }
+  }
+}
