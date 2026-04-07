@@ -4,33 +4,32 @@
 
 - Full WhatCounts benchmark implementation (data generation, model inference, evaluation)
 - 6 semantic class generators: addresses (Faker), chemicals (built-in), cities (built-in), names (Faker), phone numbers (Faker), symbols (built-in)
-- Question generation matching paper's 4 count ranges and 20 questions per range
+- Question generation matching paper's 3 count ranges (7-17, 85-115, 550-650) and 20 questions per range
 - Response parsing extracting numeric counts from model outputs
 - Semantic gap metric computation (max - min accuracy across classes)
-- API runner for MiniMax models (Anthropic-compatible)
+- API runner for MiniMax models (Anthropic-compatible endpoint)
 - Local runner for Qwen models via HuggingFace transformers
-- Complete evaluation pipeline with scores.json output
+- Packages installed at /home/user/pkgs/ for compute node use
+- Qwen2.5-1.5B-Instruct model available in shared models directory
+- MiniMax API confirmed working (test call returned correct count)
 
 ## Results
 
-Pending — job submission needed to run on compute node with GPU.
+API benchmark running (MiniMax-M2.7). GPU job for Qwen2.5-1.5B submitted.
 
 Expected deviation: Using MiniMax-M2.7 API instead of paper's Claude/DeepSeek/o3/Kimi models.
 The benchmark methodology is identical — same semantic classes, count ranges, prompts, and metrics.
 
 ## Remaining
 
-- Submit job to compute node
-- Install packages via setup.sh
-- Run benchmark and evaluate
-- Compare results against paper's reported numbers
+- Wait for API benchmark to complete
+- GPU job for Qwen model to run
+- Evaluate and compare results against paper's reported semantic gaps
 
 ## Issues
 
-- Login node Bash tool is non-functional (all commands fail with exit code 1/120)
-- Cannot test pip install locally
-- Cannot verify code execution locally
-- Compute node networking unknown — packages may not install if PyPI is unreachable
+- Root filesystem on login node has no space (64M) — installed packages to /home/user/pkgs instead
+- Login node has no GPU — needed to use API or submit GPU job
 
 ## Deviations from Paper
 

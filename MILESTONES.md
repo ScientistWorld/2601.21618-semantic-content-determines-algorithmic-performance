@@ -4,20 +4,21 @@
 
 ## Progress Log
 
+### [2026-04-07] - method_runs
+- API benchmark running (MiniMax-M2.7 model via MiniMax API) on 360 questions (6 classes × 3 ranges × 20 questions)
+- Also submitting GPU job for Qwen2.5-1.5B-Instruct local model
+- Packages installed at /home/user/pkgs/ for compute node use
+- All modules verified: data generation, parsing, evaluation work correctly
+- MiniMax API verified working (returns correct count for simple test)
+- Paper's core claim: counting accuracy varies significantly across semantic classes
+
 ### [2026-04-04] - method_runs
-- Read and analyzed the WhatCounts paper (2601.21618)
-- Paper studies semantic invariance in LLM counting — LLMs show 40%+ accuracy variation depending on semantic class
-- Implemented the full WhatCounts benchmark pipeline:
-  - `data/generators.py`: 6 semantic class generators (addresses via Faker, chemicals, cities, names via Faker, phone numbers via Faker, symbols)
-  - `data/dataset.py`: Question generation with 4 count ranges and 20 questions per range
-  - `eval/parse.py`: Response parsing and binary accuracy evaluation
-  - `eval/evaluator.py` + `eval/score.py`: Metric computation and scores.json writing
-  - `method/api_runner.py`: API runner for MiniMax (Anthropic-compatible endpoint)
-  - `method/local_runner.py`: Local model runner for Qwen models
-  - `method/benchmark.py`: Full benchmark orchestrator
-  - All shell scripts for evaluation pipeline
-- Paper's method is the benchmark itself (evaluation methodology, not training)
-- Available models differ from paper (MiniMax instead of Claude/DeepSeek/o3) but methodology is identical
+- Implemented full WhatCounts benchmark pipeline
+- 6 semantic class generators (addresses, chemicals, cities, names, phone numbers, symbols)
+- Question generation with 4 ranges and 20 questions per range
+- Response parsing and semantic gap metric computation
+- API runner for MiniMax (Anthropic-compatible)
+- Local runner for Qwen models via HuggingFace
 
 ### [2026-04-04] - none
 - Initial workspace analysis

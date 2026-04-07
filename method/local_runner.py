@@ -21,6 +21,7 @@ class LocalRunner:
         max_new_tokens: int = 128,
         temperature: float = 0.0,
         batch_size: int = 4,
+        hf_home: str = None,
     ):
         """
         Initialize the local model runner.
@@ -31,22 +32,27 @@ class LocalRunner:
             max_new_tokens: Maximum tokens to generate.
             temperature: Sampling temperature.
             batch_size: Batch size for processing.
+            hf_home: Path to HuggingFace cache directory.
         """
         self.model_path = model_path
         self.max_new_tokens = max_new_tokens
         self.temperature = temperature
         self.batch_size = batch_size
 
+        # Set HF cache path if provided
+        if hf_home:
+            import os
+            os.environ["HF_HOME"] = hf_home
+            os.environ["HF_HUB_ENABLE_HF_TRANSFER"] = "0"
+
         print(f"Loading model from {model_path}...")
         self.tokenizer = AutoTokenizer.from_pretrained(
             model_path,
             trust_remote_code=True,
-            local_files_only=True,
         )
         self.model = AutoModelForCausalLM.from_pretrained(
             model_path,
             trust_remote_code=True,
-            local_files_only=True,
             torch_dtype=torch.float16,
         )
 
@@ -119,11 +125,13 @@ class LocalRunner:
 def create_local_runner(
     model_name: str,
     base_path: str = "/home/user/shared/models",
+    hf_home: str = None,
 ) -> LocalRunner:
     """Factory function to create a local runner for a specific model."""
     model_map = {
         "qwen2.5-1.5b": "Qwen2.5-1.5B-Instruct",
         "qwen3-1.7b": "Qwen3-1.7B",
+        "qwen3-1.7b-instruct": "Qwen3-1.7B",
     }
 
     model_dir = os.path.join(base_path, model_map.get(model_name.lower(), model_name))
@@ -136,4 +144,5 @@ def create_local_runner(
         max_new_tokens=64,
         temperature=0.0,
         batch_size=8,
+        hf_home=hf_home,
     )

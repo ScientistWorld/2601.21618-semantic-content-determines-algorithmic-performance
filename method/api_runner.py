@@ -48,6 +48,8 @@ class APIRunner:
             "messages": [
                 {"role": "user", "content": prompt}
             ],
+            # Disable extended thinking to get direct answers
+            "thinking": {"type": "disabled", "budget_tokens": 1},
         }
 
         if self.temperature > 0:
@@ -66,7 +68,12 @@ class APIRunner:
                 if resp.status_code == 200:
                     return resp.json()
                 elif resp.status_code == 429:
-                    # Rate limited — wait and retry
+                    # Rate limited — longer wait and retry
+                    wait = self.retry_delay * (2 ** attempt)
+                    time.sleep(wait)
+                    continue
+                elif resp.status_code == 500:
+                    # Server error — retry
                     time.sleep(self.retry_delay * (attempt + 1))
                     continue
                 else:
@@ -80,36 +87,36 @@ class APIRunner:
         return {"error": "Max retries exceeded"}
 
     def _extract_text(self, response: Dict[str, Any]) -> str:
-        """Extract the text content from an API response."""
+        """Extract the text content from an API response.
+
+        Prioritizes text blocks, falls back to thinking blocks if no text available.
+        """
         if "error" in response:
             return f"ERROR: {response['error']}"
 
         content = response.get("content", [])
-        if not content:
-            # Try to get raw content
-            if "type" in response and response["type"] == "message":
-                parts = []
-                for block in response.get("content", []):
-                    if isinstance(block, dict):
-                        if block.get("type") == "text":
-                            parts.append(block.get("text", ""))
-                        elif block.get("type") == "thinking":
-                            # Include thinking content for debugging
-                            thinking = block.get("thinking", "")
-                            # Extract numbers from thinking
-                            parts.append(f"[thinking: {thinking[:200]}...]")
-                return " ".join(parts) if parts else ""
-
         texts = []
+        thinking_texts = []
+
         for block in content:
             if isinstance(block, dict):
                 if block.get("type") == "text":
-                    texts.append(block.get("text", ""))
+                    text = block.get("text", "").strip()
+                    if text:
+                        texts.append(text)
                 elif block.get("type") == "thinking":
-                    thinking = block.get("thinking", "")
-                    texts.append(f"[thinking: {thinking[:200]}...]")
+                    thinking = block.get("thinking", "").strip()
+                    if thinking:
+                        thinking_texts.append(thinking)
 
-        return " ".join(texts) if texts else ""
+        # Return text content if available, otherwise fall back to thinking
+        if texts:
+            return " ".join(texts)
+        elif thinking_texts:
+            # When thinking mode produces no text, join thinking content
+            return " ".join(thinking_texts)
+
+        return ""
 
     def run(self, prompts: List[str], batch_size: int = 10) -> List[str]:
         """
@@ -130,6 +137,10 @@ class APIRunner:
             resp = self._make_request(prompt)
             text = self._extract_text(resp)
             responses.append(text)
+
+            # Small delay between requests to avoid rate limiting
+            if i < len(prompts) - 1:
+                time.sleep(0.5)
 
         return responses
 
@@ -155,8 +166,9 @@ def create_api_runner(
         "claude-sonnet-4": {"temperature": 0.0, "top_p": 1.0, "max_tokens": 64000},
         "deepseek-v3": {"temperature": 0.6, "top_p": 0.95, "max_tokens": 128000},
         "kimi-k2": {"temperature": 0.6, "top_p": 1.0, "max_tokens": 16000},
-        # MiniMax fallback
+        # MiniMax settings (uses thinking disabled)
         "MiniMax-M2.7": {"temperature": 0.0, "top_p": 1.0, "max_tokens": 512},
+        "MiniMax-M2.7-highspeed": {"temperature": 0.0, "top_p": 1.0, "max_tokens": 256},
         "MiniMax-M2.7-32K": {"temperature": 0.0, "top_p": 1.0, "max_tokens": 512},
     }
 

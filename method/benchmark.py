@@ -82,7 +82,12 @@ def run_benchmark(
         responses = runner.run(prompts, batch_size=1)
     elif model_type == "local":
         from method.local_runner import create_local_runner
-        runner = create_local_runner(model_name, base_path=local_model_path or "/home/user/shared/models")
+        hf_home = os.environ.get("HF_HOME", "/home/user/shared/models/hf_cache")
+        runner = create_local_runner(
+            model_name,
+            base_path=local_model_path or "/home/user/shared/models",
+            hf_home=hf_home,
+        )
         responses = runner.run(prompts, batch_size=8)
     else:
         raise ValueError(f"Unknown model_type: {model_type}")
