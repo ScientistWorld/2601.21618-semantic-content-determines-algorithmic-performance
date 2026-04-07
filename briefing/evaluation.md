@@ -1,15 +1,59 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+### Primary Metric: Counting Accuracy
+- Binary correctness: model output must exactly match the ground-truth count
+- Computed per semantic class and per count range
+- Accuracy(m, e) = (# correct responses) / (# total questions) for model m on semantic class e
+
+### Primary Metric: Semantic Gap (Δsem)
+- Δsem(m) = max_e Accuracy(m, e) - min_e Accuracy(m, e)
+- Measures sensitivity to semantic content: a higher semantic gap indicates greater dependence on what is being counted
+- An ideal algorithm would have Δsem ≈ 0
+
+### Secondary Metrics
+- Per-class accuracy breakdown across count ranges: (7-17), (85-115), (550-650)
+- Wrapping accuracy: ability to identify items (return list with XML tags)
+- Token-shuffled accuracy: counting after shuffling tokens within items
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+The paper evaluates four frontier models and reports the following Semantic Gap (Δsem) values:
+- o3: ~40% (highest gap, best overall accuracy)
+- Claude Sonnet 4: ~24%
+- Kimi K2: ~13%
+- DeepSeek V3: ~13%
+
+These are targets for the semantic gap metric. Lower Δsem is better for robustness, but the paper shows better models tend to have higher gaps — meaning this is a fundamental limitation of current LLMs.
+
+For counting accuracy within each class, models range from ~20% to ~90% accuracy depending on the class and count range.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+### Data Generation
+For each semantic class (addresses, chemicals, cities, names, phone numbers, symbols):
+1. Sample 20 different questions per count range
+2. Use 4 count ranges: (7-17), (85-115), (550-650)
+3. Use pipe (|) as separator between items
+4. All lists contain unique items with no duplicates or distractors
+5. Use seed 42 for reproducibility
+
+### Prompt Format
+```
+{items separated by |}
+How many {field_name} are above?
+```
+
+### Scoring
+- Parse the model's numeric response from the output
+- Compare against ground-truth count
+- Binary: correct (1) or incorrect (0)
+- Aggregate by semantic class and overall
+
+### Ablation Variants
+1. Token-count control: fix token count rather than item count
+2. Explicit separator: add "separated by '|'" to the prompt
+3. XML wrapping: wrap each item in XML tags
+4. Token shuffling: shuffle tokens within each item
+5. Wrapping task: return list with items in XML tags (identification task)

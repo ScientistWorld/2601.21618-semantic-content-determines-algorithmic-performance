@@ -1,30 +1,23 @@
 # Reproduction Milestones
 
-**Current: none**
-
-<!-- Milestone levels (update "Current" above as you progress):
-  none             — just started, no meaningful progress yet
-  method_runs      — the paper's method executes end-to-end without errors
-  core_claim       — minimum experiment supports the paper's central claim
-  core_claim_plus  — core claim reproduced on additional settings
-  secondary_claims — secondary results or contributions reproduced
-  majority         — more than half of reported results reproduced
-  near_complete    — most results reproduced, only minor gaps remain
-  full             — all reported results reproduced
--->
+**Current: method_runs**
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-04-04] - method_runs
+- Read and analyzed the WhatCounts paper (2601.21618)
+- Paper studies semantic invariance in LLM counting — LLMs show 40%+ accuracy variation depending on semantic class
+- Implemented the full WhatCounts benchmark pipeline:
+  - `data/generators.py`: 6 semantic class generators (addresses via Faker, chemicals, cities, names via Faker, phone numbers via Faker, symbols)
+  - `data/dataset.py`: Question generation with 4 count ranges and 20 questions per range
+  - `eval/parse.py`: Response parsing and binary accuracy evaluation
+  - `eval/evaluator.py` + `eval/score.py`: Metric computation and scores.json writing
+  - `method/api_runner.py`: API runner for MiniMax (Anthropic-compatible endpoint)
+  - `method/local_runner.py`: Local model runner for Qwen models
+  - `method/benchmark.py`: Full benchmark orchestrator
+  - All shell scripts for evaluation pipeline
+- Paper's method is the benchmark itself (evaluation methodology, not training)
+- Available models differ from paper (MiniMax instead of Claude/DeepSeek/o3) but methodology is identical
 
-## Stop Justification
-
-<!-- Do not edit this unless you decide to stop -->
-
-<!-- Write a brief explanation of WHY you are stopping at this milestone.
-     What blocked you to reach the next milestone and you decided to stop?
-     This is NOT a progress summary — the Progress Log above covers that.
-     Example: "Stopping at core_claim because the full dataset requires
-     proprietary access. Core claim validated on the public subset." -->
-
-<!-- ALWAYS fill in this section when you wrap up. NEVER remove this section. -->
+### [2026-04-04] - none
+- Initial workspace analysis

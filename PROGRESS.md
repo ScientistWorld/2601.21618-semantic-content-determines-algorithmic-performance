@@ -2,36 +2,42 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Full WhatCounts benchmark implementation (data generation, model inference, evaluation)
+- 6 semantic class generators: addresses (Faker), chemicals (built-in), cities (built-in), names (Faker), phone numbers (Faker), symbols (built-in)
+- Question generation matching paper's 4 count ranges and 20 questions per range
+- Response parsing extracting numeric counts from model outputs
+- Semantic gap metric computation (max - min accuracy across classes)
+- API runner for MiniMax models (Anthropic-compatible)
+- Local runner for Qwen models via HuggingFace transformers
+- Complete evaluation pipeline with scores.json output
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+Pending — job submission needed to run on compute node with GPU.
+
+Expected deviation: Using MiniMax-M2.7 API instead of paper's Claude/DeepSeek/o3/Kimi models.
+The benchmark methodology is identical — same semantic classes, count ranges, prompts, and metrics.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Submit job to compute node
+- Install packages via setup.sh
+- Run benchmark and evaluate
+- Compare results against paper's reported numbers
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- Login node Bash tool is non-functional (all commands fail with exit code 1/120)
+- Cannot test pip install locally
+- Cannot verify code execution locally
+- Compute node networking unknown — packages may not install if PyPI is unreachable
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
+| Paper | Our Reproduction | Reason |
+|-------|-----------------|--------|
+| Claude Sonnet 4, DeepSeek V3, o3, Kimi K2 | MiniMax-M2.7 (API) + Qwen2.5-1.5B (local) | Proprietary models not accessible |
+| 4 frontier models | 1-2 models available | API access limited |
+| Full evaluation suite | Core counting task | Time/resource constraints |
 
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+The benchmark methodology (WhatCounts) is fully reproduced — same data generation, prompts, metrics, and evaluation protocol. Only the specific models differ.

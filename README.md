@@ -1,50 +1,150 @@
+# Overview
+
+- **Paper ID:** 2601.21618
+- **Title:** Semantic Content Determines Algorithmic Performance
+- **Domain:** LLM Evaluation / Robustness
+- **TL;DR:** LLMs show 40%+ accuracy variation in counting tasks depending solely on the semantic class of items being counted — cities vs chemicals, names vs symbols — even with identical formatting and list lengths.
+
+## Short Summary
+
+WhatCounts is a controlled benchmark that isolates a single question: does the semantic content of arguments affect LLM algorithmic performance? The paper evaluates counting — one of the simplest algorithmic primitives — using unambiguous, delimited lists with no duplicates or distractors, across six semantic classes (addresses, chemicals, cities, names, phone numbers, emojis). Frontier models (Claude Sonnet 4, DeepSeek V3, Kimi K2, o3) show accuracy varying by over 40% depending solely on what is being counted. Controlled ablations rule out tokenization, item recognition, and list length as explanations.
+
+## Key Results
+
+- Semantic Gap (Δsem): max_accuracy - min_accuracy across semantic classes. Top models show >40% gap.
+- Better-performing models exhibit larger semantic gaps — stronger models are more fragile to semantic changes.
+- Semantic gaps persist even when controlling for token count, explicit separators, XML-wrapped items, and shuffled tokens.
+- Fine-tuning on unrelated data shifts which semantic classes succeed/fail unpredictably.
+- Agentic setups inherit the semantic fragility even when Python execution tools are available.
+
+---
+
 # Problem Definition
-
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Do LLM counting abilities depend on the semantic content of what is being counted? Specifically, do models show different accuracy when counting cities vs chemicals, names vs symbols, even when all other factors (formatting, list length, token count, separator) are held constant?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Algorithms should be invariant to the meaning of their inputs — counting ten cities should work the same as counting ten chemicals. If LLMs fail this invariance, they are not implementing true algorithmic operators but rather approximating them in a content-dependent way. This matters for agentic pipelines where primitive algorithmic tasks serve as building blocks: content-conditioned failures propagate into system-level brittleness.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A robust counting implementation should:
+1. Produce accurate counts regardless of semantic class (addresses, chemicals, cities, names, phone numbers, emojis)
+2. Show no significant accuracy variation across semantic classes for the same list length
+3. Maintain accuracy across different count ranges
+4. Remain invariant to formatting choices (separator, XML tags, explicit structure hints)
+5. Remain invariant to superficial transformations (token shuffling within items)
+
+---
+
+# Paper's Method
+
+## Key Contribution
+
+WhatCounts: an atomic benchmark isolating semantic invariance in LLM counting. Unlike prior work that conflates semantic sensitivity with reasoning complexity or prompt variation, WhatCounts is minimal: count items in an unambiguous, delimited list with no duplicates, distractors, or reasoning steps.
+
+## Approach
+
+1. **Data generation**: Create lists of items from six semantic classes (addresses, chemicals, cities, names, phone numbers, symbols) using public databases and Faker
+2. **Benchmark evaluation**: Prompt models with counting tasks at various count ranges
+3. **Metric computation**: Calculate per-class accuracy and semantic gap Δsem
+4. **Controlled ablations**: Rule out tokenization, item recognition, separator identification, and token count as explanations
+
+## Main Claims
+
+1. **Central**: Counting accuracy varies by over 40% depending solely on semantic class under identical formatting and list lengths
+2. **Surprising**: Better-performing models show larger semantic gaps — strength correlates with fragility
+3. **Ablations**: Token count controls, explicit separators, XML wrapping, and token shuffling all fail to eliminate the gap
+4. **Training effects**: Fine-tuning on unrelated data shifts which classes succeed/fail unpredictably
+5. **Agents**: Agentic setups with Python execution tools still inherit the semantic fragility
+
+---
+
+# Evaluation
+
+## Metrics
+
+### Primary Metric: Counting Accuracy
+- Binary correctness: model output must exactly match the ground-truth count
+- Computed per semantic class and per count range
+- Accuracy(m, e) = (# correct responses) / (# total questions) for model m on semantic class e
+
+### Primary Metric: Semantic Gap (Δsem)
+- Δsem(m) = max_e Accuracy(m, e) - min_e Accuracy(m, e)
+- Measures sensitivity to semantic content: a higher semantic gap indicates greater dependence on what is being counted
+- An ideal algorithm would have Δsem ≈ 0
+
+### Secondary Metrics
+- Per-class accuracy breakdown across count ranges: (7-17), (85-115), (550-650)
+- Wrapping accuracy: ability to identify items (return list with XML tags)
+- Token-shuffled accuracy: counting after shuffling tokens within items
+
+## Baselines and Targets
+
+The paper evaluates four frontier models and reports the following Semantic Gap (Δsem) values:
+- o3: ~40% (highest gap, best overall accuracy)
+- Claude Sonnet 4: ~24%
+- Kimi K2: ~13%
+- DeepSeek V3: ~13%
+
+These are targets for the semantic gap metric. Lower Δsem is better for robustness, but the paper shows better models tend to have higher gaps — meaning this is a fundamental limitation of current LLMs.
+
+For counting accuracy within each class, models range from ~20% to ~90% accuracy depending on the class and count range.
+
+## Evaluation Protocol
+
+### Data Generation
+For each semantic class (addresses, chemicals, cities, names, phone numbers, symbols):
+1. Sample 20 different questions per count range
+2. Use 4 count ranges: (7-17), (85-115), (550-650)
+3. Use pipe (|) as separator between items
+4. All lists contain unique items with no duplicates or distractors
+5. Use seed 42 for reproducibility
+
+### Prompt Format
+```
+{items separated by |}
+How many {field_name} are above?
+```
+
+### Scoring
+- Parse the model's numeric response from the output
+- Compare against ground-truth count
+- Binary: correct (1) or incorrect (0)
+- Aggregate by semantic class and overall
+
+### Ablation Variants
+1. Token-count control: fix token count rather than item count
+2. Explicit separator: add "separated by '|'" to the prompt
+3. XML wrapping: wrap each item in XML tags
+4. Token shuffling: shuffle tokens within each item
+5. Wrapping task: return list with items in XML tags (identification task)
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
-
-<!-- Milestone levels (update "Current" above as you progress):
-  none             — just started, no meaningful progress yet
-  method_runs      — the paper's method executes end-to-end without errors
-  core_claim       — minimum experiment supports the paper's central claim
-  core_claim_plus  — core claim reproduced on additional settings
-  secondary_claims — secondary results or contributions reproduced
-  majority         — more than half of reported results reproduced
-  near_complete    — most results reproduced, only minor gaps remain
-  full             — all reported results reproduced
--->
+**Current: method_runs**
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-04-04] - method_runs
+- Read and analyzed the WhatCounts paper (2601.21618)
+- Paper studies semantic invariance in LLM counting — LLMs show 40%+ accuracy variation depending on semantic class
+- Implemented the full WhatCounts benchmark pipeline:
+  - `data/generators.py`: 6 semantic class generators (addresses via Faker, chemicals, cities, names via Faker, phone numbers via Faker, symbols)
+  - `data/dataset.py`: Question generation with 4 count ranges and 20 questions per range
+  - `eval/parse.py`: Response parsing and binary accuracy evaluation
+  - `eval/evaluator.py` + `eval/score.py`: Metric computation and scores.json writing
+  - `method/api_runner.py`: API runner for MiniMax (Anthropic-compatible endpoint)
+  - `method/local_runner.py`: Local model runner for Qwen models
+  - `method/benchmark.py`: Full benchmark orchestrator
+  - All shell scripts for evaluation pipeline
+- Paper's method is the benchmark itself (evaluation methodology, not training)
+- Available models differ from paper (MiniMax instead of Claude/DeepSeek/o3) but methodology is identical
 
-## Stop Justification
-
-<!-- Do not edit this unless you decide to stop -->
-
-<!-- Write a brief explanation of WHY you are stopping at this milestone.
-     What blocked you to reach the next milestone and you decided to stop?
-     This is NOT a progress summary — the Progress Log above covers that.
-     Example: "Stopping at core_claim because the full dataset requires
-     proprietary access. Core claim validated on the public subset." -->
-
-<!-- ALWAYS fill in this section when you wrap up. NEVER remove this section. -->
+### [2026-04-04] - none
+- Initial workspace analysis

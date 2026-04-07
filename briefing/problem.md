@@ -1,17 +1,18 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Do LLM counting abilities depend on the semantic content of what is being counted? Specifically, do models show different accuracy when counting cities vs chemicals, names vs symbols, even when all other factors (formatting, list length, token count, separator) are held constant?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Algorithms should be invariant to the meaning of their inputs — counting ten cities should work the same as counting ten chemicals. If LLMs fail this invariance, they are not implementing true algorithmic operators but rather approximating them in a content-dependent way. This matters for agentic pipelines where primitive algorithmic tasks serve as building blocks: content-conditioned failures propagate into system-level brittleness.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A robust counting implementation should:
+1. Produce accurate counts regardless of semantic class (addresses, chemicals, cities, names, phone numbers, emojis)
+2. Show no significant accuracy variation across semantic classes for the same list length
+3. Maintain accuracy across different count ranges
+4. Remain invariant to formatting choices (separator, XML tags, explicit structure hints)
+5. Remain invariant to superficial transformations (token shuffling within items)
