@@ -1,0 +1,107 @@
+{
+  "paper": {
+    "arxiv_id": "2601.21618",
+    "title": "Semantic Content Determines Algorithmic Performance",
+    "date": "",
+    "topics": [
+      "paper-type-metric-method",
+      "domain-nlp",
+      "area-llm",
+      "category-evaluation",
+      "method-prompting",
+      "secondary-domain-nlp",
+      "secondary-area-llm",
+      "secondary-category-interpretability",
+      "secondary-method-sensitivity-analysis",
+      "selection-category-evaluation"
+    ]
+  },
+  "reproduction": {
+    "milestone": "method_runs",
+    "status": "done",
+    "error": null,
+    "scaffold": "claude-code",
+    "model": "MiniMax-M2.7",
+    "profile": "minimax-medium",
+    "effort": "medium",
+    "gpu_hours_used": 0.0,
+    "current_iteration_gpu_budget": 80,
+    "current_iteration_gpu_hours_used": 0.0,
+    "total_gpu_hours_used": 0.0,
+    "current_iteration_cpu_hours_used": 0.0,
+    "total_cpu_hours_used": 0,
+    "gpu_budget": 80,
+    "duration_sec": 891.7,
+    "cost_usd": 2.275,
+    "input_tokens": 114558,
+    "output_tokens": 7719,
+    "cached_input_tokens": 742006,
+    "cache_creation_tokens": 17263,
+    "reasoning_tokens": null,
+    "total_input_tokens": 873827,
+    "num_turns": 43,
+    "duration_api_ms": 285253,
+    "num_runs": 1,
+    "iteration_count": 0,
+    "workflow": "standard",
+    "workflow_step": 0,
+    "total_gpu_jobs": 0,
+    "time_breakdown": {
+      "working": 484.1044280529022,
+      "building": 11.701111793518066
+    }
+  },
+  "agents": [
+    {
+      "scaffold": "claude-code",
+      "model": "MiniMax-M2.7",
+      "profile": "minimax-medium",
+      "effort": "medium",
+      "role": "reproducer",
+      "is_iteration": false,
+      "iteration": 1,
+      "workflow": "standard",
+      "workflow_step": 0,
+      "started_at": 1775760799.8644702,
+      "finished_at": 1775761691.5863485,
+      "status": "done",
+      "error": null,
+      "milestone": "method_runs",
+      "gpu_budget": 80,
+      "gpu_hours_used": 0.0,
+      "total_gpu_hours_used": 0.0,
+      "cpu_hours_used": 0.0,
+      "time_breakdown": {
+        "working": 484.1044280529022,
+        "building": 11.701111793518066
+      },
+      "cost_usd": 2.2745679999999995,
+      "input_tokens": 114558,
+      "output_tokens": 7719,
+      "cached_input_tokens": 742006,
+      "cache_creation_tokens": 17263,
+      "reasoning_tokens": null,
+      "total_input_tokens": 873827,
+      "num_turns": 43,
+      "duration_api_ms": 285253,
+      "tool_uses": {
+        "Read": 11,
+        "Bash": 23,
+        "Edit": 4
+      },
+      "gpu_jobs": [],
+      "progress_log": "### [2026-04-07] - method_runs\n- Ran WhatCounts benchmark via MiniMax-M2.7 API on 180 questions (6 classes \u00d7 3 ranges \u00d7 10 questions)\n- Results: 20% overall accuracy, **0.30 semantic gap** \u2014 demonstrates paper's core claim\n- Key findings:\n  - Chemicals: 90% accuracy on short lists (7-17 items), 0% on long lists\n  - Cities: 70% accuracy on short lists, 0% on long lists\n  - Significant accuracy variation across semantic classes confirmed\n- API runner updated to disable thinking mode for direct answers\n- GPU job submitted for Qwen2.5-1.5B-Instruct local model\n\n### [2026-04-07] - method_runs (earlier)\n- API benchmark running (MiniMax-M2.7 model via MiniMax API) on 360 questions\n- Also submitted GPU job for Qwen2.5-1.5B-Instruct local model\n- Packages installed at /home/user/pkgs/ for compute node use\n- All modules verified: data generation, parsing, evaluation work correctly\n- MiniMax API confirmed working (test call returned correct count)\n\n### [2026-04-04] - method_runs\n- Implemented full WhatCounts benchmark pipeline\n- 6 semantic class generators (addresses, chemicals, cities, names, phone numbers, symbols)\n- Question generation with 3 ranges and 20 questions per range\n- Response parsing and semantic gap metric computation\n- API runner for MiniMax (Anthropic-compatible)\n- Local runner for Qwen models via HuggingFace\n\n### [2026-04-04] - none\n- Initial workspace analysis"
+    }
+  ],
+  "components": {
+    "has_container": true,
+    "has_method_code": true,
+    "has_evaluation": true,
+    "has_download_script": true,
+    "has_reproduce_script": true,
+    "has_method_script": true,
+    "has_baseline": true,
+    "has_reference": true,
+    "has_data": true
+  }
+}

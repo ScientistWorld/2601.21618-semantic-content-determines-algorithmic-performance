@@ -16,7 +16,7 @@
 # Putting pip install in %post is the #1 cause of build failures.
 
 Bootstrap: docker
-From: nvidia/cuda:12.1.0-runtime-ubuntu22.04
+From: nvcr.io/nvidia/cuda:12.4.1-runtime-ubuntu22.04
 
 %post
     apt-get update && apt-get install -y --no-install-recommends \
