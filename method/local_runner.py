@@ -48,11 +48,11 @@ class LocalRunner:
         print(f"Loading model from {model_path}...")
         self.tokenizer = AutoTokenizer.from_pretrained(
             model_path,
-            local_files_only=True,
+            local_files_only=False,
         )
         self.model = AutoModelForCausalLM.from_pretrained(
             model_path,
-            local_files_only=True,
+            local_files_only=False,
             torch_dtype=torch.float16,
         )
 

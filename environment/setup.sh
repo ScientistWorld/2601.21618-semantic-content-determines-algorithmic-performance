@@ -11,9 +11,14 @@
 
 set -e
 
+# Install to /home/user/pkgs for maximum compatibility
+PKGS_DIR="/home/user/pkgs"
+mkdir -p "$PKGS_DIR"
+
 # Try uv pip install first (preferred, faster)
 if command -v uv 2>/dev/null; then
-    uv pip install --system \
+    echo "Installing packages via uv pip..."
+    uv pip install --system --target "$PKGS_DIR" \
         torch \
         transformers \
         accelerate \
@@ -21,20 +26,22 @@ if command -v uv 2>/dev/null; then
         openpyxl \
         tqdm \
         requests \
-        2>&1 | tail -5 && echo "Packages installed via uv" && exit 0
+        2>&1 | tail -10
+    echo "Packages installed via uv"
+else
+    # Fallback: pip install
+    echo "uv not available, trying pip..."
+    pip3 install --target "$PKGS_DIR" \
+        torch \
+        transformers \
+        accelerate \
+        faker \
+        openpyxl \
+        tqdm \
+        requests \
+        2>&1 | tail -10
+    echo "Packages installed via pip"
 fi
 
-# Fallback: pip install with target directory
-echo "uv not available, trying pip..."
-pip3 install --target=/home/user/pkgs \
-    torch \
-    transformers \
-    accelerate \
-    faker \
-    openpyxl \
-    tqdm \
-    requests \
-    2>&1 | tail -10 && echo "Packages installed via pip"
-
 # Verify
-python3 -c "import torch, transformers, faker, requests; print('All packages OK')" 2>/dev/null && echo "Verification passed" || echo "Verification failed - packages may not be on PYTHONPATH"
+python3 -c "import torch, transformers, faker, requests; print('torch:', torch.__version__, '| CUDA:', torch.cuda.is_available())" 2>/dev/null && echo "Verification passed" || echo "Warning: packages may not be on PYTHONPATH - check pkgs directory"
