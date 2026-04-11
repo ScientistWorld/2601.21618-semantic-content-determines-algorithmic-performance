@@ -7,7 +7,9 @@ checkpoints/
 *.bin
 
 # Data — reproduced via scripts/download.sh, not tracked
+# But source files (*.py) are tracked
 data/
+!data/*.py
 
 # Container artifacts (multi-GB)
 environment/container.sif
