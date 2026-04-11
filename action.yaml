@@ -1,6 +1,8 @@
-# End-of-turn action file.
-action: submit
+# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends. Sleeping blocks the entire pipeline.
+action: pending
 gpus: 1
 test: false
-milestone: method_runs
-notes: "WhatCounts GPU job: run Qwen2.5-1.5B on WhatCounts benchmark. Packages at /home/user/pkgs, model at /home/user/shared/models/Qwen2.5-1.5B-Instruct. Previous API run showed 0.3 semantic gap - demonstrating core claim."
+milestone: none
+notes: ""
