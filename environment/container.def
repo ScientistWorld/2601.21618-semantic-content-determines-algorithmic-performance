@@ -28,9 +28,6 @@ From: nvcr.io/nvidia/cuda:12.4.1-runtime-ubuntu22.04
     mkdir -p /home/user/data
     chmod 755 /home/user
 
-    # Install uv for fast package installation
-    pip install --break-system-packages uv 2>/dev/null || pip install uv 2>/dev/null || true
-
 %environment
     export HOME=/home/user
     export PYTHONUNBUFFERED=1
