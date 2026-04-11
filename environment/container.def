@@ -28,50 +28,12 @@ From: nvcr.io/nvidia/cuda:12.4.1-runtime-ubuntu22.04
     mkdir -p /home/user/data
     chmod 755 /home/user
 
-
-    # --- Merged from setup.sh ---
+    # Install uv for fast package installation
     pip install --break-system-packages uv 2>/dev/null || pip install uv 2>/dev/null || true
-    export UV_SYSTEM_PYTHON=1 UV_BREAK_SYSTEM_PACKAGES=1
-    # Install Python packages into the container overlay.
-    #
-    # This script is run by the system on the compute node (which has internet)
-    # inside the container with a persistent overlay. Changes persist across
-    # job submissions without rebuilding the container.
-    #
-    # All pip installs go here — NOT in container.def.
-    # Use: uv pip install --system <packages>
-    # Do NOT create a virtual environment.
-    
-    set -e
-    
-    # Try uv pip install first (preferred, faster)
-    if command -v uv 2>/dev/null; then
-        uv pip install --system \
-            torch \
-            transformers \
-            accelerate \
-            faker \
-            openpyxl \
-            tqdm \
-            requests \
-            2>&1 | tail -5 && echo "Packages installed via uv" && exit 0
-    fi
-    
-    # Fallback: uv pip install with target directory
-    echo "uv not available, trying pip..."
-    uv pip install --target=/home/user/pkgs \
-        torch \
-        transformers \
-        accelerate \
-        faker \
-        openpyxl \
-        tqdm \
-        requests \
-        2>&1 | tail -10 && echo "Packages installed via pip"
-    
-    # Verify
-    python3 -c "import torch, transformers, faker, requests; print('All packages OK')" 2>/dev/null && echo "Verification passed" || echo "Verification failed - packages may not be on PYTHONPATH"
 
 %environment
     export HOME=/home/user
     export PYTHONUNBUFFERED=1
+    export PYTHONPATH="/home/user/pkgs:$PYTHONPATH"
+    export HF_HOME="/home/user/shared/models/hf_cache"
+    export HF_HUB_ENABLE_HF_TRANSFER=0

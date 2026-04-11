@@ -54,7 +54,7 @@ for m in Qwen2.5-1.5B-Instruct Qwen3-1.7B; do
 done
 echo ""
 
-# Detect GPU availability
+# Detect GPU availability and choose model
 MODEL_TYPE="local"
 MODEL_NAME="qwen2.5-1.5b"
 
@@ -63,7 +63,7 @@ if python3 -c "import torch; assert torch.cuda.is_available()" 2>/dev/null; then
     echo "Using: $MODEL_TYPE / $MODEL_NAME"
 else
     echo "WARNING: No GPU detected via torch.cuda.is_available()"
-    echo "Attempting local model anyway (may be slow on CPU)..."
+    echo "Attempting local model anyway..."
 fi
 echo ""
 
@@ -82,15 +82,7 @@ python3 -m method.benchmark \
     --model-name "$MODEL_NAME" \
     --questions-per-range 20 \
     --seed 42 \
-    --output-dir method 2>&1 || {
-    echo "Benchmark failed. Trying MiniMax API as fallback..."
-    python3 -m method.benchmark \
-        --model-type api \
-        --model-name MiniMax-M2.7 \
-        --questions-per-range 10 \
-        --seed 42 \
-        --output-dir method 2>&1
-}
+    --output-dir method 2>&1
 
 echo ""
 echo "========================================"
