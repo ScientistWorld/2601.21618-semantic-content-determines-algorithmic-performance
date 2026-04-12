@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Running Qwen2.5-1.5B-Instruct on GPU for clean WhatCounts evaluation. Fixed address generator (was producing multiline addresses), updated container.def, and verified local runner."
+notes: "Fixed container.def by removing pip install uv from %post (was causing build failure). GPU job for Qwen2.5-1.5B-Instruct."
