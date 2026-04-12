@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Fixed container.def by removing pip install uv from %post (was causing build failure). GPU job for Qwen2.5-1.5B-Instruct."
+notes: "GPU job: Qwen2.5-1.5B-Instruct on WhatCounts (180 questions, 6 classes). Packages pre-installed at /home/user/pkgs."
