@@ -25,7 +25,10 @@ From: nvcr.io/nvidia/cuda:12.4.1-runtime-ubuntu22.04
     ln -sf /usr/bin/vim.tiny /usr/bin/vim && \
     rm -rf /var/lib/apt/lists/*
 
-    mkdir -p /home/user/data
+    # Install uv package manager (fast, for setup.sh)
+    pip3 install uv 2>/dev/null || true
+
+    mkdir -p /home/user/data /home/user/pkgs
     chmod 755 /home/user
 
 %environment

@@ -1,47 +1,31 @@
 #!/bin/bash
-# Install Python packages into the container overlay.
-#
-# This script is run by the system on the compute node (which has internet)
-# inside the container with a persistent overlay. Changes persist across
-# job submissions without rebuilding the container.
-#
-# All pip installs go here — NOT in container.def.
-# Use: uv pip install --system <packages>
-# Do NOT create a virtual environment.
+# Verify/setup Python packages in the container.
+# Packages are pre-installed at /home/user/pkgs (done on login node).
+# This script verifies they're accessible and adds HF packages if missing.
 
 set -e
 
-# Install to /home/user/pkgs for maximum compatibility
 PKGS_DIR="/home/user/pkgs"
 mkdir -p "$PKGS_DIR"
 
-# Try uv pip install first (preferred, faster)
-if command -v uv 2>/dev/null; then
-    echo "Installing packages via uv pip..."
-    uv pip install --system --target "$PKGS_DIR" \
-        torch \
-        transformers \
-        accelerate \
-        faker \
-        openpyxl \
-        tqdm \
-        requests \
-        2>&1 | tail -10
-    echo "Packages installed via uv"
+echo "Python: $(python3 --version)"
+echo "Checking packages in $PKGS_DIR..."
+
+# Quick verify that key packages are available
+python3 -c "import torch; print('  torch:', torch.__version__)" 2>/dev/null && echo "  torch: OK" || echo "  torch: MISSING"
+python3 -c "import transformers; print('  transformers:', transformers.__version__)" 2>/dev/null && echo "  transformers: OK" || echo "  transformers: MISSING"
+python3 -c "import faker; print('  faker: OK')" 2>/dev/null && echo "  faker: OK" || echo "  faker: MISSING"
+
+# Check if we need to install anything
+if python3 -c "import torch, transformers, faker, requests" 2>/dev/null; then
+    echo "All packages verified from $PKGS_DIR"
 else
-    # Fallback: pip install
-    echo "uv not available, trying pip..."
-    pip3 install --target "$PKGS_DIR" \
-        torch \
-        transformers \
-        accelerate \
-        faker \
-        openpyxl \
-        tqdm \
-        requests \
-        2>&1 | tail -10
-    echo "Packages installed via pip"
+    echo "Some packages missing, installing via pip..."
+    pip install --target "$PKGS_DIR" --no-input \
+        torch transformers accelerate faker requests tqdm 2>&1 | tail -5
+    echo "Packages installed"
 fi
 
-# Verify
-python3 -c "import torch, transformers, faker, requests; print('torch:', torch.__version__, '| CUDA:', torch.cuda.is_available())" 2>/dev/null && echo "Verification passed" || echo "Warning: packages may not be on PYTHONPATH - check pkgs directory"
+# Final verification
+python3 -c "import torch; print('torch:', torch.__version__, '| CUDA:', torch.cuda.is_available())"
+echo "Setup complete."

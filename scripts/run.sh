@@ -19,7 +19,7 @@ echo ""
 # Check GPU
 if command -v nvidia-smi 2>/dev/null; then
     echo "GPU Info:"
-    nvidia-smi 2>/dev/null | head -10 || true
+    nvidia-smi 2>/dev/null | head -15 || true
 else
     echo "WARNING: nvidia-smi not found"
 fi
@@ -33,37 +33,39 @@ export PYTHONPATH="/home/user/pkgs:$PYTHONPATH"
 export HF_HOME="/home/user/shared/models/hf_cache"
 export HF_HUB_ENABLE_HF_TRANSFER=0
 export PYTHONUNBUFFERED=1
+export TRANSFORMERS_VERBOSITY=error
 
 # Check packages
 echo ""
 echo "Package check:"
 python3 -c "import torch; print('  torch:', torch.__version__, '| CUDA:', torch.cuda.is_available())" 2>/dev/null || echo "  torch: NOT FOUND"
 python3 -c "import transformers; print('  transformers:', transformers.__version__)" 2>/dev/null || echo "  transformers: NOT FOUND"
-python3 -c "import faker; print('  faker:', faker.__version__)" 2>/dev/null || echo "  faker: NOT FOUND"
+python3 -c "import faker; print('  faker: OK')" 2>/dev/null || echo "  faker: NOT FOUND"
 python3 -c "import requests; print('  requests: ok')" 2>/dev/null || echo "  requests: NOT FOUND"
-echo ""
 
 # List available models
+echo ""
 echo "Available models:"
 for m in Qwen2.5-1.5B-Instruct Qwen3-1.7B; do
     if [ -d "/home/user/shared/models/$m" ]; then
-        echo "  $m: OK"
+        echo "  $m: OK ($(du -sh /home/user/shared/models/$m | cut -f1))"
     else
         echo "  $m: NOT FOUND"
     fi
 done
 echo ""
 
-# Detect GPU availability and choose model
+# Detect GPU availability
 MODEL_TYPE="local"
 MODEL_NAME="qwen2.5-1.5b"
 
 if python3 -c "import torch; assert torch.cuda.is_available()" 2>/dev/null; then
-    echo "GPU detected: $(python3 -c 'import torch; print(torch.cuda.get_device_name(0))')"
+    GPU_NAME=$(python3 -c 'import torch; print(torch.cuda.get_device_name(0))')
+    echo "GPU detected: $GPU_NAME"
     echo "Using: $MODEL_TYPE / $MODEL_NAME"
 else
     echo "WARNING: No GPU detected via torch.cuda.is_available()"
-    echo "Attempting local model anyway..."
+    echo "Will attempt CPU inference..."
 fi
 echo ""
 
@@ -82,7 +84,7 @@ python3 -m method.benchmark \
     --model-name "$MODEL_NAME" \
     --questions-per-range 20 \
     --seed 42 \
-    --output-dir method 2>&1
+    --output-dir method
 
 echo ""
 echo "========================================"
@@ -90,7 +92,7 @@ echo "Evaluating results..."
 echo "========================================"
 echo ""
 
-bash scripts/evaluate.sh 2>&1
+bash scripts/evaluate.sh
 
 echo ""
 echo "Job complete. Date: $(date)"
