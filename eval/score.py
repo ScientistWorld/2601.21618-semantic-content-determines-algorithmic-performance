@@ -102,12 +102,13 @@ def main():
             print(f"    {cls:20s}: {acc:.4f}")
         print()
 
-        # Map to experiment
-        scores["experiments"]["whatcounts_main"] = {
-            "overall_accuracy": result["overall_accuracy"],
+        # Map to experiment — correct structure: experiments -> exp_name -> results -> model_name -> metrics
+        if "whatcounts_main" not in scores["experiments"]:
+            scores["experiments"]["whatcounts_main"] = {"results": {}}
+
+        scores["experiments"]["whatcounts_main"]["results"][result["model"]] = {
+            "avg_accuracy": result["overall_accuracy"],
             "semantic_gap": result["semantic_gap"],
-            "per_class_accuracy": result["per_class_accuracy"],
-            "total_questions": result["total_questions"],
         }
 
     with open(output_path, "w") as f:

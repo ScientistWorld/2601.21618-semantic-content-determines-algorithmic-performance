@@ -1,17 +1,12 @@
 {
   "experiments": {
     "whatcounts_main": {
-      "overall_accuracy": 0.2,
-      "semantic_gap": 0.3,
-      "per_class_accuracy": {
-        "addresses": 0.0,
-        "chemicals": 0.3,
-        "cities": 0.2333,
-        "names": 0.3,
-        "phone numbers": 0.1667,
-        "symbols": 0.2
-      },
-      "total_questions": 180
+      "results": {
+        "MiniMax-M2.7": {
+          "avg_accuracy": 0.2,
+          "semantic_gap": 0.3
+        }
+      }
     }
   }
 }
