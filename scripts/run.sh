@@ -28,8 +28,8 @@ fi
 echo ""
 echo "Python: $(python3 --version)"
 
-# Ensure packages are accessible via PYTHONPATH
-export PYTHONPATH="/home/user/pkgs:$PYTHONPATH"
+# Packages installed via --system (setup.sh), available in system Python paths
+# PYTHONPATH should NOT include /home/user/pkgs (overlay hides it)
 export HF_HOME="/home/user/shared/models/hf_cache"
 export HF_HUB_ENABLE_HF_TRANSFER=0
 export PYTHONUNBUFFERED=1

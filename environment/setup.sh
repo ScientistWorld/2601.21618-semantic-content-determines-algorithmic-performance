@@ -1,31 +1,33 @@
 #!/bin/bash
 # Verify/setup Python packages in the container.
-# Packages are pre-installed at /home/user/pkgs (done on login node).
-# This script verifies they're accessible and adds HF packages if missing.
+# The overlay mounts over /home/user, so packages in /home/user/pkgs aren't visible.
+# Solution: install into system Python with --system (overlay persists within a job run).
 
 set -e
 
-PKGS_DIR="/home/user/pkgs"
-mkdir -p "$PKGS_DIR"
-
 echo "Python: $(python3 --version)"
-echo "Checking packages in $PKGS_DIR..."
 
-# Quick verify that key packages are available
-python3 -c "import torch; print('  torch:', torch.__version__)" 2>/dev/null && echo "  torch: OK" || echo "  torch: MISSING"
-python3 -c "import transformers; print('  transformers:', transformers.__version__)" 2>/dev/null && echo "  transformers: OK" || echo "  transformers: MISSING"
-python3 -c "import faker; print('  faker: OK')" 2>/dev/null && echo "  faker: OK" || echo "  faker: MISSING"
+# Check if packages are directly importable
+echo "Checking packages..."
+python3 -c "import torch" 2>/dev/null && echo "  torch: OK" || echo "  torch: MISSING"
+python3 -c "import transformers" 2>/dev/null && echo "  transformers: OK" || echo "  transformers: MISSING"
+python3 -c "import faker" 2>/dev/null && echo "  faker: OK" || echo "  faker: MISSING"
 
-# Check if we need to install anything
+# Install if needed
 if python3 -c "import torch, transformers, faker, requests" 2>/dev/null; then
-    echo "All packages verified from $PKGS_DIR"
+    echo "All packages available."
+    python3 -c "import torch; print('torch:', torch.__version__, '| CUDA:', torch.cuda.is_available())"
 else
-    echo "Some packages missing, installing via pip..."
-    pip install --target "$PKGS_DIR" --no-input \
-        torch transformers accelerate faker requests tqdm 2>&1 | tail -5
-    echo "Packages installed"
+    echo "Installing packages into system Python (may take several minutes)..."
+    if command -v uv 2>/dev/null; then
+        echo "Using uv..."
+        uv pip install --system torch transformers accelerate faker requests tqdm 2>&1 | tail -10
+    else
+        echo "Using pip..."
+        python3 -m pip install torch transformers accelerate faker requests tqdm 2>&1 | tail -10
+    fi
+    echo "Installation complete."
+    python3 -c "import torch; print('torch:', torch.__version__, '| CUDA:', torch.cuda.is_available())"
 fi
 
-# Final verification
-python3 -c "import torch; print('torch:', torch.__version__, '| CUDA:', torch.cuda.is_available())"
 echo "Setup complete."
