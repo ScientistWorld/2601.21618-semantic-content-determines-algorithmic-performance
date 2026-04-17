@@ -26,6 +26,14 @@
 
 **The core claim is demonstrated on an open-weight local model: exact-count accuracy depends strongly on semantic class under a fixed prompt format.**
 
+### Qwen2.5-1.5B-Instruct (local GPU full run, official questions, 20 questions per class/range)
+- Main prompt: avg_accuracy=0.0292, semantic_gap=0.1000
+- Explicit separator prompt: avg_accuracy=0.0208, semantic_gap=0.0375
+- XML-wrapped prompt: avg_accuracy=0.0708, semantic_gap=0.1875
+
+The full run reproduces the paper's evaluation structure for the main benchmark
+and two prompt-format variants on an accessible open-weight model.
+
 ### MiniMax-M2.7 (via API, previous run, 10 questions per range)
 - Overall Accuracy: 20%
 - **Semantic Gap: 0.30 (30% variation across semantic classes)**
@@ -33,8 +41,8 @@
 
 ## What Remains
 
-- Full 20-question-per-range Qwen2.5-1.5B-Instruct run on the official main questions
-- Prompt-format variants using the same official item lists: explicit separator and XML wrapping
+- Proprietary paper models remain unavailable; reproductions use MiniMax-M2.7 API results from the prior run and Qwen2.5-1.5B-Instruct local results
+- Additional paper ablations beyond explicit separator and XML wrapping are not reproduced in this workspace
 - Compare against paper's reported semantic gaps (paper: o3=40%, Claude=24%, DeepSeek=13%, Kimi=13%)
 
 ## Issues Encountered
@@ -45,6 +53,7 @@
 - First Qwen GPU job reached the H200 and CUDA-enabled torch, but failed before inference because latest `transformers` resolved against an incompatible `huggingface_hub` install missing `huggingface_hub.lfs`; pinned a compatible Hugging Face package set in `setup.sh`
 - The next setup attempt installed the Hugging Face pins but exposed a partial/broken Faker package in the overlay; setup now pins `Faker==25.9.1`, checks `from faker import Faker`, and force-repairs that lightweight package if needed
 - Qwen smoke run completed successfully; warnings from sampling defaults in the checkpoint generation config were removed by explicitly setting deterministic generation defaults
+- Full Qwen run completed successfully for the main, explicit separator, and XML wrapping experiments
 
 ## Deviations from Paper
 
@@ -55,6 +64,6 @@
 | 20 questions per range | 10 questions per range in the previous API result; Qwen smoke used 5 and the next job uses all 20 | Start with a cheap GPU validation before scaling |
 | Runtime model set | MiniMax-M2.7 previous API result + Qwen2.5-1.5B local job | Proprietary paper models are not available locally |
 | Source item pools | Official generated main benchmark questions from the public WhatCounts report artifacts | Preserves the paper's generated items and targets for the core experiment |
-| All 7 ablation experiments | Core counting task | Time constraints |
+| All 7 ablation experiments | Main counting task plus explicit separator and XML wrapping variants | Time constraints |
 
 The core benchmark methodology (WhatCounts) is implemented with the paper's prompt, official main question artifacts, metrics, and evaluation protocol.

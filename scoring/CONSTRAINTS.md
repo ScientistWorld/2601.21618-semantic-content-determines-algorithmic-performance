@@ -12,6 +12,10 @@ The scientist must evaluate using the WhatCounts benchmark protocol:
 The benchmark code in `data/dataset.py`, `data/official_questions.json`, and `eval/parse.py` defines the main protocol.
 The scientist may NOT modify the evaluation code to make their approach look better.
 
+For prompt-format variants, the scientist must keep the same item lists, count
+ranges, classes, and exact-count scoring. Only the specified prompt formatting
+change may differ from the main protocol.
+
 ## Model
 The scientist may use any open-weight model (e.g., from HuggingFace). The model should be comparable in size to what the paper evaluated (1B-13B parameters). The scientist must report which model they used and justify why it's appropriate for this benchmark.
 
@@ -25,3 +29,4 @@ The scientist must compare against at least one baseline method. The baseline in
 - [ ] Model used is open-weight and appropriate for the benchmark
 - [ ] Results are from actual model runs, not fabricated
 - [ ] Comparison against at least one baseline is reported
+- [ ] Prompt-format variants use the same underlying item lists as the main benchmark

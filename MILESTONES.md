@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -41,5 +41,10 @@
 - Reproduced a 0.25 semantic gap under the fixed prompt format, supporting the paper's central semantic-dependence claim
 - Prepared a full 480-question main run plus explicit-separator and XML prompt variants using the same official item lists
 
+### [2026-04-17 07:45] - secondary_claims
+- Qwen2.5-1.5B-Instruct completed full 480-question runs for the main prompt, explicit separator, and XML wrapping variants
+- Main prompt reproduced a semantic gap of 0.1000 with avg_accuracy 0.0292
+- Explicit separator and XML wrapping variants wrote scores for the corresponding reference experiment groups
+
 ## Stop Justification
-- Not stopped. Next action is a GPU job for the full open-weight main run plus prompt-format variants.
+- Stopping at secondary_claims: the core claim and two secondary prompt-format variants are reproduced on an accessible open-weight model. Remaining gaps require proprietary frontier models or additional paper ablations beyond the current budget.

@@ -71,7 +71,7 @@ class LocalRunner:
         self.model.generation_config.do_sample = False
         self.model.generation_config.temperature = None
         self.model.generation_config.top_p = 1.0
-        self.model.generation_config.top_k = 0
+        self.model.generation_config.top_k = None
 
         print(f"Model loaded. Device: {self.device}")
 

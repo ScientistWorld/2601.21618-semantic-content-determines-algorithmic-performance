@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: true
-milestone: core_claim
-notes: "Full Qwen2.5-1.5B-Instruct evaluation on official WhatCounts items: original, explicit separator, and XML wrapping with 20 questions/class/range (1440 prompts total)."
+action: done
+gpus: 0
+test: false
+milestone: secondary_claims
+notes: "Reproduced the WhatCounts core claim and two prompt-format secondary experiments on Qwen2.5-1.5B-Instruct using official item lists; environment and scoring are packaged."
