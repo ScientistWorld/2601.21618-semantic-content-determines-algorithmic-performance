@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: core_claim
-notes: "GPU job: Qwen2.5-1.5B-Instruct on WhatCounts benchmark. Packages at /home/user/pkgs. Expected: semantic gap measurement across 6 classes."
+milestone: method_runs
+notes: "GPU job: Qwen2.5-1.5B-Instruct on WhatCounts. setup.sh now uses --system pip install (faster). scores.json fixed. Milestone: method_runs pending Qwen results."

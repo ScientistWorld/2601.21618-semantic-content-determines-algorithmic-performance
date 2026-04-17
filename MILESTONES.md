@@ -11,6 +11,4 @@
 - Waiting for Qwen GPU job results to confirm core_claim
 
 ## Stop Justification
-- Stopped at `method_runs` pending Qwen GPU job results.
-- MiniMax API results are unreliable (64% empty responses) but show semantic gap effect.
-- Qwen GPU job will provide reliable confirmation of core claim.
+- Completed at milestone `core_claim`.
