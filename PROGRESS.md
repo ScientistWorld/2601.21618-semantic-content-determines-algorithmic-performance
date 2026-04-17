@@ -37,6 +37,7 @@
 - Address generator produced multiline items that confused the model (addresses fail on all ranges) - FIXED
 - MiniMax API rate limiting caused some failed requests (SSL errors, empty responses)
 - Environment setup failed once because the CUDA runtime image did not provide a usable `python3` after a timed-out apt step; switched to a Python base image so setup always has system Python before package installation
+- First Qwen GPU job reached the H200 and CUDA-enabled torch, but failed before inference because latest `transformers` resolved against an incompatible `huggingface_hub` install missing `huggingface_hub.lfs`; pinned a compatible Hugging Face package set in `setup.sh`
 
 ## Deviations from Paper
 

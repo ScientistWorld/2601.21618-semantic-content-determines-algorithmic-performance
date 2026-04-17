@@ -26,5 +26,10 @@
 - Switched the container to a Python base image and kept Python package installation in `setup.sh`
 - Resubmitting the same Qwen2.5-1.5B smoke evaluation on official main questions
 
+### [2026-04-17 06:45] - method_runs
+- The retry reached a GPU with CUDA-enabled torch and generated the official 120-question smoke set
+- The run failed before inference due to an incompatible `transformers`/`huggingface_hub` pair
+- Pinned compatible Hugging Face package versions and added a setup-time import check for `huggingface_hub.lfs`
+
 ## Stop Justification
 - Not stopped. Next action is a GPU smoke job for an open-weight local model on official main questions.

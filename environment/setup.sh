@@ -10,7 +10,17 @@ if ! command -v python3 >/dev/null 2>&1; then
     exit 1
 fi
 
-PACKAGES=(torch transformers accelerate faker requests tqdm huggingface_hub)
+PACKAGES=(
+    "torch"
+    "transformers==4.46.3"
+    "tokenizers==0.20.3"
+    "huggingface_hub==0.26.5"
+    "accelerate==1.1.1"
+    "safetensors"
+    "faker"
+    "requests"
+    "tqdm"
+)
 
 echo "Python: $(python3 --version)"
 
@@ -21,7 +31,7 @@ python3 -c "import transformers" 2>/dev/null && echo "  transformers: OK" || ech
 python3 -c "import faker" 2>/dev/null && echo "  faker: OK" || echo "  faker: MISSING"
 
 # Install if needed
-if python3 -c "import torch, transformers, faker, requests, huggingface_hub" 2>/dev/null; then
+if python3 -c "import torch, transformers, faker, requests, huggingface_hub; import huggingface_hub.lfs" 2>/dev/null; then
     echo "All packages available."
     python3 -c "import torch; print('torch:', torch.__version__, '| CUDA:', torch.cuda.is_available())"
 else
@@ -39,7 +49,18 @@ else
         python3 -m pip install "${PACKAGES[@]}"
     fi
     echo "Installation complete."
-    python3 -c "import torch; print('torch:', torch.__version__, '| CUDA:', torch.cuda.is_available())"
+    python3 - <<'PY'
+import torch
+import transformers
+import faker
+import requests
+import huggingface_hub
+import huggingface_hub.lfs
+
+print("torch:", torch.__version__, "| CUDA:", torch.cuda.is_available())
+print("transformers:", transformers.__version__)
+print("huggingface_hub:", huggingface_hub.__version__)
+PY
 fi
 
 echo "Setup complete."
