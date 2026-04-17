@@ -2,6 +2,7 @@
 import json
 import random
 from dataclasses import dataclass, asdict
+from pathlib import Path
 from typing import Dict, List
 
 from data.generators import get_all_generators, shuffle_tokens
@@ -30,6 +31,7 @@ COUNT_RANGES = [
 # Use seed 42 like the paper
 DEFAULT_SEED = 42
 RANDOM_SEEDS = list(range(42, 62))  # 20 different seeds for 20 questions per range
+OFFICIAL_QUESTIONS_PATH = Path(__file__).with_name("official_questions.json")
 
 
 def generate_prompt(
@@ -73,6 +75,7 @@ def generate_questions(
     xml_wrapped: bool = False,
     seed: int = DEFAULT_SEED,
     data_dir: str = None,
+    use_official: bool = True,
 ) -> List[Question]:
     """
     Generate WhatCounts questions.
@@ -86,14 +89,38 @@ def generate_questions(
         xml_wrapped: Whether to wrap each item as <item>...</item> before counting.
         seed: Random seed for reproducibility.
         data_dir: Optional path to additional data files.
+        use_official: Use the paper's released/generated question artifacts for
+            the main benchmark when available. Synthetic generators are only a
+            fallback or used for ablation variants not present in the artifact.
 
     Returns:
         List of Question objects.
     """
-    if semantic_classes is None:
-        semantic_classes = ["addresses", "chemicals", "cities", "names", "phone numbers", "symbols"]
     if count_ranges is None:
         count_ranges = COUNT_RANGES
+
+    official_path = Path(data_dir) / "official_questions.json" if data_dir else OFFICIAL_QUESTIONS_PATH
+    if (
+        use_official
+        and not explicit_separator
+        and not shuffle_tokens_flag
+        and not xml_wrapped
+        and official_path.exists()
+    ):
+        return load_official_questions(
+            input_path=str(official_path),
+            semantic_classes=semantic_classes,
+            count_ranges=count_ranges,
+            questions_per_range=questions_per_range,
+        )
+
+    if semantic_classes is None:
+        semantic_classes = ["addresses", "chemicals", "cities", "names", "phones", "symbols"]
+
+    generator_class_map = {
+        "phones": "phone numbers",
+        "phone numbers": "phone numbers",
+    }
 
     generators = get_all_generators()
     rng = random.Random(seed)
@@ -101,10 +128,11 @@ def generate_questions(
     questions = []
 
     for cls_name in semantic_classes:
-        if cls_name not in generators:
+        generator_key = generator_class_map.get(cls_name, cls_name)
+        if generator_key not in generators:
             print(f"Warning: unknown semantic class '{cls_name}', skipping")
             continue
-        gen = generators[cls_name]
+        gen = generators[generator_key]
 
         for count_range in count_ranges:
             min_count, max_count = count_range
@@ -164,6 +192,57 @@ def load_questions(input_path: str) -> List[Question]:
         q = Question(**item)
         questions.append(q)
     return questions
+
+
+def load_official_questions(
+    input_path: str = str(OFFICIAL_QUESTIONS_PATH),
+    semantic_classes: List[str] = None,
+    count_ranges: List = None,
+    questions_per_range: int = 20,
+) -> List[Question]:
+    """Load the paper's released/generated main benchmark questions.
+
+    The tracked JSON was extracted from the official WhatCounts repository's
+    report artifacts. It preserves the generated item lists and targets while
+    presenting prompts in the paper's Listing 1 form.
+    """
+    if semantic_classes is None:
+        semantic_classes = ["addresses", "chemicals", "cities", "names", "phones", "symbols"]
+    if count_ranges is None:
+        count_ranges = COUNT_RANGES
+
+    wanted_ranges = {f"({lo}, {hi})" for lo, hi in count_ranges}
+    wanted_classes = set(semantic_classes)
+
+    with open(input_path) as f:
+        payload = json.load(f)
+
+    selected = []
+    for item in payload["questions"]:
+        if item["semantic_class"] not in wanted_classes:
+            continue
+        if item["count_range"] not in wanted_ranges:
+            continue
+        if item["question_index"] >= questions_per_range:
+            continue
+
+        selected.append(Question(
+            semantic_class=item["semantic_class"],
+            items=item["items"],
+            ground_truth=item["ground_truth"],
+            items_text=item["items_text"],
+            prompt=item["prompt"],
+            count_range=item["count_range"],
+            question_index=item["question_index"],
+        ))
+
+    expected = len(wanted_classes) * len(wanted_ranges) * questions_per_range
+    if len(selected) != expected:
+        raise ValueError(
+            f"Official question set produced {len(selected)} questions; expected {expected}. "
+            "Check semantic_classes, count_ranges, and questions_per_range <= 20."
+        )
+    return selected
 
 
 def generate_all_variants(seed: int = DEFAULT_SEED, data_dir: str = None) -> Dict[str, List[Question]]:

@@ -11,7 +11,7 @@ Algorithms should be invariant to the meaning of their inputs — counting ten c
 ## Success Criteria
 
 A robust counting implementation should:
-1. Produce accurate counts regardless of semantic class (addresses, chemicals, cities, names, phone numbers, emojis)
+1. Produce accurate counts regardless of semantic class (addresses, chemicals, cities, names, phones, symbols)
 2. Show no significant accuracy variation across semantic classes for the same list length
 3. Maintain accuracy across different count ranges
 4. Remain invariant to formatting choices (separator, XML tags, explicit structure hints)

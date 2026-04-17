@@ -7,7 +7,7 @@
 
 ## Short Summary
 
-WhatCounts is a controlled benchmark that isolates a single question: does the semantic content of arguments affect LLM algorithmic performance? The paper evaluates counting — one of the simplest algorithmic primitives — using unambiguous, delimited lists with no duplicates or distractors, across six semantic classes (addresses, chemicals, cities, names, phone numbers, emojis). Frontier models (Claude Sonnet 4, DeepSeek V3, Kimi K2, o3) show accuracy varying by over 40% depending solely on what is being counted. Controlled ablations rule out tokenization, item recognition, and list length as explanations.
+WhatCounts is a controlled benchmark that isolates a single question: does the semantic content of arguments affect LLM algorithmic performance? The paper evaluates counting — one of the simplest algorithmic primitives — using unambiguous, delimited lists with no distractors, across six semantic classes (addresses, chemicals, cities, names, phones, symbols). Frontier models (Claude Sonnet 4, DeepSeek V3, Kimi K2, o3) show accuracy varying by over 40% depending solely on what is being counted. Controlled ablations rule out tokenization, item recognition, and list length as explanations.
 
 ## Key Results
 

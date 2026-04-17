@@ -86,7 +86,7 @@ echo ""
 python3 -m method.benchmark \
     --model-type "$MODEL_TYPE" \
     --model-name "$MODEL_NAME" \
-    --questions-per-range "${QUESTIONS_PER_RANGE:-2}" \
+    --questions-per-range "${QUESTIONS_PER_RANGE:-5}" \
     --seed 42 \
     --experiment "${EXPERIMENT:-original}" \
     --output-dir method

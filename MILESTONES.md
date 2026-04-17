@@ -16,5 +16,10 @@
 - Fixed generators so all classes remain duplicate-free at the largest range
 - Switched local model loading to portable `data/downloads/` paths and prepared a Qwen2.5-1.5B smoke job
 
+### [2026-04-17 06:18] - method_runs
+- Audited the prior workspace after milestone reset
+- Found that the core protocol was implemented, but the main benchmark used locally synthesized item pools rather than official generated questions
+- Extracted and wired the official main WhatCounts pipe-separator question artifacts for the next local model job
+
 ## Stop Justification
-- Not stopped. Next action is a GPU smoke job for an open-weight local model.
+- Not stopped. Next action is a GPU smoke job for an open-weight local model on official main questions.

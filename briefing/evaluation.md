@@ -13,7 +13,7 @@
 - An ideal algorithm would have Δsem ≈ 0
 
 ### Secondary Metrics
-- Per-class accuracy breakdown across count ranges: (7-17), (85-115), (550-650)
+- Per-class accuracy breakdown across count ranges: (7-17), (85-115), (550-650), (950-1050)
 - Wrapping accuracy: ability to identify items (return list with XML tags)
 - Token-shuffled accuracy: counting after shuffling tokens within items
 
@@ -32,7 +32,7 @@ For counting accuracy within each class, models range from ~20% to ~90% accuracy
 ## Evaluation Protocol
 
 ### Data Generation
-For each semantic class (addresses, chemicals, cities, names, phone numbers, symbols):
+For each semantic class (addresses, chemicals, cities, names, phones, symbols):
 1. Sample 20 different questions per count range
 2. Use 4 count ranges: (7-17), (85-115), (550-650), (950-1050)
 3. Use pipe (|) as separator between items
@@ -41,8 +41,7 @@ For each semantic class (addresses, chemicals, cities, names, phone numbers, sym
 
 ### Prompt Format
 ```
-{items separated by |}
-How many {field_name} are above?
+{items separated by |} How many {field_name} are above?
 ```
 
 ### Scoring

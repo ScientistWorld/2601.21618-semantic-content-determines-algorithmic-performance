@@ -240,12 +240,14 @@ class SymbolGenerator(SemanticClassGenerator):
 
 def get_all_generators() -> dict[str, SemanticClassGenerator]:
     """Return all six semantic class generators used by WhatCounts."""
+    phone_generator = PhoneGenerator()
     return {
         "addresses": AddressGenerator(),
         "chemicals": ChemicalGenerator(),
         "cities": CityGenerator(),
         "names": NameGenerator(),
-        "phone numbers": PhoneGenerator(),
+        "phones": phone_generator,
+        "phone numbers": phone_generator,
         "symbols": SymbolGenerator(),
     }
 

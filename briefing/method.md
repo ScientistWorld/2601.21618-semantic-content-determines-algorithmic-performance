@@ -6,7 +6,7 @@ WhatCounts: an atomic benchmark isolating semantic invariance in LLM counting. U
 
 ## Approach
 
-1. **Data generation**: Create lists of items from six semantic classes (addresses, chemicals, cities, names, phone numbers, symbols) using public databases and Faker
+1. **Data generation**: Create lists of items from six semantic classes (addresses, chemicals, cities, names, phones, symbols) using public databases, Faker, and released generated benchmark artifacts
 2. **Benchmark evaluation**: Prompt models with counting tasks at various count ranges
 3. **Metric computation**: Calculate per-class accuracy and semantic gap Δsem
 4. **Controlled ablations**: Rule out tokenization, item recognition, separator identification, and token count as explanations

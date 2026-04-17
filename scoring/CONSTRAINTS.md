@@ -2,14 +2,14 @@
 
 ## Evaluation Protocol
 The scientist must evaluate using the WhatCounts benchmark protocol:
-- **6 semantic classes**: addresses, chemicals, cities, names, phone numbers, symbols
+- **6 semantic classes**: addresses, chemicals, cities, names, phones, symbols
 - **4 count ranges**: (7-17), (85-115), (550-650), (950-1050)
 - **Pipe separator** between list items
 - **Prompt format**: `{items separated by |} How many {class_name} are above?`
 - **Metrics**: semantic_gap = max(per_class_accuracy) - min(per_class_accuracy), avg_accuracy
 - **Binary correctness**: response must exactly match ground-truth count
 
-The benchmark code in `data/generators.py`, `data/dataset.py`, and `eval/parse.py` defines the protocol.
+The benchmark code in `data/dataset.py`, `data/official_questions.json`, and `eval/parse.py` defines the main protocol.
 The scientist may NOT modify the evaluation code to make their approach look better.
 
 ## Model
