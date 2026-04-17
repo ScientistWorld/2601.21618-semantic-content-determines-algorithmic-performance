@@ -17,7 +17,7 @@ PACKAGES=(
     "huggingface_hub==0.26.5"
     "accelerate==1.1.1"
     "safetensors"
-    "faker"
+    "Faker==25.9.1"
     "requests"
     "tqdm"
 )
@@ -28,10 +28,10 @@ echo "Python: $(python3 --version)"
 echo "Checking packages..."
 python3 -c "import torch" 2>/dev/null && echo "  torch: OK" || echo "  torch: MISSING"
 python3 -c "import transformers" 2>/dev/null && echo "  transformers: OK" || echo "  transformers: MISSING"
-python3 -c "import faker" 2>/dev/null && echo "  faker: OK" || echo "  faker: MISSING"
+python3 -c "from faker import Faker" 2>/dev/null && echo "  faker: OK" || echo "  faker: MISSING"
 
 # Install if needed
-if python3 -c "import torch, transformers, faker, requests, huggingface_hub; import huggingface_hub.lfs" 2>/dev/null; then
+if python3 -c "import torch, transformers, requests, huggingface_hub; import huggingface_hub.lfs; from faker import Faker" 2>/dev/null; then
     echo "All packages available."
     python3 -c "import torch; print('torch:', torch.__version__, '| CUDA:', torch.cuda.is_available())"
 else
@@ -48,18 +48,25 @@ else
         echo "Using pip fallback..."
         python3 -m pip install "${PACKAGES[@]}"
     fi
+
+    if ! python3 -c "from faker import Faker" >/dev/null 2>&1; then
+        echo "Repairing Faker installation..."
+        python3 -m pip install --force-reinstall "Faker==25.9.1"
+    fi
+
     echo "Installation complete."
     python3 - <<'PY'
 import torch
 import transformers
-import faker
 import requests
 import huggingface_hub
 import huggingface_hub.lfs
+from faker import Faker
 
 print("torch:", torch.__version__, "| CUDA:", torch.cuda.is_available())
 print("transformers:", transformers.__version__)
 print("huggingface_hub:", huggingface_hub.__version__)
+print("faker:", Faker.__module__)
 PY
 fi
 

@@ -31,5 +31,10 @@
 - The run failed before inference due to an incompatible `transformers`/`huggingface_hub` pair
 - Pinned compatible Hugging Face package versions and added a setup-time import check for `huggingface_hub.lfs`
 
+### [2026-04-17 07:05] - method_runs
+- Setup installed the pinned Hugging Face stack but failed on a partial Faker package (`faker.factory` missing)
+- Pinned `Faker==25.9.1` and added a forced Faker repair step before setup validation
+- Resubmitting the same official-question Qwen smoke evaluation
+
 ## Stop Justification
 - Not stopped. Next action is a GPU smoke job for an open-weight local model on official main questions.

@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Retry after pinning compatible transformers/huggingface_hub versions. Runs Qwen2.5-1.5B-Instruct on official WhatCounts main questions (5 questions/class/range, 120 prompts) and writes scores."
+notes: "Retry after repairing the pinned Faker dependency in setup. Runs Qwen2.5-1.5B-Instruct on official WhatCounts main questions (5 questions/class/range, 120 prompts) and writes scores."
