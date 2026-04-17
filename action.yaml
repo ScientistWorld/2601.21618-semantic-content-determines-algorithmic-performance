@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-test: false
+test: true
 milestone: method_runs
-notes: "GPU job: Qwen2.5-1.5B-Instruct on WhatCounts. setup.sh now uses --system pip install (faster). scores.json fixed. Milestone: method_runs pending Qwen results."
+notes: "Retry after switching the container to a Python base image so setup has python3. Runs Qwen2.5-1.5B-Instruct on official WhatCounts main questions (5 questions/class/range, 120 prompts) and writes scores."

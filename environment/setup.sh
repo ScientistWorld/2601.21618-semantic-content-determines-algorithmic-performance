@@ -5,6 +5,13 @@
 
 set -e
 
+if ! command -v python3 >/dev/null 2>&1; then
+    echo "ERROR: python3 is missing from the container image." >&2
+    exit 1
+fi
+
+PACKAGES=(torch transformers accelerate faker requests tqdm huggingface_hub)
+
 echo "Python: $(python3 --version)"
 
 # Check if packages are directly importable
@@ -21,10 +28,15 @@ else
     echo "Installing packages into system Python (may take several minutes)..."
     if command -v uv 2>/dev/null; then
         echo "Using uv..."
-        uv pip install --system torch transformers accelerate faker requests tqdm huggingface_hub 2>&1 | tail -10
+        if uv pip install --system "${PACKAGES[@]}"; then
+            echo "uv installation complete."
+        else
+            echo "uv failed; using pip fallback..."
+            python3 -m pip install "${PACKAGES[@]}"
+        fi
     else
-        echo "Using pip..."
-        python3 -m pip install torch transformers accelerate faker requests tqdm huggingface_hub 2>&1 | tail -10
+        echo "Using pip fallback..."
+        python3 -m pip install "${PACKAGES[@]}"
     fi
     echo "Installation complete."
     python3 -c "import torch; print('torch:', torch.__version__, '| CUDA:', torch.cuda.is_available())"

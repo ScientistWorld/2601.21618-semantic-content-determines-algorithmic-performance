@@ -21,5 +21,10 @@
 - Found that the core protocol was implemented, but the main benchmark used locally synthesized item pools rather than official generated questions
 - Extracted and wired the official main WhatCounts pipe-separator question artifacts for the next local model job
 
+### [2026-04-17 06:30] - method_runs
+- Environment setup failed before the GPU job because `python3` was missing from the built image
+- Switched the container to a Python base image and kept Python package installation in `setup.sh`
+- Resubmitting the same Qwen2.5-1.5B smoke evaluation on official main questions
+
 ## Stop Justification
 - Not stopped. Next action is a GPU smoke job for an open-weight local model on official main questions.

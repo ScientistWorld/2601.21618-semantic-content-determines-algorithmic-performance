@@ -9,7 +9,7 @@
 - Semantic gap metric computation (max - min accuracy across classes)
 - API runner for MiniMax models (Anthropic-compatible endpoint) with thinking mode disabled
 - Local runner for Qwen models via HuggingFace transformers
-- Packages installed into system Python by `environment/setup.sh` with `uv pip install --system`
+- Packages installed into system Python by `environment/setup.sh` with `uv pip install --system` and a pip fallback
 - MiniMax API benchmark completed with 180 questions evaluated
 - Fixed address generator to produce single-line addresses (was causing empty API responses due to multiline content)
 - Official code release found at `https://github.com/lamalab-org/whatcounts` and used to recover the fourth count range `(950, 1050)` and exact reference artifacts
@@ -36,7 +36,7 @@
 
 - Address generator produced multiline items that confused the model (addresses fail on all ranges) - FIXED
 - MiniMax API rate limiting caused some failed requests (SSL errors, empty responses)
-- Container build failed once due to transient registry error (retry succeeded)
+- Environment setup failed once because the CUDA runtime image did not provide a usable `python3` after a timed-out apt step; switched to a Python base image so setup always has system Python before package installation
 
 ## Deviations from Paper
 
