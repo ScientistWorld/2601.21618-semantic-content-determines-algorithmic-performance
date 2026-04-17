@@ -34,7 +34,7 @@ For counting accuracy within each class, models range from ~20% to ~90% accuracy
 ### Data Generation
 For each semantic class (addresses, chemicals, cities, names, phone numbers, symbols):
 1. Sample 20 different questions per count range
-2. Use 4 count ranges: (7-17), (85-115), (550-650)
+2. Use 4 count ranges: (7-17), (85-115), (550-650), (950-1050)
 3. Use pipe (|) as separator between items
 4. All lists contain unique items with no duplicates or distractors
 5. Use seed 42 for reproducibility

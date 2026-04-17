@@ -10,5 +10,11 @@
 - GPU job submitted for Qwen2.5-1.5B-Instruct for reliable local evaluation
 - Waiting for Qwen GPU job results to confirm core_claim
 
+### [2026-04-17 05:41] - method_runs
+- Rechecked the paper and official `lamalab-org/whatcounts` artifacts
+- Restored the official fourth count range `(950, 1050)`
+- Fixed generators so all classes remain duplicate-free at the largest range
+- Switched local model loading to portable `data/downloads/` paths and prepared a Qwen2.5-1.5B smoke job
+
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Not stopped. Next action is a GPU smoke job for an open-weight local model.

@@ -30,10 +30,12 @@ echo "Python: $(python3 --version)"
 
 # Packages installed via --system (setup.sh), available in system Python paths
 # PYTHONPATH should NOT include /home/user/pkgs (overlay hides it)
-export HF_HOME="/home/user/shared/models/hf_cache"
+export HF_HOME="/home/user/data/downloads/hf_cache"
 export HF_HUB_ENABLE_HF_TRANSFER=0
 export PYTHONUNBUFFERED=1
 export TRANSFORMERS_VERBOSITY=error
+export TRANSFORMERS_OFFLINE=1
+export HF_HUB_OFFLINE=1
 
 # Check packages
 echo ""
@@ -46,11 +48,13 @@ python3 -c "import requests; print('  requests: ok')" 2>/dev/null || echo "  req
 # List available models
 echo ""
 echo "Available models:"
-for m in Qwen2.5-1.5B-Instruct Qwen3-1.7B; do
-    if [ -d "/home/user/shared/models/$m" ]; then
-        echo "  $m: OK ($(du -sh /home/user/shared/models/$m | cut -f1))"
+for m in Qwen2.5-1.5B-Instruct; do
+    if [ -d "/home/user/data/downloads/$m" ]; then
+        echo "  $m: OK ($(du -sh /home/user/data/downloads/$m | cut -f1))"
     else
         echo "  $m: NOT FOUND"
+        echo "Run scripts/download.sh on an internet-enabled node before submitting."
+        exit 1
     fi
 done
 echo ""
@@ -82,8 +86,9 @@ echo ""
 python3 -m method.benchmark \
     --model-type "$MODEL_TYPE" \
     --model-name "$MODEL_NAME" \
-    --questions-per-range 20 \
+    --questions-per-range "${QUESTIONS_PER_RANGE:-2}" \
     --seed 42 \
+    --experiment "${EXPERIMENT:-original}" \
     --output-dir method
 
 echo ""

@@ -1,14 +1,9 @@
-"""
-Local model runner for WhatCounts benchmark.
-Runs Qwen and similar HuggingFace models locally.
-"""
+"""Local HuggingFace model runner for WhatCounts."""
 import os
-import json
 from typing import List, Optional
-from pathlib import Path
 
 import torch
-from transformers import AutoTokenizer, AutoModelForCausalLM, pipeline
+from transformers import AutoModelForCausalLM, AutoTokenizer
 
 
 class LocalRunner:
@@ -18,9 +13,10 @@ class LocalRunner:
         self,
         model_path: str,
         device: str = "auto",
-        max_new_tokens: int = 128,
+        max_new_tokens: int = 32,
+        max_input_tokens: int = 16384,
         temperature: float = 0.0,
-        batch_size: int = 4,
+        batch_size: int = 1,
         hf_home: str = None,
     ):
         """
@@ -36,6 +32,7 @@ class LocalRunner:
         """
         self.model_path = model_path
         self.max_new_tokens = max_new_tokens
+        self.max_input_tokens = max_input_tokens
         self.temperature = temperature
         self.batch_size = batch_size
 
@@ -48,13 +45,18 @@ class LocalRunner:
         print(f"Loading model from {model_path}...")
         self.tokenizer = AutoTokenizer.from_pretrained(
             model_path,
-            local_files_only=False,
+            local_files_only=True,
+            trust_remote_code=True,
         )
         self.model = AutoModelForCausalLM.from_pretrained(
             model_path,
-            local_files_only=False,
-            torch_dtype=torch.float16,
+            local_files_only=True,
+            trust_remote_code=True,
+            torch_dtype=torch.float16 if torch.cuda.is_available() else torch.float32,
         )
+        if self.tokenizer.pad_token_id is None:
+            self.tokenizer.pad_token = self.tokenizer.eos_token
+        self.tokenizer.padding_side = "left"
 
         if device == "auto":
             self.device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -68,8 +70,22 @@ class LocalRunner:
 
     def _format_prompt(self, prompt: str) -> str:
         """Format a prompt for causal LM."""
-        # Qwen-style chat template
-        return f"<|im_start|>user\n{prompt}<|im_end|>\n<|im_start|>assistant\n"
+        messages = [{"role": "user", "content": prompt}]
+        try:
+            return self.tokenizer.apply_chat_template(
+                messages,
+                tokenize=False,
+                add_generation_prompt=True,
+                enable_thinking=False,
+            )
+        except TypeError:
+            return self.tokenizer.apply_chat_template(
+                messages,
+                tokenize=False,
+                add_generation_prompt=True,
+            )
+        except Exception:
+            return f"<|im_start|>user\n{prompt}<|im_end|>\n<|im_start|>assistant\n"
 
     def run(self, prompts: List[str], batch_size: Optional[int] = None) -> List[str]:
         """
@@ -96,18 +112,19 @@ class LocalRunner:
                 return_tensors="pt",
                 padding=True,
                 truncation=True,
-                max_length=2048,
+                max_length=self.max_input_tokens,
             )
             inputs = {k: v.to(self.device) for k, v in inputs.items()}
 
             with torch.no_grad():
-                outputs = self.model.generate(
-                    **inputs,
-                    max_new_tokens=self.max_new_tokens,
-                    temperature=self.temperature,
-                    do_sample=(self.temperature > 0),
-                    pad_token_id=self.tokenizer.pad_token_id or self.tokenizer.eos_token_id,
-                )
+                generate_kwargs = {
+                    "max_new_tokens": self.max_new_tokens,
+                    "do_sample": self.temperature > 0,
+                    "pad_token_id": self.tokenizer.pad_token_id or self.tokenizer.eos_token_id,
+                }
+                if self.temperature > 0:
+                    generate_kwargs["temperature"] = self.temperature
+                outputs = self.model.generate(**inputs, **generate_kwargs)
 
             # Decode responses (remove input part)
             for j, output in enumerate(outputs):
@@ -124,7 +141,7 @@ class LocalRunner:
 
 def create_local_runner(
     model_name: str,
-    base_path: str = "/home/user/shared/models",
+    base_path: str = "/home/user/data/downloads",
     hf_home: str = None,
 ) -> LocalRunner:
     """Factory function to create a local runner for a specific model."""
@@ -141,8 +158,8 @@ def create_local_runner(
 
     return LocalRunner(
         model_path=model_dir,
-        max_new_tokens=64,
+        max_new_tokens=32,
         temperature=0.0,
-        batch_size=8,
+        batch_size=1,
         hf_home=hf_home,
     )

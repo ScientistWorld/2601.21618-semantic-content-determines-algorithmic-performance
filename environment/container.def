@@ -34,6 +34,6 @@ From: nvcr.io/nvidia/cuda:12.4.1-runtime-ubuntu22.04
 %environment
     export HOME=/home/user
     export PYTHONUNBUFFERED=1
-    export PYTHONPATH="/home/user/pkgs:$PYTHONPATH"
-    export HF_HOME="/home/user/shared/models/hf_cache"
+    export PYTHONPATH="/home/user:$PYTHONPATH"
+    export HF_HOME="/home/user/data/downloads/hf_cache"
     export HF_HUB_ENABLE_HF_TRANSFER=0

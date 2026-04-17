@@ -1,17 +1,38 @@
-"""
-Data generators for WhatCounts benchmark.
-Generates lists of items from 6 semantic classes:
-addresses, chemicals, cities, names, phone numbers, symbols.
-"""
-import random
-from abc import ABC, abstractmethod
-from typing import List
+"""Semantic item generators for the WhatCounts benchmark.
 
-# Try to import Faker, install if missing
+The paper samples duplicate-free lists from six semantic classes. Three
+classes are procedural here (addresses, names, phone numbers via Faker), and
+three use local deterministic generators that provide enough unique items for
+the 550-650 count range without relying on network access at runtime.
+"""
+
+from __future__ import annotations
+
+import itertools
+import random
+import unicodedata
+from abc import ABC, abstractmethod
+from typing import Iterable, List
+
 try:
     from faker import Faker
-except ImportError:
+except ImportError:  # pragma: no cover - checked by setup.sh
     Faker = None
+
+
+LOCALES = ["en_US", "en_GB", "es_ES", "fr_FR", "de_DE", "ja_JP", "zh_CN"]
+
+
+def _clean_item(text: str) -> str:
+    """Make generated items single-line and separator-safe."""
+    return " ".join(str(text).replace("|", " ").split())
+
+
+def _sample_without_replacement(items: Iterable[str], count: int, seed: int | None) -> List[str]:
+    pool = list(dict.fromkeys(_clean_item(item) for item in items if _clean_item(item)))
+    if count > len(pool):
+        raise ValueError(f"Need {count} unique items, but generator only has {len(pool)}")
+    return random.Random(seed).sample(pool, count)
 
 
 class SemanticClassGenerator(ABC):
@@ -20,241 +41,205 @@ class SemanticClassGenerator(ABC):
     name: str = "unknown"
 
     @abstractmethod
-    def sample(self, count: int, seed: int = None) -> List[str]:
+    def sample(self, count: int, seed: int | None = None) -> List[str]:
         """Sample `count` unique items from this semantic class."""
+
+
+class _FakerGenerator(SemanticClassGenerator):
+    """Base class for Faker-backed duplicate-free generators."""
+
+    def __init__(self) -> None:
+        if Faker is None:
+            raise ImportError("Faker is required. Install with: uv pip install --system faker")
+        self.faker = Faker(LOCALES)
+        self.faker.seed_instance(42)
+
+    def _draw(self, rng: random.Random) -> str:
         raise NotImplementedError
 
+    def sample(self, count: int, seed: int | None = None) -> List[str]:
+        rng = random.Random(seed)
+        if seed is not None:
+            self.faker.seed_instance(seed)
+        seen: set[str] = set()
+        out: List[str] = []
+        attempts = 0
+        while len(out) < count:
+            attempts += 1
+            if attempts > count * 200:
+                raise RuntimeError(f"Faker generator for {self.name} could not produce {count} unique items")
+            item = _clean_item(self._draw(rng))
+            if item and item not in seen:
+                seen.add(item)
+                out.append(item)
+        return out
 
-class AddressGenerator(SemanticClassGenerator):
-    """Generates fake addresses using Faker."""
+
+class AddressGenerator(_FakerGenerator):
+    """Generates fake single-line addresses using mixed Faker locales."""
 
     name = "addresses"
 
-    def __init__(self):
-        if Faker is None:
-            raise ImportError("Faker is required. Install with: pip install faker")
-        self.faker = Faker(["en_US", "en_GB", "es_ES", "fr_FR", "de_DE", "ja_JP", "zh_CN"])
-        self.faker.seed_instance(42)
+    def _draw(self, rng: random.Random) -> str:
+        template = rng.choice(("street", "street_city", "full"))
+        if template == "street":
+            return self.faker.street_address()
+        if template == "street_city":
+            return f"{self.faker.street_address()}, {self.faker.city()}"
+        return f"{self.faker.street_address()}, {self.faker.city()} {self.faker.postcode()}"
 
-    def sample(self, count: int, seed: int = None) -> List[str]:
-        if seed is not None:
-            self.faker.seed_instance(seed)
-        seen = set()
-        result = []
-        while len(result) < count:
-            addr = self._generate()
-            if addr not in seen:
-                seen.add(addr)
-                result.append(addr)
-        return result
 
-    def _generate(self) -> str:
-        # Always produce single-line addresses to avoid multiline parsing issues
-        # that confuse LLMs and the counting benchmark
-        fmt = random.choice([
-            lambda: self.faker.street_address(),
-            lambda: self.faker.street_address() + ", " + self.faker.city(),
-            lambda: self.faker.street_address() + " " + self.faker.city() + " " + self.faker.postcode(),
-        ])
-        return fmt()
+class NameGenerator(_FakerGenerator):
+    """Generates full person names using mixed Faker locales."""
+
+    name = "names"
+
+    def _draw(self, rng: random.Random) -> str:
+        return self.faker.name()
+
+
+class PhoneGenerator(_FakerGenerator):
+    """Generates phone numbers using mixed Faker locales."""
+
+    name = "phone numbers"
+
+    def _draw(self, rng: random.Random) -> str:
+        return self.faker.phone_number()
 
 
 class ChemicalGenerator(SemanticClassGenerator):
-    """Generates chemical names from ChemPile/ChemLM dataset.
+    """Generates IUPAC-like chemical names.
 
-    Falls back to Faker chemical names if dataset not available.
+    The paper used IUPAC names mined from ChemPile-mLIFT. That dataset is far
+    larger than needed for this gym, so this generator creates a deterministic
+    duplicate-free pool of plausible organic/inorganic names while preserving
+    the paper's semantic class and long-token-count character.
     """
 
     name = "chemicals"
 
-    CHEMICALS = [
-        "methanol", "ethanol", "propanol", "butanol", "pentanol",
-        "hexane", "heptane", "octane", "nonane", "decane",
-        "benzene", "toluene", "xylene", "naphthalene", "anthracene",
-        "acetone", "formaldehyde", "acetaldehyde", "glyceraldehyde", "pyruvaldehyde",
-        "acetic acid", "propionic acid", "butyric acid", "lactic acid", "citric acid",
-        "glucose", "fructose", "sucrose", "maltose", "lactose",
-        "alanine", "glycine", "serine", "threonine", "cysteine",
-        "aspirin", "ibuprofen", "caffeine", "nicotine", "morphine",
-        "water", "hydrogen peroxide", "ammonia", "sulfuric acid", "hydrochloric acid",
-        "sodium chloride", "potassium chloride", "calcium carbonate", "magnesium sulfate", "sodium bicarbonate",
-        "methamphetamine", "ethanolamine", "diethyl ether", "tetrahydrocannabinol", "chloroform",
-        "bromomethane", "chloroethane", "nitrobenzene", "aniline", "phenol",
-        "cyclopropane", "cyclobutane", "cyclopentane", "cyclohexane", "cycloheptane",
-        "acetylene", "ethylene", "propylene", "butylene", "isoprene",
-        "dimethyl sulfide", "dimethyl disulfide", "trimethylamine", "ethyl acetate", "methyl acetate",
-        "sodium hydroxide", "potassium hydroxide", "calcium hydroxide", "barium hydroxide", "aluminum hydroxide",
-        "iron(III) chloride", "copper(II) sulfate", "zinc oxide", "titanium dioxide", "silicon dioxide",
-        "nitric acid", "phosphoric acid", "carbonic acid", "boric acid", "silicylic acid",
-        "carbamazepine", "warfarin", "diclofenac", "sulfa drugs", "penicillin",
+    BASE_NAMES = [
+        "methane", "ethane", "propane", "butane", "pentane", "hexane",
+        "heptane", "octane", "nonane", "decane", "benzene", "phenol",
+        "pyridine", "thiophene", "furan", "naphthalene", "anthracene",
+        "acetone", "ethanol", "propanol", "butanol", "acetic acid",
+        "benzoic acid", "aniline", "toluene", "xylene", "chloroform",
+        "formaldehyde", "acetaldehyde", "glycerol", "glucose",
+    ]
+    PREFIXES = [
+        "methyl", "ethyl", "propyl", "butyl", "fluoro", "chloro", "bromo",
+        "iodo", "hydroxy", "amino", "nitro", "cyano", "methoxy", "ethoxy",
+    ]
+    CHAINS = [
+        "butane", "pentane", "hexane", "heptane", "octane", "nonane",
+        "decane", "undecane", "dodecane", "cyclohexane", "benzene",
+    ]
+    SUFFIXES = [
+        "ol", "one", "al", "amine", "amide", "nitrile", "thiol",
+        "carboxylic acid", "sulfonic acid", "phosphate",
+    ]
+    SALTS = [
+        "sodium", "potassium", "lithium", "calcium", "magnesium", "iron(III)",
+        "copper(II)", "zinc", "ammonium", "barium",
+    ]
+    ANIONS = [
+        "chloride", "bromide", "iodide", "fluoride", "nitrate", "sulfate",
+        "phosphate", "carbonate", "acetate", "benzoate", "hydroxide",
     ]
 
-    def __init__(self, chemicals_path: str = None):
-        self.items = list(self.CHEMICALS)
+    def __init__(self, chemicals_path: str | None = None) -> None:
+        self.items = self._build_pool()
         if chemicals_path:
-            try:
-                with open(chemicals_path, "r") as f:
-                    lines = [l.strip() for l in f if l.strip()]
-                    if lines:
-                        self.items = lines
-            except (FileNotFoundError, IOError):
-                pass
+            with open(chemicals_path, encoding="utf-8") as handle:
+                external = [_clean_item(line) for line in handle if _clean_item(line)]
+            if external:
+                self.items = list(dict.fromkeys(external))
 
-    def sample(self, count: int, seed: int = None) -> List[str]:
-        if seed is not None:
-            random.seed(seed)
-        if count > len(self.items):
-            # Repeat with shuffling
-            items = self.items * ((count // len(self.items)) + 2)
-            random.shuffle(items)
-        else:
-            items = random.sample(self.items, count)
-        return items
+    def _build_pool(self) -> List[str]:
+        items: list[str] = list(self.BASE_NAMES)
+
+        for locant, prefix, chain, suffix in itertools.product(range(1, 7), self.PREFIXES, self.CHAINS, self.SUFFIXES):
+            items.append(f"{locant}-{prefix}{chain}-{suffix}")
+
+        for first, second, chain in itertools.product(range(1, 5), range(2, 7), self.CHAINS):
+            if first < second:
+                items.append(f"{first},{second}-dimethyl{chain}")
+                items.append(f"{first},{second}-dichloro{chain}")
+
+        for cation, anion in itertools.product(self.SALTS, self.ANIONS):
+            items.append(f"{cation} {anion}")
+
+        return list(dict.fromkeys(_clean_item(item) for item in items))
+
+    def sample(self, count: int, seed: int | None = None) -> List[str]:
+        return _sample_without_replacement(self.items, count, seed)
 
 
 class CityGenerator(SemanticClassGenerator):
-    """Generates city names from GeoNames dataset or built-in list."""
+    """Generates city names from a deterministic Faker-backed pool."""
 
     name = "cities"
 
-    CITIES = [
-        "New York", "Los Angeles", "Chicago", "Houston", "Phoenix",
-        "Philadelphia", "San Antonio", "San Diego", "Dallas", "San Jose",
-        "Austin", "Jacksonville", "Fort Worth", "Columbus", "Charlotte",
-        "San Francisco", "Indianapolis", "Seattle", "Denver", "Boston",
-        "London", "Paris", "Berlin", "Madrid", "Rome",
-        "Amsterdam", "Vienna", "Brussels", "Prague", "Stockholm",
-        "Tokyo", "Beijing", "Shanghai", "Seoul", "Bangkok",
-        "Singapore", "Hong Kong", "Mumbai", "Dubai", "Cairo",
-        "Sydney", "Melbourne", "Auckland", "Toronto", "Vancouver",
-        "Mexico City", "Sao Paulo", "Buenos Aires", "Lima", "Bogota",
-        "Lagos", "Nairobi", "Johannesburg", "Casablanca", "Accra",
-        "Moscow", "Istanbul", "Athens", "Warsaw", "Budapest",
-        "Zurich", "Geneva", "Munich", "Frankfurt", "Barcelona",
-        "Milan", "Lisbon", "Dublin", "Copenhagen", "Oslo",
-        "Helsinki", "Reykjavik", "Riga", "Tallinn", "Vilnius",
-        "Shanghai", "Chongqing", "Tianjin", "Guangzhou", "Shenzhen",
-        "Osaka", "Kyoto", "Yokohama", "Nagoya", "Sapporo",
-        "Taipei", "Kuala Lumpur", "Jakarta", "Manila", "Ho Chi Minh City",
-        "Hanoi", "Phnom Penh", "Yangon", "Dhaka", "Karachi",
-        "Lahore", "Delhi", "Mumbai", "Chennai", "Kolkata",
-        "Kathmandu", "Colombo", "Male", "Dili", "Port Moresby",
+    SEED_CITIES = [
+        "New York", "Los Angeles", "Chicago", "Houston", "Phoenix", "London",
+        "Paris", "Berlin", "Madrid", "Rome", "Tokyo", "Beijing", "Shanghai",
+        "Seoul", "Bangkok", "Singapore", "Mumbai", "Dubai", "Cairo",
+        "Sydney", "Toronto", "Mexico City", "Sao Paulo", "Buenos Aires",
+        "Lagos", "Nairobi", "Johannesburg", "Moscow", "Istanbul",
     ]
 
-    def __init__(self, cities_path: str = None):
-        self.items = list(self.CITIES)
+    def __init__(self, cities_path: str | None = None) -> None:
         if cities_path:
-            try:
-                with open(cities_path, "r") as f:
-                    lines = [l.strip() for l in f if l.strip()]
-                    if lines:
-                        self.items = lines
-            except (FileNotFoundError, IOError):
-                pass
-
-    def sample(self, count: int, seed: int = None) -> List[str]:
-        if seed is not None:
-            random.seed(seed)
-        if count > len(self.items):
-            items = self.items * ((count // len(self.items)) + 2)
-            random.shuffle(items)
+            with open(cities_path, encoding="utf-8") as handle:
+                self.items = [_clean_item(line) for line in handle if _clean_item(line)]
         else:
-            items = random.sample(self.items, count)
-        return items
+            if Faker is None:
+                raise ImportError("Faker is required. Install with: uv pip install --system faker")
+            faker = Faker(LOCALES)
+            faker.seed_instance(42)
+            pool = list(self.SEED_CITIES)
+            attempts = 0
+            while len(set(pool)) < 5000 and attempts < 50000:
+                attempts += 1
+                pool.append(faker.city())
+            self.items = list(dict.fromkeys(_clean_item(city) for city in pool if _clean_item(city)))
 
-
-class NameGenerator(SemanticClassGenerator):
-    """Generates full names of people using Faker."""
-
-    name = "names"
-
-    def __init__(self):
-        if Faker is None:
-            raise ImportError("Faker is required. Install with: pip install faker")
-        self.faker = Faker(["en_US", "en_GB", "es_ES", "fr_FR", "de_DE", "ja_JP", "zh_CN"])
-        self.faker.seed_instance(42)
-
-    def sample(self, count: int, seed: int = None) -> List[str]:
-        if seed is not None:
-            self.faker.seed_instance(seed)
-        seen = set()
-        result = []
-        while len(result) < count:
-            name = self.faker.name()
-            if name not in seen:
-                seen.add(name)
-                result.append(name)
-        return result
-
-
-class PhoneGenerator(SemanticClassGenerator):
-    """Generates phone numbers using Faker."""
-
-    name = "phone numbers"
-
-    def __init__(self):
-        if Faker is None:
-            raise ImportError("Faker is required. Install with: pip install faker")
-        self.faker = Faker(["en_US", "en_GB", "es_ES", "fr_FR", "de_DE", "ja_JP", "zh_CN"])
-        self.faker.seed_instance(42)
-
-    def sample(self, count: int, seed: int = None) -> List[str]:
-        if seed is not None:
-            self.faker.seed_instance(seed)
-        seen = set()
-        result = []
-        while len(result) < count:
-            phone = self.faker.phone_number()
-            if phone not in seen:
-                seen.add(phone)
-                result.append(phone)
-        return result
+    def sample(self, count: int, seed: int | None = None) -> List[str]:
+        return _sample_without_replacement(self.items, count, seed)
 
 
 class SymbolGenerator(SemanticClassGenerator):
-    """Generates Unicode symbols/emojis."""
+    """Generates Unicode symbols and emoji-like glyphs."""
 
     name = "symbols"
 
-    SYMBOLS = [
-        "★", "☆", "◆", "◇", "○", "●", "◎", "◐", "◑", "◒", "◓",
-        "♠", "♣", "♥", "♦", "✦", "✧", "✪", "✫", "✬", "✭",
-        "✮", "✯", "✰", "✱", "✲", "✳", "✴", "✵", "✶", "✷",
-        "✸", "✹", "✺", "✻", "✼", "✽", "✾", "✿", "❀", "❁",
-        "❂", "❃", "❄", "❅", "❆", "❇", "❈", "❉", "❊", "❋",
-        "▲", "△", "▴", "▵", "▼", "▽", "▾", "▿", "◀", "◁",
-        "▶", "▷", "▸", "▹", "►", "▻", "◂", "◃", "◄", "◅",
-        "⚀", "⚁", "⚂", "⚃", "⚄", "⚅", "⚆", "⚇", "⚈", "⚉",
-        "☀", "☁", "☂", "☃", "☄", "☎", "☏", "☐", "☑", "☒",
-        "☓", "☘", "☙", "☚", "☛", "☜", "☝", "☞", "☟", "☠",
-        "☡", "☢", "☣", "☤", "☥", "☦", "☧", "☨", "☩", "☪",
-        "☫", "☬", "☭", "☮", "☯", "☰", "☱", "☲", "☳", "☴",
-        "☵", "☶", "☷", "☸", "☹", "☺", "☻", "☼", "☽", "☾",
-        "☿", "♀", "♁", "♂", "♃", "♄", "♅", "♆", "♇", "♈",
-        "♉", "♊", "♋", "♌", "♍", "♎", "♏", "♐", "♑", "♒",
-        "♓", "♔", "♕", "♖", "♗", "♘", "♙", "♚", "♛", "♜",
-        "♝", "♞", "♟", "♠", "♡", "♢", "♣", "♤", "♥", "♦",
-        "➊", "➋", "➌", "➍", "➎", "➏", "➐", "➑", "➒", "➓",
-        "←", "↑", "→", "↓", "↔", "↕", "↖", "↗", "↘", "↙",
-        "⇐", "⇒", "⇑", "⇓", "⇔", "⇕", "⇖", "⇗", "⇘", "⇙",
+    RANGES = [
+        (0x2190, 0x21FF),  # arrows
+        (0x2300, 0x23FF),  # technical symbols
+        (0x2460, 0x24FF),  # enclosed alphanumerics
+        (0x2500, 0x257F),  # box drawing
+        (0x25A0, 0x25FF),  # geometric shapes
+        (0x2600, 0x26FF),  # miscellaneous symbols
+        (0x2700, 0x27BF),  # dingbats
+        (0x1F300, 0x1F5FF),  # emoji symbols and pictographs
+        (0x1F600, 0x1F64F),  # emoticons
     ]
 
-    def __init__(self):
-        pass
+    def __init__(self) -> None:
+        symbols: list[str] = []
+        for start, end in self.RANGES:
+            for codepoint in range(start, end + 1):
+                char = chr(codepoint)
+                if unicodedata.category(char)[0] in {"S", "P", "N"}:
+                    symbols.append(char)
+        self.items = list(dict.fromkeys(symbols))
 
-    def sample(self, count: int, seed: int = None) -> List[str]:
-        if seed is not None:
-            random.seed(seed)
-        if count > len(self.SYMBOLS):
-            items = self.SYMBOLS * ((count // len(self.SYMBOLS)) + 2)
-            random.shuffle(items)
-        else:
-            items = random.sample(self.SYMBOLS, count)
-        return items
+    def sample(self, count: int, seed: int | None = None) -> List[str]:
+        return _sample_without_replacement(self.items, count, seed)
 
 
-def get_all_generators() -> dict:
-    """Return all 6 semantic class generators."""
+def get_all_generators() -> dict[str, SemanticClassGenerator]:
+    """Return all six semantic class generators used by WhatCounts."""
     return {
         "addresses": AddressGenerator(),
         "chemicals": ChemicalGenerator(),
@@ -265,10 +250,8 @@ def get_all_generators() -> dict:
     }
 
 
-def shuffle_tokens(item: str, seed: int = None) -> str:
-    """Shuffle tokens within an item string (used for token-shuffle ablation)."""
-    if seed is not None:
-        random.seed(seed)
+def shuffle_tokens(item: str, seed: int | None = None) -> str:
+    """Shuffle whitespace-delimited tokens within an item string."""
     tokens = item.split()
-    random.shuffle(tokens)
+    random.Random(seed).shuffle(tokens)
     return " ".join(tokens)

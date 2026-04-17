@@ -1,36 +1,36 @@
 #!/bin/bash
-# Download all data and models needed for this environment.
+# Download resources for the WhatCounts reproduction.
 #
-# Estimated total download size: ~0 MB
-# All resources are already pre-cached:
-#   - Qwen2.5-1.5B-Instruct: /home/user/shared/models/Qwen2.5-1.5B-Instruct/ (2.9GB)
-#   - Qwen3-1.7B: /home/user/shared/models/Qwen3-1.7B/ (3.8GB)
-#   - MiniMax API (Anthropic-compatible): no download needed
+# Estimated total download size: ~3.1 GB
+# Disk usage after download: ~3.1 GB
 #
-# Packages installed via setup.sh (pip install):
-#   torch, transformers, accelerate, faker, openpyxl, tqdm, requests
+# Verified model metadata URL:
+#   https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/main/config.json
 
-set -e
+set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-echo "WhatCounts — Resource Check"
-echo "=========================="
+mkdir -p data/downloads
 
-echo "Checking local models..."
-if [ -d "/home/user/shared/models/Qwen2.5-1.5B-Instruct" ]; then
-    echo "  Qwen2.5-1.5B-Instruct: OK"
+MODEL_DIR="data/downloads/Qwen2.5-1.5B-Instruct"
+MODEL_ID="Qwen/Qwen2.5-1.5B-Instruct"
+
+echo "WhatCounts resource download"
+echo "============================"
+
+if [ -e "$MODEL_DIR/config.json" ]; then
+    echo "Qwen2.5-1.5B-Instruct already present at $MODEL_DIR"
 else
-    echo "  Qwen2.5-1.5B-Instruct: NOT FOUND"
+    echo "Downloading $MODEL_ID to $MODEL_DIR"
+    if ! command -v huggingface-cli >/dev/null 2>&1; then
+        if command -v uv >/dev/null 2>&1; then
+            uv pip install --system huggingface_hub
+        else
+            python3 -m pip install huggingface_hub
+        fi
+    fi
+    huggingface-cli download "$MODEL_ID" --local-dir "$MODEL_DIR" --local-dir-use-symlinks False
 fi
 
-if [ -d "/home/user/shared/models/Qwen3-1.7B" ]; then
-    echo "  Qwen3-1.7B: OK"
-else
-    echo "  Qwen3-1.7B: NOT FOUND"
-fi
-
-echo ""
-echo "All required resources are pre-cached."
-echo "Python packages will be installed by setup.sh."
 echo "Download complete."

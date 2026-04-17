@@ -9,11 +9,15 @@ set -e
 
 cd /home/user
 
-MODEL_NAME="${MODEL_NAME:-MiniMax-M2.7}"
-MODEL_TYPE="${MODEL_TYPE:-api}"
+MODEL_NAME="${MODEL_NAME:-qwen2.5-1.5b}"
+MODEL_TYPE="${MODEL_TYPE:-local}"
+QUESTIONS_PER_RANGE="${QUESTIONS_PER_RANGE:-20}"
+EXPERIMENT="${EXPERIMENT:-original}"
 
 echo "WhatCounts benchmark runner"
 echo "Model: $MODEL_NAME (type: $MODEL_TYPE)"
+echo "Experiment: $EXPERIMENT"
+echo "Questions per range: $QUESTIONS_PER_RANGE"
 echo ""
 
 # Check dependencies
@@ -24,8 +28,9 @@ python3 -c "import requests; print('requests: OK')" 2>/dev/null || echo "  reque
 python3 -m method.benchmark \
     --model-type "$MODEL_TYPE" \
     --model-name "$MODEL_NAME" \
-    --questions-per-range 20 \
+    --questions-per-range "$QUESTIONS_PER_RANGE" \
     --seed 42 \
+    --experiment "$EXPERIMENT" \
     --output-dir method
 
 echo ""

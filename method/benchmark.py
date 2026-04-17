@@ -24,6 +24,7 @@ def run_benchmark(
     local_model_path: Optional[str] = None,
     num_questions_per_range: int = 20,
     seed: int = 42,
+    experiment: str = "original",
 ) -> Dict[str, Any]:
     """
     Run the WhatCounts benchmark.
@@ -37,6 +38,8 @@ def run_benchmark(
         local_model_path: Path to local model
         num_questions_per_range: Questions per count range per class
         seed: Random seed
+        experiment: Question variant to run: original, explicit_separator,
+            shuffled, or xml_wrapped.
 
     Returns:
         Dict with benchmark results.
@@ -51,15 +54,26 @@ def run_benchmark(
 
     # Generate questions
     print("Generating questions...")
+    variant_kwargs = {
+        "original": {},
+        "explicit_separator": {"explicit_separator": True},
+        "shuffled": {"shuffle_tokens_flag": True},
+        "xml_wrapped": {"xml_wrapped": True},
+    }
+    if experiment not in variant_kwargs:
+        raise ValueError(f"Unknown experiment '{experiment}'. Expected one of {sorted(variant_kwargs)}")
+
     questions = generate_questions(
         count_ranges=COUNT_RANGES,
         questions_per_range=num_questions_per_range,
         seed=seed,
+        **variant_kwargs[experiment],
     )
     print(f"  Generated {len(questions)} questions across {len(set(q.semantic_class for q in questions))} classes")
 
     # Save questions
-    questions_file = os.path.join(questions_output_dir, f"questions_{model_name}.json")
+    safe_name = model_name.replace("/", "__")
+    questions_file = os.path.join(questions_output_dir, f"questions_{experiment}_{safe_name}.json")
     with open(questions_file, "w") as f:
         json.dump([{
             "semantic_class": q.semantic_class,
@@ -82,23 +96,25 @@ def run_benchmark(
         responses = runner.run(prompts, batch_size=1)
     elif model_type == "local":
         from method.local_runner import create_local_runner
-        hf_home = os.environ.get("HF_HOME", "/home/user/shared/models/hf_cache")
+        hf_home = os.environ.get("HF_HOME", "/home/user/data/downloads/hf_cache")
         runner = create_local_runner(
             model_name,
-            base_path=local_model_path or "/home/user/shared/models",
+            base_path=local_model_path or "/home/user/data/downloads",
             hf_home=hf_home,
         )
-        responses = runner.run(prompts, batch_size=8)
+        responses = runner.run(prompts, batch_size=1)
     else:
         raise ValueError(f"Unknown model_type: {model_type}")
 
     print(f"  Got {len(responses)} responses")
 
     # Save responses
-    responses_file = os.path.join(responses_output_dir, f"responses_{model_name}.json")
+    response_stem = safe_name if experiment == "original" else f"{experiment}_{safe_name}"
+    responses_file = os.path.join(responses_output_dir, f"responses_{response_stem}.json")
     with open(responses_file, "w") as f:
         json.dump({
             "model": model_name,
+            "experiment": experiment,
             "questions": [{
                 "semantic_class": q.semantic_class,
                 "items": q.items,
@@ -176,6 +192,8 @@ def main():
                         help="Random seed")
     parser.add_argument("--output-dir", default="method",
                         help="Output directory for responses")
+    parser.add_argument("--experiment", choices=["original", "explicit_separator", "shuffled", "xml_wrapped"],
+                        default="original", help="WhatCounts question variant to run")
     args = parser.parse_args()
 
     result = run_benchmark(
@@ -185,6 +203,7 @@ def main():
         local_model_path=args.local_model_path,
         num_questions_per_range=args.questions_per_range,
         seed=args.seed,
+        experiment=args.experiment,
         responses_output_dir=os.path.join(args.output_dir, "responses"),
     )
 

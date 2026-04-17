@@ -53,10 +53,12 @@ def evaluate_response_file(resp_file: str) -> dict:
     # Extract model name
     fname = os.path.basename(resp_file)
     match = re.match(r'responses_(.+)\.json', fname)
-    model_name = match.group(1) if match else "unknown"
+    model_name = data.get("model") or (match.group(1) if match else "unknown")
+    experiment = data.get("experiment", "original")
 
     return {
         "model": model_name,
+        "experiment": experiment,
         "overall_accuracy": round(metrics["overall_accuracy"], 4),
         "semantic_gap": round(metrics["semantic_gap"], 4),
         "per_class_accuracy": {k: round(v, 4) for k, v in metrics["per_class_accuracy"].items()},
@@ -102,14 +104,27 @@ def main():
             print(f"    {cls:20s}: {acc:.4f}")
         print()
 
-        # Map to experiment — correct structure: experiments -> exp_name -> results -> model_name -> metrics
-        if "whatcounts_main" not in scores["experiments"]:
-            scores["experiments"]["whatcounts_main"] = {"results": {}}
+        # Map response variants to reference experiments.
+        exp_name = {
+            "original": "whatcounts_main",
+            "explicit_separator": "explicit_separator",
+            "xml_wrapped": "xml_wrapping",
+            "shuffled": "token_shuffling",
+        }.get(result["experiment"], result["experiment"])
 
-        scores["experiments"]["whatcounts_main"]["results"][result["model"]] = {
+        if exp_name not in scores["experiments"]:
+            scores["experiments"][exp_name] = {"results": {}}
+
+        row = {
             "avg_accuracy": result["overall_accuracy"],
             "semantic_gap": result["semantic_gap"],
         }
+        if exp_name == "token_shuffling":
+            row = {
+                "shuffled_accuracy": result["overall_accuracy"],
+                "semantic_gap": result["semantic_gap"],
+            }
+        scores["experiments"][exp_name]["results"][result["model"]] = row
 
     with open(output_path, "w") as f:
         json.dump(scores, f, indent=2)

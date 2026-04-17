@@ -14,17 +14,17 @@ python3 -c "import transformers" 2>/dev/null && echo "  transformers: OK" || ech
 python3 -c "import faker" 2>/dev/null && echo "  faker: OK" || echo "  faker: MISSING"
 
 # Install if needed
-if python3 -c "import torch, transformers, faker, requests" 2>/dev/null; then
+if python3 -c "import torch, transformers, faker, requests, huggingface_hub" 2>/dev/null; then
     echo "All packages available."
     python3 -c "import torch; print('torch:', torch.__version__, '| CUDA:', torch.cuda.is_available())"
 else
     echo "Installing packages into system Python (may take several minutes)..."
     if command -v uv 2>/dev/null; then
         echo "Using uv..."
-        uv pip install --system torch transformers accelerate faker requests tqdm 2>&1 | tail -10
+        uv pip install --system torch transformers accelerate faker requests tqdm huggingface_hub 2>&1 | tail -10
     else
         echo "Using pip..."
-        python3 -m pip install torch transformers accelerate faker requests tqdm 2>&1 | tail -10
+        python3 -m pip install torch transformers accelerate faker requests tqdm huggingface_hub 2>&1 | tail -10
     fi
     echo "Installation complete."
     python3 -c "import torch; print('torch:', torch.__version__, '| CUDA:', torch.cuda.is_available())"

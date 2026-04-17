@@ -20,10 +20,10 @@ cd /home/user
 echo "WhatCounts Reproduction"
 echo "======================"
 
-# Step 1: Download (skip if already done)
+# Step 1: Verify downloaded resources
 echo ""
 echo "[1/3] Checking resources..."
-bash scripts/download.sh
+test -e data/downloads/Qwen2.5-1.5B-Instruct/config.json
 
 # Step 2: Run the benchmark
 echo ""

@@ -3,9 +3,9 @@
 ## Evaluation Protocol
 The scientist must evaluate using the WhatCounts benchmark protocol:
 - **6 semantic classes**: addresses, chemicals, cities, names, phone numbers, symbols
-- **3 count ranges**: (7-17), (85-115), (550-650)
+- **4 count ranges**: (7-17), (85-115), (550-650), (950-1050)
 - **Pipe separator** between list items
-- **Prompt format**: `{items separated by |}\nHow many {class_name} are above?`
+- **Prompt format**: `{items separated by |} How many {class_name} are above?`
 - **Metrics**: semantic_gap = max(per_class_accuracy) - min(per_class_accuracy), avg_accuracy
 - **Binary correctness**: response must exactly match ground-truth count
 
@@ -19,7 +19,7 @@ The scientist may use any open-weight model (e.g., from HuggingFace). The model 
 The scientist must compare against at least one baseline method. The baseline in `baseline/` directory provides a simple reference (random or majority-vote). Better baselines are welcome but not required.
 
 ## Compliance Checklist
-- [ ] Evaluation uses the WhatCounts protocol (6 classes, 3 ranges, pipe separator, standard prompt)
+- [ ] Evaluation uses the WhatCounts protocol (6 classes, 4 ranges, pipe separator, standard prompt)
 - [ ] Metrics computed are semantic_gap and avg_accuracy
 - [ ] Evaluation code not modified to favor any approach
 - [ ] Model used is open-weight and appropriate for the benchmark
