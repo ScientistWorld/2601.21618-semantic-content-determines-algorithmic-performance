@@ -47,4 +47,4 @@
 - Explicit separator and XML wrapping variants wrote scores for the corresponding reference experiment groups
 
 ## Stop Justification
-- Stopping at secondary_claims: the core claim and two secondary prompt-format variants are reproduced on an accessible open-weight model. Remaining gaps require proprietary frontier models or additional paper ablations beyond the current budget.
+- Completed at milestone `secondary_claims`.

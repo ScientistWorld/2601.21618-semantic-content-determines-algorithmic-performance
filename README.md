@@ -7,7 +7,7 @@
 
 ## Short Summary
 
-WhatCounts is a controlled benchmark that isolates a single question: does the semantic content of arguments affect LLM algorithmic performance? The paper evaluates counting — one of the simplest algorithmic primitives — using unambiguous, delimited lists with no duplicates or distractors, across six semantic classes (addresses, chemicals, cities, names, phone numbers, emojis). Frontier models (Claude Sonnet 4, DeepSeek V3, Kimi K2, o3) show accuracy varying by over 40% depending solely on what is being counted. Controlled ablations rule out tokenization, item recognition, and list length as explanations.
+WhatCounts is a controlled benchmark that isolates a single question: does the semantic content of arguments affect LLM algorithmic performance? The paper evaluates counting — one of the simplest algorithmic primitives — using unambiguous, delimited lists with no distractors, across six semantic classes (addresses, chemicals, cities, names, phones, symbols). Frontier models (Claude Sonnet 4, DeepSeek V3, Kimi K2, o3) show accuracy varying by over 40% depending solely on what is being counted. Controlled ablations rule out tokenization, item recognition, and list length as explanations.
 
 ## Key Results
 
@@ -32,7 +32,7 @@ Algorithms should be invariant to the meaning of their inputs — counting ten c
 ## Success Criteria
 
 A robust counting implementation should:
-1. Produce accurate counts regardless of semantic class (addresses, chemicals, cities, names, phone numbers, emojis)
+1. Produce accurate counts regardless of semantic class (addresses, chemicals, cities, names, phones, symbols)
 2. Show no significant accuracy variation across semantic classes for the same list length
 3. Maintain accuracy across different count ranges
 4. Remain invariant to formatting choices (separator, XML tags, explicit structure hints)
@@ -48,7 +48,7 @@ WhatCounts: an atomic benchmark isolating semantic invariance in LLM counting. U
 
 ## Approach
 
-1. **Data generation**: Create lists of items from six semantic classes (addresses, chemicals, cities, names, phone numbers, symbols) using public databases and Faker
+1. **Data generation**: Create lists of items from six semantic classes (addresses, chemicals, cities, names, phones, symbols) using public databases, Faker, and released generated benchmark artifacts
 2. **Benchmark evaluation**: Prompt models with counting tasks at various count ranges
 3. **Metric computation**: Calculate per-class accuracy and semantic gap Δsem
 4. **Controlled ablations**: Rule out tokenization, item recognition, separator identification, and token count as explanations
@@ -78,7 +78,7 @@ WhatCounts: an atomic benchmark isolating semantic invariance in LLM counting. U
 - An ideal algorithm would have Δsem ≈ 0
 
 ### Secondary Metrics
-- Per-class accuracy breakdown across count ranges: (7-17), (85-115), (550-650)
+- Per-class accuracy breakdown across count ranges: (7-17), (85-115), (550-650), (950-1050)
 - Wrapping accuracy: ability to identify items (return list with XML tags)
 - Token-shuffled accuracy: counting after shuffling tokens within items
 
@@ -97,17 +97,16 @@ For counting accuracy within each class, models range from ~20% to ~90% accuracy
 ## Evaluation Protocol
 
 ### Data Generation
-For each semantic class (addresses, chemicals, cities, names, phone numbers, symbols):
+For each semantic class (addresses, chemicals, cities, names, phones, symbols):
 1. Sample 20 different questions per count range
-2. Use 4 count ranges: (7-17), (85-115), (550-650)
+2. Use 4 count ranges: (7-17), (85-115), (550-650), (950-1050)
 3. Use pipe (|) as separator between items
 4. All lists contain unique items with no duplicates or distractors
 5. Use seed 42 for reproducibility
 
 ### Prompt Format
 ```
-{items separated by |}
-How many {field_name} are above?
+{items separated by |} How many {field_name} are above?
 ```
 
 ### Scoring
@@ -209,12 +208,64 @@ How many {field_name} are above?
 
 </details>
 
+### Iteration 1: gpt-5.4
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 39m | **GPU**: 0.3h
+- **Jobs**: 3 total (2 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-04-13] - method_runs
+- Full WhatCounts benchmark pipeline implemented and validated
+- MiniMax API evaluation shows 30% semantic gap (core claim demonstrated)
+- GPU job submitted for Qwen2.5-1.5B-Instruct for reliable local evaluation
+- Waiting for Qwen GPU job results to confirm core_claim
+
+### [2026-04-17 05:41] - method_runs
+- Rechecked the paper and official `lamalab-org/whatcounts` artifacts
+- Restored the official fourth count range `(950, 1050)`
+- Fixed generators so all classes remain duplicate-free at the largest range
+- Switched local model loading to portable `data/downloads/` paths and prepared a Qwen2.5-1.5B smoke job
+
+### [2026-04-17 06:18] - method_runs
+- Audited the prior workspace after milestone reset
+- Found that the core protocol was implemented, but the main benchmark used locally synthesized item pools rather than official generated questions
+- Extracted and wired the official main WhatCounts pipe-separator question artifacts for the next local model job
+
+### [2026-04-17 06:30] - method_runs
+- Environment setup failed before the GPU job because `python3` was missing from the built image
+- Switched the container to a Python base image and kept Python package installation in `setup.sh`
+- Resubmitting the same Qwen2.5-1.5B smoke evaluation on official main questions
+
+### [2026-04-17 06:45] - method_runs
+- The retry reached a GPU with CUDA-enabled torch and generated the official 120-question smoke set
+- The run failed before inference due to an incompatible `transformers`/`huggingface_hub` pair
+- Pinned compatible Hugging Face package versions and added a setup-time import check for `huggingface_hub.lfs`
+
+### [2026-04-17 07:05] - method_runs
+- Setup installed the pinned Hugging Face stack but failed on a partial Faker package (`faker.factory` missing)
+- Pinned `Faker==25.9.1` and added a forced Faker repair step before setup validation
+- Resubmitting the same official-question Qwen smoke evaluation
+
+### [2026-04-17 07:20] - core_claim
+- Qwen2.5-1.5B-Instruct completed a 120-prompt official WhatCounts smoke run on GPU
+- Reproduced a 0.25 semantic gap under the fixed prompt format, supporting the paper's central semantic-dependence claim
+- Prepared a full 480-question main run plus explicit-separator and XML prompt variants using the same official item lists
+
+### [2026-04-17 07:45] - secondary_claims
+- Qwen2.5-1.5B-Instruct completed full 480-question runs for the main prompt, explicit separator, and XML wrapping variants
+- Main prompt reproduced a semantic gap of 0.1000 with avg_accuracy 0.0292
+- Explicit separator and XML wrapping variants wrote scores for the corresponding reference experiment groups
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: secondary_claims**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `secondary_claims`.
