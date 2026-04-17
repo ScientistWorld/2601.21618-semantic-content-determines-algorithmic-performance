@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: method_runs
-notes: "Retry after repairing the pinned Faker dependency in setup. Runs Qwen2.5-1.5B-Instruct on official WhatCounts main questions (5 questions/class/range, 120 prompts) and writes scores."
+milestone: core_claim
+notes: "Full Qwen2.5-1.5B-Instruct evaluation on official WhatCounts items: original, explicit separator, and XML wrapping with 20 questions/class/range (1440 prompts total)."

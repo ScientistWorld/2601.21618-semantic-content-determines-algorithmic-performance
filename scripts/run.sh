@@ -77,19 +77,27 @@ echo ""
 mkdir -p method/responses
 mkdir -p scoring
 
-# Run the benchmark
+# Run the benchmark. By default we cover the paper's main setting and two
+# prompt-format variants that are also listed in reference.json.
 echo "========================================"
 echo "Running WhatCounts benchmark..."
 echo "========================================"
 echo ""
 
-python3 -m method.benchmark \
-    --model-type "$MODEL_TYPE" \
-    --model-name "$MODEL_NAME" \
-    --questions-per-range "${QUESTIONS_PER_RANGE:-5}" \
-    --seed 42 \
-    --experiment "${EXPERIMENT:-original}" \
-    --output-dir method
+EXPERIMENTS="${EXPERIMENTS:-original explicit_separator xml_wrapped}"
+QUESTIONS_PER_RANGE="${QUESTIONS_PER_RANGE:-20}"
+
+for EXPERIMENT_NAME in $EXPERIMENTS; do
+    echo ""
+    echo "---- Experiment: $EXPERIMENT_NAME | questions/range: $QUESTIONS_PER_RANGE ----"
+    python3 -m method.benchmark \
+        --model-type "$MODEL_TYPE" \
+        --model-name "$MODEL_NAME" \
+        --questions-per-range "$QUESTIONS_PER_RANGE" \
+        --seed 42 \
+        --experiment "$EXPERIMENT_NAME" \
+        --output-dir method
+done
 
 echo ""
 echo "========================================"

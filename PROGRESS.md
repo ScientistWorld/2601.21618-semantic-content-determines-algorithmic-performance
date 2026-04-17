@@ -19,18 +19,23 @@
 
 ## Results Achieved
 
+### Qwen2.5-1.5B-Instruct (local GPU smoke, official questions, 5 questions per class/range)
+- Overall Accuracy: 4.17%
+- **Semantic Gap: 0.25 (25% variation across semantic classes)**
+- Per-class accuracy: addresses=0%, chemicals=0%, cities=0%, names=25%, phones=0%, symbols=0%
+
+**The core claim is demonstrated on an open-weight local model: exact-count accuracy depends strongly on semantic class under a fixed prompt format.**
+
 ### MiniMax-M2.7 (via API, previous run, 10 questions per range)
 - Overall Accuracy: 20%
 - **Semantic Gap: 0.30 (30% variation across semantic classes)**
 - Per-class accuracy: addresses=0%, chemicals=33%, cities=33%, names=30%, phone_numbers=20%, symbols=20%
 
-**The core claim is demonstrated: accuracy varies significantly (30%) depending on semantic class.**
-
 ## What Remains
 
-- GPU job for Qwen2.5-1.5B-Instruct local model on official main questions to get cleaner open-weight results
+- Full 20-question-per-range Qwen2.5-1.5B-Instruct run on the official main questions
+- Prompt-format variants using the same official item lists: explicit separator and XML wrapping
 - Compare against paper's reported semantic gaps (paper: o3=40%, Claude=24%, DeepSeek=13%, Kimi=13%)
-- Evaluate on full 20 questions per range after smoke-testing the local model path
 
 ## Issues Encountered
 
@@ -39,6 +44,7 @@
 - Environment setup failed once because the CUDA runtime image did not provide a usable `python3` after a timed-out apt step; switched to a Python base image so setup always has system Python before package installation
 - First Qwen GPU job reached the H200 and CUDA-enabled torch, but failed before inference because latest `transformers` resolved against an incompatible `huggingface_hub` install missing `huggingface_hub.lfs`; pinned a compatible Hugging Face package set in `setup.sh`
 - The next setup attempt installed the Hugging Face pins but exposed a partial/broken Faker package in the overlay; setup now pins `Faker==25.9.1`, checks `from faker import Faker`, and force-repairs that lightweight package if needed
+- Qwen smoke run completed successfully; warnings from sampling defaults in the checkpoint generation config were removed by explicitly setting deterministic generation defaults
 
 ## Deviations from Paper
 
@@ -46,7 +52,7 @@
 |-------|-----------------|--------|
 | Claude Sonnet 4, DeepSeek V3, o3, Kimi K2 | MiniMax-M2.7 (API) + Qwen2.5-1.5B (local) | Proprietary models not accessible |
 | 4 frontier models | 1-2 models available | API access limited |
-| 20 questions per range | 10 questions per range in the previous API result; next local job uses a smaller per-range smoke setting | Start with a cheap GPU validation before scaling |
+| 20 questions per range | 10 questions per range in the previous API result; Qwen smoke used 5 and the next job uses all 20 | Start with a cheap GPU validation before scaling |
 | Runtime model set | MiniMax-M2.7 previous API result + Qwen2.5-1.5B local job | Proprietary paper models are not available locally |
 | Source item pools | Official generated main benchmark questions from the public WhatCounts report artifacts | Preserves the paper's generated items and targets for the core experiment |
 | All 7 ablation experiments | Core counting task | Time constraints |

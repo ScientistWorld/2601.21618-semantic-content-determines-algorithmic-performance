@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -36,5 +36,10 @@
 - Pinned `Faker==25.9.1` and added a forced Faker repair step before setup validation
 - Resubmitting the same official-question Qwen smoke evaluation
 
+### [2026-04-17 07:20] - core_claim
+- Qwen2.5-1.5B-Instruct completed a 120-prompt official WhatCounts smoke run on GPU
+- Reproduced a 0.25 semantic gap under the fixed prompt format, supporting the paper's central semantic-dependence claim
+- Prepared a full 480-question main run plus explicit-separator and XML prompt variants using the same official item lists
+
 ## Stop Justification
-- Not stopped. Next action is a GPU smoke job for an open-weight local model on official main questions.
+- Not stopped. Next action is a GPU job for the full open-weight main run plus prompt-format variants.

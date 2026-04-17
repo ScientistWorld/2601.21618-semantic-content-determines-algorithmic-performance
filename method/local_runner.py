@@ -65,6 +65,13 @@ class LocalRunner:
 
         self.model.to(self.device)
         self.model.eval()
+        # Qwen instruct checkpoints ship sampling defaults in generation_config.
+        # The paper evaluation uses deterministic decoding, so clear those
+        # defaults to avoid warnings and accidental sampling drift.
+        self.model.generation_config.do_sample = False
+        self.model.generation_config.temperature = None
+        self.model.generation_config.top_p = 1.0
+        self.model.generation_config.top_k = 0
 
         print(f"Model loaded. Device: {self.device}")
 

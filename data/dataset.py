@@ -100,19 +100,37 @@ def generate_questions(
         count_ranges = COUNT_RANGES
 
     official_path = Path(data_dir) / "official_questions.json" if data_dir else OFFICIAL_QUESTIONS_PATH
-    if (
-        use_official
-        and not explicit_separator
-        and not shuffle_tokens_flag
-        and not xml_wrapped
-        and official_path.exists()
-    ):
-        return load_official_questions(
+    if use_official and official_path.exists():
+        official_questions = load_official_questions(
             input_path=str(official_path),
             semantic_classes=semantic_classes,
             count_ranges=count_ranges,
             questions_per_range=questions_per_range,
         )
+        if not explicit_separator and not shuffle_tokens_flag and not xml_wrapped:
+            return official_questions
+
+        transformed = []
+        for q in official_questions:
+            variant_seed = seed + q.question_index
+            items_text, prompt = generate_prompt(
+                q.items,
+                q.semantic_class,
+                explicit_separator=explicit_separator,
+                shuffle_tokens_flag=shuffle_tokens_flag,
+                xml_wrapped=xml_wrapped,
+                seed=variant_seed,
+            )
+            transformed.append(Question(
+                semantic_class=q.semantic_class,
+                items=q.items,
+                ground_truth=q.ground_truth,
+                items_text=items_text,
+                prompt=prompt,
+                count_range=q.count_range,
+                question_index=q.question_index,
+            ))
+        return transformed
 
     if semantic_classes is None:
         semantic_classes = ["addresses", "chemicals", "cities", "names", "phones", "symbols"]
