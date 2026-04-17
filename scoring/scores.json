@@ -7,8 +7,24 @@
           "semantic_gap": 0.3
         },
         "qwen2.5-1.5b": {
-          "avg_accuracy": 0.0417,
-          "semantic_gap": 0.25
+          "avg_accuracy": 0.0292,
+          "semantic_gap": 0.1
+        }
+      }
+    },
+    "explicit_separator": {
+      "results": {
+        "qwen2.5-1.5b": {
+          "avg_accuracy": 0.0208,
+          "semantic_gap": 0.0375
+        }
+      }
+    },
+    "xml_wrapping": {
+      "results": {
+        "qwen2.5-1.5b": {
+          "avg_accuracy": 0.0708,
+          "semantic_gap": 0.1875
         }
       }
     }
