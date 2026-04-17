@@ -5,6 +5,10 @@
         "MiniMax-M2.7": {
           "avg_accuracy": 0.2,
           "semantic_gap": 0.3
+        },
+        "qwen2.5-1.5b": {
+          "avg_accuracy": 0.0417,
+          "semantic_gap": 0.25
         }
       }
     }
