@@ -30,6 +30,12 @@
           "semantic_gap": 0.1,
           "range_accuracy_gap": 0.1083
         },
+        "qwen2.5-14b": {
+          "avg_accuracy": 0.1104,
+          "worst_half_class_accuracy": 0.0542,
+          "semantic_gap": 0.1625,
+          "range_accuracy_gap": 0.4417
+        },
         "qwen2.5-7b": {
           "avg_accuracy": 0.0354,
           "worst_half_class_accuracy": 0.0167,
