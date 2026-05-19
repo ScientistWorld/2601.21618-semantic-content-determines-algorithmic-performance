@@ -3,7 +3,7 @@ import os
 from typing import List, Optional
 
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 
 _REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _DEFAULT_DOWNLOADS_DIR = os.path.join(_REPO_ROOT, "data", "downloads")
@@ -17,7 +17,7 @@ class LocalRunner:
         model_path: str,
         device: str = "auto",
         max_new_tokens: int = 32,
-        max_input_tokens: int = 32768,
+        max_input_tokens: int | None = None,
         temperature: float = 0.0,
         batch_size: int = 1,
         hf_home: str = None,
@@ -35,7 +35,7 @@ class LocalRunner:
         """
         self.model_path = model_path
         self.max_new_tokens = max_new_tokens
-        self.max_input_tokens = max_input_tokens
+        self.max_input_tokens = max_input_tokens or int(os.environ.get("MAX_INPUT_TOKENS", "131072"))
         self.temperature = temperature
         self.batch_size = batch_size
 
@@ -51,8 +51,15 @@ class LocalRunner:
             local_files_only=True,
             trust_remote_code=True,
         )
+        config = AutoConfig.from_pretrained(
+            model_path,
+            local_files_only=True,
+            trust_remote_code=True,
+        )
+        self._configure_long_context(config)
         self.model = AutoModelForCausalLM.from_pretrained(
             model_path,
+            config=config,
             local_files_only=True,
             trust_remote_code=True,
             torch_dtype=torch.float16 if torch.cuda.is_available() else torch.float32,
@@ -77,6 +84,37 @@ class LocalRunner:
         self.model.generation_config.top_k = None
 
         print(f"Model loaded. Device: {self.device}")
+
+    def _configure_long_context(self, config) -> None:
+        """Enable supported long-context settings or fail before truncation.
+
+        The paper's largest WhatCounts lists can exceed the default 32k context
+        of Qwen2.5 checkpoints, especially for chemicals. Qwen2.5 supports YaRN
+        rotary scaling for longer contexts; use it explicitly instead of
+        silently dropping list items during tokenization.
+        """
+        configured_limit = getattr(config, "max_position_embeddings", None)
+        model_type = str(getattr(config, "model_type", "")).lower()
+        if configured_limit and self.max_input_tokens <= configured_limit:
+            return
+
+        if model_type == "qwen2":
+            original_limit = int(configured_limit or 32768)
+            factor = max(1.0, self.max_input_tokens / original_limit)
+            config.rope_scaling = {
+                "type": "yarn",
+                "factor": factor,
+                "original_max_position_embeddings": original_limit,
+            }
+            config.max_position_embeddings = self.max_input_tokens
+            print(
+                "Enabled Qwen2.5 YaRN long-context scaling: "
+                f"{original_limit} -> {self.max_input_tokens} tokens"
+            )
+            return
+
+        if configured_limit:
+            self.max_input_tokens = configured_limit
 
     def _format_prompt(self, prompt: str) -> str:
         """Format a prompt for causal LM."""
@@ -121,9 +159,14 @@ class LocalRunner:
                 formatted,
                 return_tensors="pt",
                 padding=True,
-                truncation=True,
-                max_length=self.max_input_tokens,
+                truncation=False,
             )
+            if inputs["input_ids"].shape[1] > self.max_input_tokens:
+                raise ValueError(
+                    "Prompt exceeds configured model context without truncation: "
+                    f"{inputs['input_ids'].shape[1]} tokens > {self.max_input_tokens}. "
+                    "Use a longer-context model or reduce the scored count ranges."
+                )
             inputs = {k: v.to(self.device) for k, v in inputs.items()}
 
             with torch.no_grad():

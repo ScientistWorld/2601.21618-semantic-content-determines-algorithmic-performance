@@ -45,6 +45,7 @@ QUESTIONS_PER_RANGE="${QUESTIONS_PER_RANGE:-20}"
 echo "Model: $MODEL_TYPE / $MODEL_NAME"
 echo "Experiments: $EXPERIMENTS"
 echo "Questions per range: $QUESTIONS_PER_RANGE"
+echo "Max input tokens: ${MAX_INPUT_TOKENS:-131072}"
 echo ""
 
 if [ "$MODEL_TYPE" = "local" ]; then

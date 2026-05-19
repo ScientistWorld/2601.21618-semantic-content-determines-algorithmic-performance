@@ -3,6 +3,7 @@
 ## What Works
 
 - Full WhatCounts benchmark implementation (official question loading, model inference, evaluation)
+- Local HuggingFace inference now avoids silent truncation: Qwen2.5 models enable YaRN long-context scaling for the largest WhatCounts lists, and any prompt still exceeding the configured context raises an error instead of dropping items.
 - Evaluation now aligns each response to fixed labels from `data/official_questions.json` using semantic class, count range, and question index. It no longer trusts `ground_truth` embedded in method response artifacts.
 - Train/test split evaluators also align response files to the fixed official manifest before slicing and scoring.
 - Full and split evaluators skip incomplete response artifacts, so partial runs cannot support scoring claims.
@@ -77,6 +78,7 @@ This is the strongest valid local run set. It is above the lightweight midpoint 
 
 ## What Remains
 
+- Regenerate Qwen2.5-14B-Instruct scores after the no-truncation/long-context runner fix. The previous local artifacts are retained but should be treated as provisional because long chemical prompts may have been truncated.
 - Higher milestones would require reproducing additional ablations from the paper or running larger/proprietary frontier models; the reusable gym now covers the core benchmark and two representation-control settings.
 - Proprietary paper models remain unavailable; reproduced scores currently come from saved MiniMax-M2.7, Qwen2.5, and Qwen3 artifacts.
 - Additional paper ablations beyond explicit separator and XML wrapping are not reproduced in this workspace
@@ -84,6 +86,7 @@ This is the strongest valid local run set. It is above the lightweight midpoint 
 
 ## Issues Encountered
 
+- A continuation audit found that `method/local_runner.py` tokenized with `truncation=True` and a 32k input cap. This could silently remove items from large `(950, 1050)` lists, especially chemicals. The runner now uses Qwen2.5 YaRN scaling up to 131072 tokens by default and raises on any remaining over-context prompt. An untruncated Qwen2.5-14B rerun is being submitted before claiming the final milestone.
 - Current turn audit confirmed the implementation matches the paper's actual WhatCounts procedure: fixed duplicate-free semantic-class lists, pipe-separated prompts, exact-count correctness, and semantic-gap scoring. The remaining issue is not method fidelity but weak open-weight model performance on saved runs.
 - Qwen2.5-14B explicit-separator and XML-wrapped runs completed cleanly and refreshed full, train, and held-out test score artifacts.
 - Qwen2.5-14B main run completed cleanly on GPU. `scoring/reference.json` had to be updated to include the new local baseline key before `python3 validate.py --compare` could validate the new scores.
