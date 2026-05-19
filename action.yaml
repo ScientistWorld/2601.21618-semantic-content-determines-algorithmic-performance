@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-gpus: 0
+action: pending
+gpus: 1
 test: false
-milestone: core_claim_plus
-notes: "Qwen2.5-14B completed the full WhatCounts main benchmark plus explicit-separator and XML-wrapped variants. Scores show non-trivial exact-count accuracy with persistent semantic-class gaps across prompt formats, and the environment/evaluation scripts validate successfully."
+milestone: core_claim
+notes: ""
