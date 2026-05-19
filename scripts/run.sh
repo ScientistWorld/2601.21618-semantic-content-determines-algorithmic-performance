@@ -87,7 +87,7 @@ echo "Running WhatCounts benchmark..."
 echo "========================================"
 echo ""
 
-EXPERIMENTS="${EXPERIMENTS:-original}"
+EXPERIMENTS="${EXPERIMENTS:-explicit_separator xml_wrapped}"
 QUESTIONS_PER_RANGE="${QUESTIONS_PER_RANGE:-20}"
 MODEL_TYPE="${MODEL_TYPE:-local}"
 

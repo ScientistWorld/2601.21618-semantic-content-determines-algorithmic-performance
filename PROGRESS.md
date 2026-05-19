@@ -37,6 +37,11 @@
 The full run reproduces the paper's evaluation structure for the main benchmark
 and two prompt-format variants on an accessible open-weight model.
 
+### Qwen2.5-7B-Instruct (local GPU main run, official questions, 20 questions per class/range)
+- Main prompt: avg_accuracy=0.0354, semantic_gap=0.0750
+
+The 7B main benchmark finished in under ten minutes on one GPU. It improves exact-count accuracy relative to the 1.5B model but does not yet outperform the strongest saved MiniMax artifact, so the remaining prompt variants are being submitted for matching local coverage.
+
 ### Qwen3-1.7B (local GPU full run, official questions, 20 questions per class/range)
 - Main prompt: avg_accuracy=0.0063, semantic_gap=0.0250
 - Explicit separator prompt: avg_accuracy=0.0021, semantic_gap=0.0125
@@ -56,7 +61,7 @@ Qwen3-1.7B completes the same three experiment groups, but its exact-count accur
 ## What Remains
 
 - Proprietary paper models remain unavailable; reproductions use MiniMax-M2.7 API results from the prior run and Qwen2.5-1.5B-Instruct local results
-- Qwen2.5-7B main-benchmark run is being submitted to test whether a stronger open local model gives a more meaningful fully local core-claim result
+- Qwen2.5-7B explicit-separator and XML-wrapped runs are being submitted to complete the same prompt-variant coverage as the smaller local models
 - Additional paper ablations beyond explicit separator and XML wrapping are not reproduced in this workspace
 - Compare against paper's reported semantic gaps (paper: o3=40%, Claude=24%, DeepSeek=13%, Kimi=13%)
 

@@ -23,3 +23,7 @@
 - Qwen3-1.7B completed the main, explicit-separator, and XML-wrapped WhatCounts experiments with saved response artifacts and updated scores.
 - The Qwen3 exact-count results are weak on the main benchmark, so a stronger open local model was added for a follow-up main-benchmark run.
 - Downloaded Qwen2.5-7B-Instruct, added it to the local model map, and prepared the next job to run the main WhatCounts experiment only.
+
+### [2026-05-19 21:50] - core_claim_plus
+- Qwen2.5-7B-Instruct completed the main WhatCounts benchmark with avg_accuracy=0.0354 and semantic_gap=0.0750.
+- Prepared a follow-up job for Qwen2.5-7B on the explicit-separator and XML-wrapped prompt variants to complete local 7B coverage across all scored experiments.
