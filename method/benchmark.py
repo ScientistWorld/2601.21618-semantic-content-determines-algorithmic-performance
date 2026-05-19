@@ -97,6 +97,7 @@ def run_benchmark(
         from method.api_runner import create_api_runner
         runner = create_api_runner(model_name, api_key)
         responses = runner.run(prompts, batch_size=1)
+        runner_config = {"type": "api"}
     elif model_type == "local":
         from method.local_runner import create_local_runner
         hf_home = os.environ.get("HF_HOME", _DEFAULT_HF_HOME)
@@ -106,6 +107,13 @@ def run_benchmark(
             hf_home=hf_home,
         )
         responses = runner.run(prompts, batch_size=1)
+        runner_config = {
+            "type": "local",
+            "model_path": getattr(runner, "model_path", None),
+            "max_input_tokens": getattr(runner, "max_input_tokens", None),
+            "max_new_tokens": getattr(runner, "max_new_tokens", None),
+            "temperature": getattr(runner, "temperature", None),
+        }
     else:
         raise ValueError(f"Unknown model_type: {model_type}")
 
@@ -118,6 +126,7 @@ def run_benchmark(
         json.dump({
             "model": model_name,
             "experiment": experiment,
+            "runner_config": runner_config,
             "questions": [{
                 "semantic_class": q.semantic_class,
                 "items": q.items,

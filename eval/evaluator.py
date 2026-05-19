@@ -1,13 +1,17 @@
+"""Compatibility evaluation orchestrator for WhatCounts benchmark.
+
+The authoritative scorer is :mod:`eval.score`, which aligns response artifacts
+against the fixed official question manifest before reading labels.  This
+module keeps the older ``evaluate_all_experiments`` API available without
+reintroducing label leakage from method-produced question JSON.
 """
-Evaluation orchestrator for WhatCounts benchmark.
-Computes metrics and writes scores.json.
-"""
+import glob
 import json
 import os
-from pathlib import Path
-from typing import Dict, Any
+from typing import Any, Dict
 
 from eval.parse import compute_accuracy, compute_accuracy_by_range
+from eval.score import evaluate_response_file
 
 
 def load_reference(path: str = "scoring/reference.json") -> dict:
@@ -90,61 +94,45 @@ def evaluate_all_experiments(
     output_path: str = "scoring/scores.json",
     reference_path: str = "scoring/reference.json",
 ) -> Dict[str, Any]:
-    """
-    Evaluate all experiments found in the method directory.
+    """Evaluate all response files using the manifest-based scorer.
 
-    Looks for response files matching patterns and evaluates each.
-    Writes results to scoring/scores.json.
+    ``method_dir`` may point either at ``method/responses`` or at ``method``.
+    The output mirrors ``eval/score.py`` so future agents get the same scores
+    regardless of which evaluator entry point they call.
     """
-    reference = None
-    if os.path.exists(reference_path):
-        with open(reference_path) as f:
-            reference = json.load(f)
+    responses_dir = method_dir
+    if os.path.isdir(os.path.join(method_dir, "responses")):
+        responses_dir = os.path.join(method_dir, "responses")
 
-    results = {}
+    response_files = sorted(glob.glob(os.path.join(responses_dir, "responses_*.json")))
+    scores = {"experiments": {}}
     experiments_found = []
 
-    # Find all response files
-    if os.path.exists(method_dir):
-        for fname in os.listdir(method_dir):
-            if fname.startswith("responses_") and fname.endswith(".json"):
-                exp_name = fname[len("responses_"):-len(".json")]
+    for response_file in response_files:
+        result = evaluate_response_file(response_file)
+        if result is None or "skip_reason" in result:
+            continue
 
-                fpath = os.path.join(method_dir, fname)
-                with open(fpath) as f:
-                    data = json.load(f)
-
-                questions = data.get("questions", [])
-                responses = data.get("responses", [])
-
-                if not questions:
-                    continue
-
-                # Convert dict questions back to Question objects if needed
-                from dataclasses import dataclass
-                @dataclass
-                class Question:
-                    semantic_class: str
-                    items: list
-                    ground_truth: int
-                    items_text: str
-                    prompt: str
-                    count_range: str
-                    question_index: int
-
-                q_objs = []
-                for q in questions:
-                    if isinstance(q, dict):
-                        q_objs.append(Question(**q))
-                    else:
-                        q_objs.append(q)
-
-                exp_result = evaluate_experiment(q_objs, responses, exp_name, reference)
-                results[exp_name] = exp_result
-                experiments_found.append(exp_name)
-
-    # Structure results like reference.json
-    scores = {"experiments": results}
+        exp_name = {
+            "original": "whatcounts_main",
+            "explicit_separator": "explicit_separator",
+            "xml_wrapped": "xml_wrapping",
+            "shuffled": "token_shuffling",
+        }.get(result["experiment"], result["experiment"])
+        row = {
+            "avg_accuracy": result["overall_accuracy"],
+            "worst_half_class_accuracy": result["worst_half_class_accuracy"],
+            "semantic_gap": result["semantic_gap"],
+            "range_accuracy_gap": result["range_accuracy_gap"],
+        }
+        if exp_name == "token_shuffling":
+            row = {
+                "shuffled_accuracy": result["overall_accuracy"],
+                "semantic_gap": result["semantic_gap"],
+            }
+        scores["experiments"].setdefault(exp_name, {"results": {}})
+        scores["experiments"][exp_name]["results"][result["model"]] = row
+        experiments_found.append(f"{exp_name}:{result['model']}")
 
     # Write output
     os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
