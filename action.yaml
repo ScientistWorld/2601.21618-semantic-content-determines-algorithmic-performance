@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Re-run CPU train/test scoring after removing non-metric metadata from split score rows."
+notes: "Disjoint stratified train/test split; 40 train metrics and 40 test metrics; method keys match, validation passes, max avg-accuracy split gap is 0.0416."
