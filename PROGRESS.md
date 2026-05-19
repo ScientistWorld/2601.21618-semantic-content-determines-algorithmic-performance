@@ -86,6 +86,7 @@ This is the strongest valid local run set. It is above the lightweight midpoint 
 
 ## Issues Encountered
 
+- No-truncation rerun job `5634c46d-12c` failed before model loading with `UnboundLocalError: cannot access local variable 'os'` in `method/local_runner.py`. The cause was an inner `import os` inside `LocalRunner.__init__`, which made Python treat `os` as a local variable before `os.environ` was read. Removed the inner import and resubmitting the same Qwen2.5-14B rerun.
 - A continuation audit found that `method/local_runner.py` tokenized with `truncation=True` and a 32k input cap. This could silently remove items from large `(950, 1050)` lists, especially chemicals. The runner now uses Qwen2.5 YaRN scaling up to 131072 tokens by default and raises on any remaining over-context prompt. An untruncated Qwen2.5-14B rerun is being submitted before claiming the final milestone.
 - Current turn audit confirmed the implementation matches the paper's actual WhatCounts procedure: fixed duplicate-free semantic-class lists, pipe-separated prompts, exact-count correctness, and semantic-gap scoring. The remaining issue is not method fidelity but weak open-weight model performance on saved runs.
 - Qwen2.5-14B explicit-separator and XML-wrapped runs completed cleanly and refreshed full, train, and held-out test score artifacts.

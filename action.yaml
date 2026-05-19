@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Rerun Qwen2.5-14B WhatCounts main, explicit-separator, and XML-wrapped experiments after fixing long-prompt handling and evaluator packaging."
+notes: "Retry Qwen2.5-14B WhatCounts main, explicit-separator, and XML-wrapped experiments after fixing the LocalRunner os scoping crash from job 5634c46d-12c."

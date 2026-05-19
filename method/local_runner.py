@@ -41,7 +41,6 @@ class LocalRunner:
 
         # Set HF cache path if provided
         if hf_home:
-            import os
             os.environ["HF_HOME"] = hf_home
             os.environ["HF_HUB_ENABLE_HF_TRANSFER"] = "0"
 
