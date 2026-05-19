@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -9,3 +9,8 @@
 - Verified `python3 validate.py --compare` passes, with no `eval/` or `data/` imports from `method/`.
 - Re-scored saved artifacts: MiniMax-M2.7 achieves avg_accuracy=0.2000 and semantic_gap=0.3000 on the main benchmark; Qwen2.5-1.5B reproduces the protocol locally on main, explicit-separator, and XML-wrapped variants.
 - Submitted an additional local Qwen3-1.7B run to expand coverage across the same three scored experiments.
+
+### [2026-05-19 20:53] - core_claim_plus
+- Audited the implementation and evaluation contract: `eval/` scores saved artifacts only and does not import `method/`; `data/` is independent from `method/`.
+- Restored `core_claim_plus` because the workspace already reproduces the main WhatCounts claim and two prompt-format ablations with the implemented benchmark pipeline.
+- Updated `scripts/reproduce.sh` so a fresh end-to-end run covers all currently scored experiments through the configurable benchmark job path.

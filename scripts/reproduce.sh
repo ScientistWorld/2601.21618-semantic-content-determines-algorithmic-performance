@@ -23,12 +23,27 @@ echo "======================"
 # Step 1: Verify downloaded resources
 echo ""
 echo "[1/3] Checking resources..."
-test -e data/downloads/Qwen2.5-1.5B-Instruct/config.json
+MODEL_NAME="${MODEL_NAME:-qwen3-1.7b}"
+MODEL_TYPE="${MODEL_TYPE:-local}"
+EXPERIMENTS="${EXPERIMENTS:-original explicit_separator xml_wrapped}"
+QUESTIONS_PER_RANGE="${QUESTIONS_PER_RANGE:-20}"
+
+MODEL_DIR_NAME="$MODEL_NAME"
+case "$(printf '%s' "$MODEL_NAME" | tr '[:upper:]' '[:lower:]')" in
+    qwen2.5-1.5b) MODEL_DIR_NAME="Qwen2.5-1.5B-Instruct" ;;
+    qwen3-1.7b|qwen3-1.7b-instruct) MODEL_DIR_NAME="Qwen3-1.7B" ;;
+esac
+
+test -e "data/downloads/$MODEL_DIR_NAME/config.json"
+export MODEL_NAME MODEL_TYPE EXPERIMENTS QUESTIONS_PER_RANGE
 
 # Step 2: Run the benchmark
 echo ""
 echo "[2/3] Running WhatCounts benchmark..."
-bash scripts/method.sh
+echo "Model: $MODEL_TYPE / $MODEL_NAME"
+echo "Experiments: $EXPERIMENTS"
+echo "Questions per range: $QUESTIONS_PER_RANGE"
+bash scripts/run.sh
 
 # Step 3: Evaluate
 echo ""
