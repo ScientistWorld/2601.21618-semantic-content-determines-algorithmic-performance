@@ -38,18 +38,18 @@ esac
 test -e "data/downloads/$MODEL_DIR_NAME/config.json"
 export MODEL_NAME MODEL_TYPE EXPERIMENTS QUESTIONS_PER_RANGE
 
-# Step 2: Run the benchmark
+# Step 2: Run the benchmark and full-score evaluator
 echo ""
-echo "[2/3] Running WhatCounts benchmark..."
+echo "[2/3] Running WhatCounts benchmark and evaluator..."
 echo "Model: $MODEL_TYPE / $MODEL_NAME"
 echo "Experiments: $EXPERIMENTS"
 echo "Questions per range: $QUESTIONS_PER_RANGE"
 bash scripts/run.sh
 
-# Step 3: Evaluate
+# Step 3: Verify score artifact
 echo ""
-echo "[3/3] Evaluating results..."
-bash scripts/evaluate.sh
+echo "[3/3] Verifying results..."
+test -s scoring/scores.json
 
 echo ""
 echo "======================"

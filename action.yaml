@@ -1,4 +1,5 @@
 action: done
 gpus: 0
 test: false
-notes: "Disjoint stratified train/test split; 40 train metrics and 40 test metrics; method keys match, validation passes, max avg-accuracy split gap is 0.0416."
+milestone: core_claim
+notes: "Core WhatCounts method is runnable again by default; saved full-scale runs support semantic-class counting dependence, and split scores validate for future gym use."
