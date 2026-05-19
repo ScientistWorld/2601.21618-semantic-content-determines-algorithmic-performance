@@ -23,8 +23,8 @@
     "xml_wrapping": {
       "results": {
         "qwen2.5-1.5b": {
-          "avg_accuracy": 0.0708,
-          "semantic_gap": 0.1875
+          "avg_accuracy": 0.0688,
+          "semantic_gap": 0.175
         }
       }
     }
