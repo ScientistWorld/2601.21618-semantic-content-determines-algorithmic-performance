@@ -9,6 +9,10 @@
         "qwen2.5-1.5b": {
           "avg_accuracy": 0.0292,
           "semantic_gap": 0.1
+        },
+        "qwen3-1.7b": {
+          "avg_accuracy": 0.0063,
+          "semantic_gap": 0.025
         }
       }
     },
@@ -17,6 +21,10 @@
         "qwen2.5-1.5b": {
           "avg_accuracy": 0.0208,
           "semantic_gap": 0.0375
+        },
+        "qwen3-1.7b": {
+          "avg_accuracy": 0.0021,
+          "semantic_gap": 0.0125
         }
       }
     },
@@ -25,6 +33,10 @@
         "qwen2.5-1.5b": {
           "avg_accuracy": 0.0688,
           "semantic_gap": 0.175
+        },
+        "qwen3-1.7b": {
+          "avg_accuracy": 0.0375,
+          "semantic_gap": 0.15
         }
       }
     }
