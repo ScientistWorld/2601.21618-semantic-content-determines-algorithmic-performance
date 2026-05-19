@@ -54,6 +54,7 @@ and two prompt-format variants on an accessible open-weight model.
 
 ## Issues Encountered
 
+- Qwen3 expansion job `d68f8e56-bd8` failed before inference because `transformers==4.46.3` did not recognize `model_type: qwen3`; `environment/setup.sh` now pins `transformers==4.53.2`, `tokenizers==0.21.4`, and `huggingface_hub==0.36.2`, and explicitly checks `from transformers import Qwen3Config` so stale containers upgrade instead of skipping setup.
 - Address generator produced multiline items that confused the model (addresses fail on all ranges) - FIXED
 - MiniMax API rate limiting caused some failed requests (SSL errors, empty responses)
 - Environment setup failed once because the CUDA runtime image did not provide a usable `python3` after a timed-out apt step; switched to a Python base image so setup always has system Python before package installation

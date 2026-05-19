@@ -14,3 +14,7 @@
 - Audited the implementation and evaluation contract: `eval/` scores saved artifacts only and does not import `method/`; `data/` is independent from `method/`.
 - Restored `core_claim_plus` because the workspace already reproduces the main WhatCounts claim and two prompt-format ablations with the implemented benchmark pipeline.
 - Updated `scripts/reproduce.sh` so a fresh end-to-end run covers all currently scored experiments through the configurable benchmark job path.
+
+### [2026-05-19 20:57] - core_claim_plus
+- Reviewed failed Qwen3 job `d68f8e56-bd8`: the run stopped while loading the model because the container had a Transformers release without Qwen3 architecture support.
+- Updated the environment package pins and setup health check so the next container overlay installs a Qwen3-capable Transformers stack.

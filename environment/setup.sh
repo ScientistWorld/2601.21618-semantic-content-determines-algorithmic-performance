@@ -12,9 +12,9 @@ fi
 
 PACKAGES=(
     "torch"
-    "transformers==4.46.3"
-    "tokenizers==0.20.3"
-    "huggingface_hub==0.26.5"
+    "transformers==4.53.2"
+    "tokenizers==0.21.4"
+    "huggingface_hub==0.36.2"
     "accelerate==1.1.1"
     "safetensors"
     "Faker==25.9.1"
@@ -28,10 +28,11 @@ echo "Python: $(python3 --version)"
 echo "Checking packages..."
 python3 -c "import torch" 2>/dev/null && echo "  torch: OK" || echo "  torch: MISSING"
 python3 -c "import transformers" 2>/dev/null && echo "  transformers: OK" || echo "  transformers: MISSING"
+python3 -c "from transformers import Qwen3Config" 2>/dev/null && echo "  qwen3: OK" || echo "  qwen3: MISSING"
 python3 -c "from faker import Faker" 2>/dev/null && echo "  faker: OK" || echo "  faker: MISSING"
 
 # Install if needed
-if python3 -c "import torch, transformers, requests, huggingface_hub; import huggingface_hub.lfs; from faker import Faker" 2>/dev/null; then
+if python3 -c "import torch, transformers, requests, huggingface_hub; import huggingface_hub.lfs; from faker import Faker; from transformers import Qwen3Config" 2>/dev/null; then
     echo "All packages available."
     python3 -c "import torch; print('torch:', torch.__version__, '| CUDA:', torch.cuda.is_available())"
 else
@@ -62,11 +63,13 @@ import requests
 import huggingface_hub
 import huggingface_hub.lfs
 from faker import Faker
+from transformers import Qwen3Config
 
 print("torch:", torch.__version__, "| CUDA:", torch.cuda.is_available())
 print("transformers:", transformers.__version__)
 print("huggingface_hub:", huggingface_hub.__version__)
 print("faker:", Faker.__module__)
+print("qwen3 config:", Qwen3Config.model_type)
 PY
 fi
 
