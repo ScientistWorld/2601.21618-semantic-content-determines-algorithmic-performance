@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-05-19 22:47] - method_runs
+- Reopened after final verification because the minimum target remains `core_claim`.
+- Prepared a GPU submission for Qwen2.5-14B-Instruct on the full fixed-manifest main WhatCounts benchmark.
+- Keeping milestone at `method_runs` until that job finishes and the evaluated results show non-trivial accuracy with a meaningful semantic-class effect.
+
 ### [2026-05-19 22:44] - method_runs
 - Final verification completed after evaluator hardening.
 - Confirmed `python3 validate.py --compare` and `bash scripts/evaluate.sh method/responses` pass.

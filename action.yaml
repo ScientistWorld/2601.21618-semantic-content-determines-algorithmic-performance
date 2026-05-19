@@ -1,3 +1,5 @@
-action: done
+action: submit
+gpus: 1
+test: false
 milestone: method_runs
-notes: "Final verification passed structurally, but valid reproduced scores only justify method_runs; workspace is partial gym-ready."
+notes: "Run Qwen2.5-14B-Instruct on the fixed-manifest main WhatCounts benchmark and evaluate whether the stronger local model reaches core_claim."
