@@ -3,10 +3,28 @@
     "whatcounts_main": {
       "description": "Main WhatCounts counting benchmark: semantic gap across six semantic classes under identical prompt format and list-length ranges.",
       "weight": 0.5,
-      "primary_metric": "semantic_gap",
+      "primary_metric": "avg_accuracy",
       "metrics": {
-        "semantic_gap": {"higher_is_better": true, "coefficient": 1.0},
-        "avg_accuracy": {"higher_is_better": true, "coefficient": 0.5}
+        "avg_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Exact-count accuracy across all scored WhatCounts questions."
+        },
+        "min_class_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Worst semantic-class exact-count accuracy, rewarding methods that improve hard classes instead of only easy ones."
+        },
+        "semantic_gap": {
+          "higher_is_better": false,
+          "coefficient": -0.6,
+          "description": "Max-minus-min semantic-class accuracy gap; lower values indicate better semantic invariance."
+        },
+        "range_accuracy_gap": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Max-minus-min count-range accuracy gap, penalizing methods that only work for particular list lengths."
+        }
       },
       "results": {
         "o3": {"type": "proposed", "semantic_gap": 0.4125, "avg_accuracy": 0.8167},
@@ -22,10 +40,28 @@
     "explicit_separator": {
       "description": "Counting benchmark with the pipe separator explicitly named in the prompt.",
       "weight": 0.25,
-      "primary_metric": "semantic_gap",
+      "primary_metric": "avg_accuracy",
       "metrics": {
-        "semantic_gap": {"higher_is_better": true, "coefficient": 1.0},
-        "avg_accuracy": {"higher_is_better": true, "coefficient": 0.5}
+        "avg_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Exact-count accuracy when the prompt explicitly names the pipe separator."
+        },
+        "min_class_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Worst semantic-class exact-count accuracy under the explicit-separator prompt."
+        },
+        "semantic_gap": {
+          "higher_is_better": false,
+          "coefficient": -0.6,
+          "description": "Max-minus-min semantic-class accuracy gap under the explicit-separator prompt; lower values indicate better invariance."
+        },
+        "range_accuracy_gap": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Max-minus-min count-range accuracy gap under the explicit-separator prompt."
+        }
       },
       "results": {
         "o3": {"type": "proposed", "semantic_gap": 0.4000, "avg_accuracy": 0.8625},
@@ -40,10 +76,28 @@
     "xml_wrapping": {
       "description": "Counting benchmark with each item wrapped in XML tags before the counting question.",
       "weight": 0.25,
-      "primary_metric": "semantic_gap",
+      "primary_metric": "avg_accuracy",
       "metrics": {
-        "semantic_gap": {"higher_is_better": true, "coefficient": 1.0},
-        "avg_accuracy": {"higher_is_better": true, "coefficient": 0.5}
+        "avg_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Exact-count accuracy when each item is wrapped in XML-style item tags."
+        },
+        "min_class_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Worst semantic-class exact-count accuracy under the XML-wrapped prompt."
+        },
+        "semantic_gap": {
+          "higher_is_better": false,
+          "coefficient": -0.6,
+          "description": "Max-minus-min semantic-class accuracy gap under the XML-wrapped prompt; lower values indicate better invariance."
+        },
+        "range_accuracy_gap": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Max-minus-min count-range accuracy gap under the XML-wrapped prompt."
+        }
       },
       "results": {
         "o3": {"type": "proposed", "semantic_gap": 0.4125, "avg_accuracy": 0.7958},

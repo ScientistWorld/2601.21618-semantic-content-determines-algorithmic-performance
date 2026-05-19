@@ -21,7 +21,9 @@ from typing import Iterable
 
 
 SPLIT_NAME = "train"
-SPLIT_SEED = "whatcounts-eval-split-v1"
+TRAIN_SPLIT_SEED = "whatcounts-visible-train-v2"
+TRAIN_BUCKETS = {0, 1}
+SPLIT_MODULUS = 5
 
 
 @dataclass
@@ -73,7 +75,7 @@ def is_correct(response_text: str, ground_truth: int) -> bool:
     return predicted is not None and predicted == ground_truth
 
 
-def stable_question_key(question: dict, index: int) -> str:
+def stable_question_key(question: dict, index: int, seed: str) -> str:
     """Build a deterministic key that remains stable across response files."""
     payload = {
         "semantic_class": question.get("semantic_class"),
@@ -83,16 +85,16 @@ def stable_question_key(question: dict, index: int) -> str:
         "prompt": question.get("prompt"),
     }
     encoded = json.dumps(payload, ensure_ascii=False, sort_keys=True)
-    return hashlib.sha256(f"{SPLIT_SEED}:{encoded}".encode("utf-8")).hexdigest()
+    return hashlib.sha256(f"{seed}:{encoded}".encode("utf-8")).hexdigest()
 
 
-def slice_indices(questions: list[dict], split_name: str) -> list[int]:
+def train_indices(questions: list[dict]) -> list[int]:
     """
-    Select a stratified half of the questions.
+    Select the visible development slice.
 
-    Within each semantic-class/count-range cell, examples are ordered by a stable
-    hash and alternated between train and test. This keeps the slices close in
-    size and class/range balance without depending on the generation order.
+    Within each semantic-class/count-range cell, examples are ordered by a
+    stable hash and roughly 40% are selected. The held-out scorer is intentionally
+    not encoded here; the visible slice should not reveal the test selector.
     """
     grouped: dict[tuple[str, str], list[tuple[str, int]]] = defaultdict(list)
     for index, question in enumerate(questions):
@@ -100,20 +102,20 @@ def slice_indices(questions: list[dict], split_name: str) -> list[int]:
             str(question.get("semantic_class", "")),
             str(question.get("count_range", "")),
         )
-        grouped[key].append((stable_question_key(question, index), index))
+        grouped[key].append((stable_question_key(question, index, TRAIN_SPLIT_SEED), index))
 
-    parity = 0 if split_name == "train" else 1
     selected: list[int] = []
     for items in grouped.values():
         for rank, (_, index) in enumerate(sorted(items)):
-            if rank % 2 == parity:
+            if rank % SPLIT_MODULUS in TRAIN_BUCKETS:
                 selected.append(index)
     return sorted(selected)
 
 
 def compute_metrics(questions: Iterable[Question], responses: Iterable[str]) -> dict:
-    """Compute exact-count accuracy and semantic-class accuracy gap."""
+    """Compute exact-count accuracy plus class/range robustness metrics."""
     class_results: dict[str, dict[str, int]] = {}
+    range_results: dict[str, dict[str, int]] = {}
     total = 0
     correct_total = 0
 
@@ -122,6 +124,9 @@ def compute_metrics(questions: Iterable[Question], responses: Iterable[str]) -> 
         bucket = class_results.setdefault(question.semantic_class, {"correct": 0, "total": 0})
         bucket["correct"] += int(correct)
         bucket["total"] += 1
+        range_bucket = range_results.setdefault(question.count_range, {"correct": 0, "total": 0})
+        range_bucket["correct"] += int(correct)
+        range_bucket["total"] += 1
         correct_total += int(correct)
         total += 1
 
@@ -129,14 +134,36 @@ def compute_metrics(questions: Iterable[Question], responses: Iterable[str]) -> 
         name: values["correct"] / values["total"] if values["total"] else 0.0
         for name, values in class_results.items()
     }
+    per_range = {
+        name: values["correct"] / values["total"] if values["total"] else 0.0
+        for name, values in range_results.items()
+    }
     semantic_gap = max(per_class.values()) - min(per_class.values()) if per_class else 0.0
+    min_class_accuracy = min(per_class.values()) if per_class else 0.0
+    range_accuracy_gap = max(per_range.values()) - min(per_range.values()) if per_range else 0.0
     avg_accuracy = correct_total / total if total else 0.0
     return {
         "avg_accuracy": round(avg_accuracy, 4),
+        "min_class_accuracy": round(min_class_accuracy, 4),
         "semantic_gap": round(semantic_gap, 4),
+        "range_accuracy_gap": round(range_accuracy_gap, 4),
         "per_class_accuracy": {name: round(value, 4) for name, value in per_class.items()},
+        "per_range_accuracy": {name: round(value, 4) for name, value in per_range.items()},
         "total_questions": total,
     }
+
+
+def question_from_dict(question: dict) -> Question:
+    """Construct a Question while tolerating extra metadata fields."""
+    return Question(
+        semantic_class=question["semantic_class"],
+        items=question["items"],
+        ground_truth=question["ground_truth"],
+        items_text=question["items_text"],
+        prompt=question["prompt"],
+        count_range=question["count_range"],
+        question_index=question["question_index"],
+    )
 
 
 def experiment_name(raw_experiment: str) -> str:
@@ -163,8 +190,8 @@ def evaluate_response_file(response_file: str) -> tuple[str, str, dict] | None:
             f"{response_file} has {len(questions)} questions but {len(responses)} responses"
         )
 
-    indices = slice_indices(questions, SPLIT_NAME)
-    sliced_questions = [Question(**questions[index]) for index in indices]
+    indices = train_indices(questions)
+    sliced_questions = [question_from_dict(questions[index]) for index in indices]
     sliced_responses = [responses[index] for index in indices]
     metrics = compute_metrics(sliced_questions, sliced_responses)
 
@@ -176,7 +203,9 @@ def evaluate_response_file(response_file: str) -> tuple[str, str, dict] | None:
 
     row = {
         "avg_accuracy": metrics["avg_accuracy"],
+        "min_class_accuracy": metrics["min_class_accuracy"],
         "semantic_gap": metrics["semantic_gap"],
+        "range_accuracy_gap": metrics["range_accuracy_gap"],
         "slice": SPLIT_NAME,
         "total_questions": metrics["total_questions"],
     }
@@ -210,7 +239,9 @@ def main() -> None:
         scores["experiments"][exp_name]["results"][model] = row
         print(
             f"{exp_name:20s} {model:24s} "
-            f"acc={row['avg_accuracy']:.4f} gap={row['semantic_gap']:.4f} n={row['total_questions']}"
+            f"acc={row['avg_accuracy']:.4f} min_cls={row['min_class_accuracy']:.4f} "
+            f"sem_gap={row['semantic_gap']:.4f} range_gap={row['range_accuracy_gap']:.4f} "
+            f"n={row['total_questions']}"
         )
 
     os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
