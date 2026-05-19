@@ -63,13 +63,14 @@ Qwen3-1.7B completes the same three experiment groups, but its exact-count accur
 
 ## What Remains
 
-- Run the Qwen2.5-14B main benchmark to determine whether a stronger accessible model yields non-trivial accuracy and a meaningful semantic gap.
+- Run the Qwen2.5-14B main benchmark to determine whether a stronger accessible model yields non-trivial accuracy and a meaningful semantic gap. This is the active next job.
 - Proprietary paper models remain unavailable; reproduced scores currently come from saved MiniMax-M2.7, Qwen2.5, and Qwen3 artifacts.
 - Additional paper ablations beyond explicit separator and XML wrapping are not reproduced in this workspace
 - Compare against paper's reported semantic gaps (paper: o3=40%, Claude=24%, DeepSeek=13%, Kimi=13%)
 
 ## Issues Encountered
 
+- Current turn audit confirmed the implementation matches the paper's actual WhatCounts procedure: fixed duplicate-free semantic-class lists, pipe-separated prompts, exact-count correctness, and semantic-gap scoring. The remaining issue is not method fidelity but weak open-weight model performance on saved runs.
 - Qwen3 expansion job `d68f8e56-bd8` failed before inference because `transformers==4.46.3` did not recognize `model_type: qwen3`; `environment/setup.sh` now pins `transformers==4.53.2`, `tokenizers==0.21.4`, and `huggingface_hub==0.36.2`, and explicitly checks `from transformers import Qwen3Config` so stale containers upgrade instead of skipping setup.
 - Address generator produced multiline items that confused the model (addresses fail on all ranges) - FIXED
 - MiniMax API rate limiting caused some failed requests (SSL errors, empty responses)
