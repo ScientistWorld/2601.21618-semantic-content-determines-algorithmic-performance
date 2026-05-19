@@ -48,25 +48,19 @@ python3 -c "import requests; print('  requests: ok')" 2>/dev/null || echo "  req
 # List available models
 echo ""
 echo "Available models:"
-for m in Qwen2.5-1.5B-Instruct; do
+for m in Qwen2.5-1.5B-Instruct Qwen3-1.7B; do
     if [ -d "/home/user/data/downloads/$m" ]; then
         echo "  $m: OK ($(du -sh /home/user/data/downloads/$m | cut -f1))"
     else
-        echo "  $m: NOT FOUND"
-        echo "Run scripts/download.sh on an internet-enabled node before submitting."
-        exit 1
+        echo "  $m: NOT FOUND — skipping"
     fi
 done
 echo ""
 
 # Detect GPU availability
-MODEL_TYPE="local"
-MODEL_NAME="qwen2.5-1.5b"
-
 if python3 -c "import torch; assert torch.cuda.is_available()" 2>/dev/null; then
     GPU_NAME=$(python3 -c 'import torch; print(torch.cuda.get_device_name(0))')
     echo "GPU detected: $GPU_NAME"
-    echo "Using: $MODEL_TYPE / $MODEL_NAME"
 else
     echo "WARNING: No GPU detected via torch.cuda.is_available()"
     echo "Will attempt CPU inference..."
@@ -77,8 +71,8 @@ echo ""
 mkdir -p method/responses
 mkdir -p scoring
 
-# Run the benchmark. By default we cover the paper's main setting and two
-# prompt-format variants that are also listed in reference.json.
+# Run the benchmark. We run two local models (Qwen2.5-1.5B and Qwen3-1.7B)
+# on the paper's main setting and two prompt-format variants.
 echo "========================================"
 echo "Running WhatCounts benchmark..."
 echo "========================================"
@@ -86,17 +80,21 @@ echo ""
 
 EXPERIMENTS="${EXPERIMENTS:-original explicit_separator xml_wrapped}"
 QUESTIONS_PER_RANGE="${QUESTIONS_PER_RANGE:-20}"
+MODELS="${MODELS:-qwen2.5-1.5b qwen3-1.7b}"
 
-for EXPERIMENT_NAME in $EXPERIMENTS; do
-    echo ""
-    echo "---- Experiment: $EXPERIMENT_NAME | questions/range: $QUESTIONS_PER_RANGE ----"
-    python3 -m method.benchmark \
-        --model-type "$MODEL_TYPE" \
-        --model-name "$MODEL_NAME" \
-        --questions-per-range "$QUESTIONS_PER_RANGE" \
-        --seed 42 \
-        --experiment "$EXPERIMENT_NAME" \
-        --output-dir method
+for MODEL_NAME in $MODELS; do
+    for EXPERIMENT_NAME in $EXPERIMENTS; do
+        echo ""
+        echo "---- Model: $MODEL_NAME | Experiment: $EXPERIMENT_NAME | Q/range: $QUESTIONS_PER_RANGE ----"
+        python3 -m method.benchmark \
+            --model-type local \
+            --model-name "$MODEL_NAME" \
+            --questions-per-range "$QUESTIONS_PER_RANGE" \
+            --seed 42 \
+            --experiment "$EXPERIMENT_NAME" \
+            --output-dir method \
+        || echo "WARNING: $MODEL_NAME/$EXPERIMENT_NAME failed, continuing..."
+    done
 done
 
 echo ""

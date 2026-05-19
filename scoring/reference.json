@@ -14,6 +14,7 @@
         "deepseek-v3": {"type": "proposed", "semantic_gap": 0.1375, "avg_accuracy": 0.2125},
         "kimi-k2-instruct-0905": {"type": "proposed", "semantic_gap": 0.0625, "avg_accuracy": 0.1562},
         "qwen2.5-1.5b": {"type": "baseline"},
+        "qwen3-1.7b": {"type": "baseline"},
         "MiniMax-M2.7": {"type": "baseline"}
       }
     },
@@ -30,7 +31,8 @@
         "claude-sonnet-4-20250514": {"type": "proposed", "semantic_gap": 0.2375, "avg_accuracy": 0.4354},
         "deepseek-v3": {"type": "proposed", "semantic_gap": 0.0875, "avg_accuracy": 0.2417},
         "kimi-k2-instruct-0905": {"type": "proposed", "semantic_gap": 0.1250, "avg_accuracy": 0.2042},
-        "qwen2.5-1.5b": {"type": "baseline"}
+        "qwen2.5-1.5b": {"type": "baseline"},
+        "qwen3-1.7b": {"type": "baseline"}
       }
     },
     "xml_wrapping": {
@@ -46,7 +48,8 @@
         "claude-sonnet-4-20250514": {"type": "proposed", "semantic_gap": 0.2500, "avg_accuracy": 0.4188},
         "deepseek-v3": {"type": "proposed", "semantic_gap": 0.0250, "avg_accuracy": 0.2500},
         "kimi-k2-instruct-0905": {"type": "proposed", "semantic_gap": 0.0750, "avg_accuracy": 0.1958},
-        "qwen2.5-1.5b": {"type": "baseline"}
+        "qwen2.5-1.5b": {"type": "baseline"},
+        "qwen3-1.7b": {"type": "baseline"}
       }
     }
   }
