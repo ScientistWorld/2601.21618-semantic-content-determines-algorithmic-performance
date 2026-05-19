@@ -10,6 +10,9 @@ from typing import List, Optional, Dict, Any
 
 # Add project root to path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+_REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_DEFAULT_DOWNLOADS_DIR = os.path.join(_REPO_ROOT, "data", "downloads")
+_DEFAULT_HF_HOME = os.path.join(_DEFAULT_DOWNLOADS_DIR, "hf_cache")
 
 from data.dataset import generate_questions, Question, COUNT_RANGES
 from eval.evaluator import evaluate_all_experiments
@@ -96,10 +99,10 @@ def run_benchmark(
         responses = runner.run(prompts, batch_size=1)
     elif model_type == "local":
         from method.local_runner import create_local_runner
-        hf_home = os.environ.get("HF_HOME", "/home/user/data/downloads/hf_cache")
+        hf_home = os.environ.get("HF_HOME", _DEFAULT_HF_HOME)
         runner = create_local_runner(
             model_name,
-            base_path=local_model_path or "/home/user/data/downloads",
+            base_path=local_model_path or _DEFAULT_DOWNLOADS_DIR,
             hf_home=hf_home,
         )
         responses = runner.run(prompts, batch_size=1)

@@ -6,7 +6,8 @@
 
 set -euo pipefail
 
-cd /home/user
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SCRIPT_DIR/.."
 
 echo "========================================"
 echo "WhatCounts Job Starting"
@@ -20,7 +21,7 @@ export PYTHONUNBUFFERED=1
 export TRANSFORMERS_VERBOSITY=error
 export TRANSFORMERS_OFFLINE="${TRANSFORMERS_OFFLINE:-1}"
 export HF_HUB_OFFLINE="${HF_HUB_OFFLINE:-1}"
-export HF_HOME="${HF_HOME:-/home/user/data/downloads/hf_cache}"
+export HF_HOME="${HF_HOME:-$PWD/data/downloads/hf_cache}"
 
 if [ "${RUN_MODE:-benchmark}" = "split_eval" ]; then
     echo "Running train/test split scoring over saved responses."

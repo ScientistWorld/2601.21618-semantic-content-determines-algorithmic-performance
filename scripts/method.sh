@@ -7,7 +7,8 @@
 
 set -e
 
-cd /home/user
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SCRIPT_DIR/.."
 
 MODEL_NAME="${MODEL_NAME:-qwen2.5-1.5b}"
 MODEL_TYPE="${MODEL_TYPE:-local}"

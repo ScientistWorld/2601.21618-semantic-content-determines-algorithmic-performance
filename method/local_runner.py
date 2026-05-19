@@ -5,6 +5,9 @@ from typing import List, Optional
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+_REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_DEFAULT_DOWNLOADS_DIR = os.path.join(_REPO_ROOT, "data", "downloads")
+
 
 class LocalRunner:
     """Runs local HuggingFace models for counting evaluation."""
@@ -148,7 +151,7 @@ class LocalRunner:
 
 def create_local_runner(
     model_name: str,
-    base_path: str = "/home/user/data/downloads",
+    base_path: str = _DEFAULT_DOWNLOADS_DIR,
     hf_home: str = None,
 ) -> LocalRunner:
     """Factory function to create a local runner for a specific model."""
