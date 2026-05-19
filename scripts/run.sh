@@ -39,7 +39,7 @@ fi
 
 MODEL_NAME="${MODEL_NAME:-qwen2.5-14b}"
 MODEL_TYPE="${MODEL_TYPE:-local}"
-EXPERIMENTS="${EXPERIMENTS:-original}"
+EXPERIMENTS="${EXPERIMENTS:-explicit_separator xml_wrapped}"
 QUESTIONS_PER_RANGE="${QUESTIONS_PER_RANGE:-20}"
 
 echo "Model: $MODEL_TYPE / $MODEL_NAME"

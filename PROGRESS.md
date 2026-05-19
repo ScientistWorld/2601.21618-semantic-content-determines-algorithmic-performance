@@ -24,6 +24,7 @@
 - Qwen2.5-7B-Instruct is downloaded in `data/downloads/` and wired as a supported local model for a stronger fully local main-benchmark run.
 - Qwen2.5-14B-Instruct is downloaded in `data/downloads/` and wired into the local runner for the next main-benchmark run.
 - `scripts/run.sh` now refreshes `scores.json`, `scores_train.json`, and `scores_test.json` after new method responses.
+- Qwen2.5-14B-Instruct completed the full 480-question main benchmark and is now included as a tracked local baseline in `scoring/reference.json`.
 
 ## Results Achieved
 
@@ -56,6 +57,13 @@ The 7B runs complete local coverage across all three scored experiment groups. X
 
 Qwen3-1.7B completes the same three experiment groups, but its exact-count accuracy is weak. The XML-wrapped variant still exhibits a semantic-class gap; the main and explicit-separator variants are too close to trivial behavior to strengthen the core claim.
 
+### Qwen2.5-14B-Instruct (local GPU full run, official questions, 20 questions per class/range)
+- Main prompt: avg_accuracy=0.1104, worst_half_class_accuracy=0.0542, semantic_gap=0.1625, range_accuracy_gap=0.4417
+- Held-out split: avg_accuracy=0.1354, worst_half_class_accuracy=0.0729, semantic_gap=0.2188, range_accuracy_gap=0.5417
+- Per-class main accuracy: addresses=0.0375, chemicals=0.2000, cities=0.0625, names=0.1875, phones=0.0625, symbols=0.1125
+
+This is the strongest valid local main-prompt run so far. It is above the lightweight midpoint baseline and shows a meaningful semantic-class spread, but most correct answers still come from the shortest count range. The next job runs the same 14B model on the explicit-separator and XML-wrapped variants before upgrading the milestone to avoid overclaiming from one prompt condition.
+
 ### MiniMax-M2.7 (via API, previous run, 10 questions per range)
 - The old artifact is not aligned to the fixed official manifest; after evaluator hardening it scores avg_accuracy=0.0222 and semantic_gap=0.0333.
 - It is retained as a historical artifact but no longer supports the core claim.
@@ -66,7 +74,7 @@ Qwen3-1.7B completes the same three experiment groups, but its exact-count accur
 
 ## What Remains
 
-- Run the Qwen2.5-14B main benchmark to determine whether a stronger accessible model yields non-trivial accuracy and a meaningful semantic gap. This is the active next job.
+- Run Qwen2.5-14B on the explicit-separator and XML-wrapped variants to test whether the observed main-prompt semantic gap persists under the paper's representation controls.
 - Proprietary paper models remain unavailable; reproduced scores currently come from saved MiniMax-M2.7, Qwen2.5, and Qwen3 artifacts.
 - Additional paper ablations beyond explicit separator and XML wrapping are not reproduced in this workspace
 - Compare against paper's reported semantic gaps (paper: o3=40%, Claude=24%, DeepSeek=13%, Kimi=13%)
@@ -74,6 +82,7 @@ Qwen3-1.7B completes the same three experiment groups, but its exact-count accur
 ## Issues Encountered
 
 - Current turn audit confirmed the implementation matches the paper's actual WhatCounts procedure: fixed duplicate-free semantic-class lists, pipe-separated prompts, exact-count correctness, and semantic-gap scoring. The remaining issue is not method fidelity but weak open-weight model performance on saved runs.
+- Qwen2.5-14B main run completed cleanly on GPU. `scoring/reference.json` had to be updated to include the new local baseline key before `python3 validate.py --compare` could validate the new scores.
 - Continuing-agent audit restored `method_runs` and found no Qwen2.5-14B response artifact yet; the active path remains a 14B main-benchmark GPU submission.
 - `scripts/run.sh` previously refreshed only the full-score file after new responses. It now also runs train/test split evaluators so submitted jobs update all score artifacts.
 - Full and split evaluators now require full 480-question benchmark coverage. The historical 180-question MiniMax artifact is retained on disk for context but skipped in current `scores*.json` outputs.
@@ -96,8 +105,8 @@ Qwen3-1.7B completes the same three experiment groups, but its exact-count accur
 | Claude Sonnet 4, DeepSeek V3, o3, Kimi K2 | MiniMax-M2.7 historical API artifact plus local Qwen2.5/Qwen3 open-weight runs | Proprietary paper models not accessible |
 | 4 frontier models | Accessible local open-weight models and one historical API artifact | API access and GPU budget limited |
 | 20 questions per range | Full local scored runs use all 20 questions per class/range; the old MiniMax artifact is partial and not aligned to the fixed manifest | Local runs preserve the main benchmark scale; the historical API artifact is retained only for context |
-| Runtime model set | Qwen2.5-1.5B, Qwen2.5-7B, Qwen3-1.7B scored; Qwen2.5-14B downloaded and wired but not yet run | Stronger local run prepared after valid scores remained near floor |
+| Runtime model set | Qwen2.5-1.5B, Qwen2.5-7B, Qwen2.5-14B main prompt, and Qwen3-1.7B scored | Stronger local model added after smaller-model scores remained near floor; 14B representation variants are the next job |
 | Source item pools | Official generated main benchmark questions from the public WhatCounts report artifacts | Preserves the paper's generated items and targets for the core experiment |
 | All 7 ablation experiments | Main counting task plus explicit separator and XML wrapping variants | Time constraints |
 
-The core benchmark methodology (WhatCounts) is implemented with the paper's prompt, official main question artifacts, metrics, and evaluation protocol. Current valid results support `method_runs`; they do not yet support `core_claim`.
+The core benchmark methodology (WhatCounts) is implemented with the paper's prompt, official main question artifacts, metrics, and evaluation protocol. Current valid results support `method_runs`; Qwen2.5-14B main-prompt results are close to `core_claim`, and the next submitted job tests the same model under representation variants before upgrading the milestone.
