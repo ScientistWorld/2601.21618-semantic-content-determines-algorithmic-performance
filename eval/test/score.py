@@ -161,13 +161,17 @@ def compute_metrics(questions: Iterable[Question], responses: Iterable[str]) -> 
         name: values["correct"] / values["total"] if values["total"] else 0.0
         for name, values in range_results.items()
     }
-    semantic_gap = max(per_class.values()) - min(per_class.values()) if per_class else 0.0
-    min_class_accuracy = min(per_class.values()) if per_class else 0.0
+    class_values = sorted(per_class.values())
+    semantic_gap = max(class_values) - min(class_values) if class_values else 0.0
+    bottom_count = max(1, len(class_values) // 2) if class_values else 0
+    worst_half_class_accuracy = (
+        sum(class_values[:bottom_count]) / bottom_count if bottom_count else 0.0
+    )
     range_accuracy_gap = max(per_range.values()) - min(per_range.values()) if per_range else 0.0
     avg_accuracy = correct_total / total if total else 0.0
     return {
         "avg_accuracy": round(avg_accuracy, 4),
-        "min_class_accuracy": round(min_class_accuracy, 4),
+        "worst_half_class_accuracy": round(worst_half_class_accuracy, 4),
         "semantic_gap": round(semantic_gap, 4),
         "range_accuracy_gap": round(range_accuracy_gap, 4),
         "per_class_accuracy": {name: round(value, 4) for name, value in per_class.items()},
@@ -241,7 +245,7 @@ def evaluate_response_file(response_file: str) -> tuple[str, str, dict] | None:
 
     row = {
         "avg_accuracy": metrics["avg_accuracy"],
-        "min_class_accuracy": metrics["min_class_accuracy"],
+        "worst_half_class_accuracy": metrics["worst_half_class_accuracy"],
         "semantic_gap": metrics["semantic_gap"],
         "range_accuracy_gap": metrics["range_accuracy_gap"],
         "slice": SPLIT_NAME,
@@ -284,7 +288,7 @@ def main() -> None:
         seen_entries.add(entry)
         print(
             f"{exp_name:20s} {model:24s} "
-            f"acc={row['avg_accuracy']:.4f} min_cls={row['min_class_accuracy']:.4f} "
+            f"acc={row['avg_accuracy']:.4f} worst_half={row['worst_half_class_accuracy']:.4f} "
             f"sem_gap={row['semantic_gap']:.4f} range_gap={row['range_accuracy_gap']:.4f} "
             f"n={row['total_questions']}"
         )

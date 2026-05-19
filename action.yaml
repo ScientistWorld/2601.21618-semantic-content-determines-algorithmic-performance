@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Run CPU post-hoc train/test split scoring over saved WhatCounts method responses."
+notes: "Re-run CPU train/test scoring after replacing saturated min-class metric with worst-half class accuracy."
