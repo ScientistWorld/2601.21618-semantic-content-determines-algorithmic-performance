@@ -27,3 +27,8 @@
 ### [2026-05-19 21:50] - core_claim_plus
 - Qwen2.5-7B-Instruct completed the main WhatCounts benchmark with avg_accuracy=0.0354 and semantic_gap=0.0750.
 - Prepared a follow-up job for Qwen2.5-7B on the explicit-separator and XML-wrapped prompt variants to complete local 7B coverage across all scored experiments.
+
+### [2026-05-19 22:12] - core_claim_plus
+- Qwen2.5-7B-Instruct completed the explicit-separator variant with avg_accuracy=0.0521 and semantic_gap=0.1125.
+- Qwen2.5-7B-Instruct completed the XML-wrapped variant with avg_accuracy=0.1521 and semantic_gap=0.1000.
+- Restored the default run and reproduction scripts to execute Qwen2.5-7B across all three scored experiments.

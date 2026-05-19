@@ -23,7 +23,7 @@ echo "======================"
 # Step 1: Verify downloaded resources
 echo ""
 echo "[1/3] Checking resources..."
-MODEL_NAME="${MODEL_NAME:-qwen3-1.7b}"
+MODEL_NAME="${MODEL_NAME:-qwen2.5-7b}"
 MODEL_TYPE="${MODEL_TYPE:-local}"
 EXPERIMENTS="${EXPERIMENTS:-original explicit_separator xml_wrapped}"
 QUESTIONS_PER_RANGE="${QUESTIONS_PER_RANGE:-20}"
