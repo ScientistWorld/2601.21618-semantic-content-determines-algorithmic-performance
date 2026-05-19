@@ -22,6 +22,9 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from data.dataset import COUNT_RANGES, generate_prompt, load_official_questions
 from eval.parse import compute_accuracy, compute_accuracy_by_range
 
+FULL_BENCHMARK_CLASSES = ["addresses", "chemicals", "cities", "names", "phones", "symbols"]
+FULL_QUESTIONS_PER_RANGE = 20
+
 
 @dataclass
 class QObj:
@@ -97,6 +100,36 @@ def _fixed_question_lookup(response_questions: list, experiment: str) -> dict[tu
     return lookup
 
 
+def _coverage_error(response_questions: list, responses: list) -> str | None:
+    """Return a reason if a response artifact is not the full scored benchmark."""
+    if len(response_questions) != len(responses):
+        return f"{len(response_questions)} questions but {len(responses)} responses"
+
+    expected_keys = {
+        (cls, f"({lo}, {hi})", idx)
+        for cls in FULL_BENCHMARK_CLASSES
+        for lo, hi in COUNT_RANGES
+        for idx in range(FULL_QUESTIONS_PER_RANGE)
+    }
+    seen_keys = {
+        (_normalize_class(q["semantic_class"]), q["count_range"], int(q["question_index"]))
+        for q in response_questions
+    }
+    if seen_keys != expected_keys:
+        missing = len(expected_keys - seen_keys)
+        extra = len(seen_keys - expected_keys)
+        return (
+            f"incomplete benchmark coverage: expected {len(expected_keys)} unique keys, "
+            f"found {len(seen_keys)} (missing={missing}, extra={extra})"
+        )
+    if len(response_questions) != len(expected_keys):
+        return (
+            f"duplicate benchmark keys: expected {len(expected_keys)} questions, "
+            f"found {len(response_questions)}"
+        )
+    return None
+
+
 def evaluate_response_file(resp_file: str) -> dict:
     """Evaluate a single response file."""
     with open(resp_file) as f:
@@ -107,6 +140,9 @@ def evaluate_response_file(resp_file: str) -> dict:
 
     if not questions:
         return None
+    coverage_error = _coverage_error(questions, responses)
+    if coverage_error:
+        return {"skip_reason": coverage_error}
 
     # Extract model name and experiment before aligning with the fixed manifest.
     fname = os.path.basename(resp_file)
@@ -180,6 +216,9 @@ def main():
         result = evaluate_response_file(resp_file)
         if result is None:
             print(f"  Skipping (no questions)")
+            continue
+        if "skip_reason" in result:
+            print(f"  Skipping ({result['skip_reason']})")
             continue
 
         print(f"  Overall Accuracy: {result['overall_accuracy']:.4f}")

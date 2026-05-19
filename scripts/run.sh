@@ -77,5 +77,10 @@ echo "Evaluating full-score results..."
 bash scripts/evaluate.sh method/responses
 
 echo ""
+echo "Evaluating train/test split results..."
+bash scripts/evaluate_train.sh method/responses
+bash scripts/evaluate_test.sh method/responses
+
+echo ""
 echo "Job complete. Date: $(date)"
 echo "========================================"

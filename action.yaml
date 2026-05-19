@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Run Qwen2.5-14B on the full official WhatCounts main benchmark and rescore saved artifacts. Goal: test whether the stronger local model reaches non-trivial exact-count accuracy with a semantic-class gap sufficient for core_claim."
+notes: "Continuing-agent audit restored method_runs. Submit Qwen2.5-14B on the full official WhatCounts main benchmark; run.sh now refreshes full, train, and test score artifacts. Goal: determine whether the stronger local model supports core_claim."

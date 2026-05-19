@@ -21,7 +21,7 @@ from typing import Iterable
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
-from data.dataset import generate_prompt, load_official_questions
+from data.dataset import COUNT_RANGES, generate_prompt, load_official_questions
 
 
 SPLIT_NAME = "test"
@@ -30,6 +30,8 @@ TEST_SPLIT_SEED = "whatcounts-heldout-test-v2"
 TRAIN_BUCKETS = {0, 1}
 SPLIT_MODULUS = 5
 TRAIN_SCORES_PATH = "scoring/scores_train.json"
+FULL_BENCHMARK_CLASSES = ["addresses", "chemicals", "cities", "names", "phones", "symbols"]
+FULL_QUESTIONS_PER_RANGE = 20
 
 
 @dataclass
@@ -112,6 +114,35 @@ def fixed_questions(response_questions: list[dict], experiment: str) -> list[Que
             raise ValueError(f"question key {key} is not in the fixed benchmark manifest")
         aligned.append(lookup[key])
     return aligned
+
+
+def coverage_error(response_questions: list[dict], responses: list[str]) -> str | None:
+    """Return a reason if a response artifact is not the full scored benchmark."""
+    if len(response_questions) != len(responses):
+        return f"{len(response_questions)} questions but {len(responses)} responses"
+    expected_keys = {
+        (cls, f"({lo}, {hi})", idx)
+        for cls in FULL_BENCHMARK_CLASSES
+        for lo, hi in COUNT_RANGES
+        for idx in range(FULL_QUESTIONS_PER_RANGE)
+    }
+    seen_keys = {
+        (_normalize_class(q["semantic_class"]), q["count_range"], int(q["question_index"]))
+        for q in response_questions
+    }
+    if seen_keys != expected_keys:
+        missing = len(expected_keys - seen_keys)
+        extra = len(seen_keys - expected_keys)
+        return (
+            f"incomplete benchmark coverage: expected {len(expected_keys)} unique keys, "
+            f"found {len(seen_keys)} (missing={missing}, extra={extra})"
+        )
+    if len(response_questions) != len(expected_keys):
+        return (
+            f"duplicate benchmark keys: expected {len(expected_keys)} questions, "
+            f"found {len(response_questions)}"
+        )
+    return None
 
 
 def question_to_dict(question: Question) -> dict:
@@ -314,10 +345,9 @@ def evaluate_response_file(response_file: str) -> tuple[str, str, dict] | None:
     responses = data.get("responses", [])
     if not questions:
         return None
-    if len(questions) != len(responses):
-        raise ValueError(
-            f"{response_file} has {len(questions)} questions but {len(responses)} responses"
-        )
+    incomplete = coverage_error(questions, responses)
+    if incomplete:
+        return None
 
     filename = os.path.basename(response_file)
     match = re.match(r"responses_(.+)\.json", filename)
@@ -362,7 +392,7 @@ def main() -> None:
     for response_file in response_files:
         result = evaluate_response_file(response_file)
         if result is None:
-            print(f"Skipping {response_file}: no questions")
+            print(f"Skipping {response_file}: incomplete or empty benchmark artifact")
             continue
 
         exp_name, model, row, total_questions = result
