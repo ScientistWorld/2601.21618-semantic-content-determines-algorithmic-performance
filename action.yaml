@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Validated existing WhatCounts reproduction. Qwen2.5-14B supports the core semantic-dependence claim on the main benchmark and two representation-control variants; environment and scoring pass validate.py --compare."
+notes: "Continuation audit restored core_claim_plus. Refreshed baseline_scores.json via scripts/baseline.sh; Qwen2.5-14B supports the core semantic-dependence claim on the main benchmark and two representation-control variants; validate.py --compare passes."

@@ -4,11 +4,15 @@
       "results": {
         "random_range_baseline": {
           "avg_accuracy": 0.0688,
-          "semantic_gap": 0.2375
+          "worst_half_class_accuracy": 0.0208,
+          "semantic_gap": 0.2375,
+          "range_accuracy_gap": 0.25
         },
         "range_midpoint_baseline": {
           "avg_accuracy": 0.0104,
-          "semantic_gap": 0.025
+          "worst_half_class_accuracy": 0.0,
+          "semantic_gap": 0.025,
+          "range_accuracy_gap": 0.025
         }
       }
     }
