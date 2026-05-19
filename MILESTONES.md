@@ -15,4 +15,4 @@
 - Re-ran `python validate.py --compare`; all scoring and structure checks passed.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`; higher milestones would require broader paper ablations or unavailable frontier/proprietary model access.
+- Completed at milestone `core_claim_plus`.
