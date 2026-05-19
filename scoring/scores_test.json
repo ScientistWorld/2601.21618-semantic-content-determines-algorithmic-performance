@@ -1,0 +1,97 @@
+{
+  "slice": "test",
+  "experiments": {
+    "whatcounts_main": {
+      "results": {
+        "MiniMax-M2.7": {
+          "avg_accuracy": 0.2222,
+          "min_class_accuracy": 0.0,
+          "semantic_gap": 0.3333,
+          "range_accuracy_gap": 0.6667,
+          "slice": "test",
+          "total_questions": 72
+        },
+        "qwen2.5-1.5b": {
+          "avg_accuracy": 0.0156,
+          "min_class_accuracy": 0.0,
+          "semantic_gap": 0.0625,
+          "range_accuracy_gap": 0.0625,
+          "slice": "test",
+          "total_questions": 192
+        },
+        "qwen2.5-7b": {
+          "avg_accuracy": 0.0365,
+          "min_class_accuracy": 0.0,
+          "semantic_gap": 0.125,
+          "range_accuracy_gap": 0.1458,
+          "slice": "test",
+          "total_questions": 192
+        },
+        "qwen3-1.7b": {
+          "avg_accuracy": 0.0104,
+          "min_class_accuracy": 0.0,
+          "semantic_gap": 0.0312,
+          "range_accuracy_gap": 0.0208,
+          "slice": "test",
+          "total_questions": 192
+        }
+      }
+    },
+    "explicit_separator": {
+      "results": {
+        "qwen2.5-1.5b": {
+          "avg_accuracy": 0.0156,
+          "min_class_accuracy": 0.0,
+          "semantic_gap": 0.0625,
+          "range_accuracy_gap": 0.0625,
+          "slice": "test",
+          "total_questions": 192
+        },
+        "qwen2.5-7b": {
+          "avg_accuracy": 0.0521,
+          "min_class_accuracy": 0.0,
+          "semantic_gap": 0.125,
+          "range_accuracy_gap": 0.2083,
+          "slice": "test",
+          "total_questions": 192
+        },
+        "qwen3-1.7b": {
+          "avg_accuracy": 0.0,
+          "min_class_accuracy": 0.0,
+          "semantic_gap": 0.0,
+          "range_accuracy_gap": 0.0,
+          "slice": "test",
+          "total_questions": 192
+        }
+      }
+    },
+    "xml_wrapping": {
+      "results": {
+        "qwen2.5-1.5b": {
+          "avg_accuracy": 0.0729,
+          "min_class_accuracy": 0.0,
+          "semantic_gap": 0.2188,
+          "range_accuracy_gap": 0.2708,
+          "slice": "test",
+          "total_questions": 192
+        },
+        "qwen2.5-7b": {
+          "avg_accuracy": 0.1667,
+          "min_class_accuracy": 0.125,
+          "semantic_gap": 0.0938,
+          "range_accuracy_gap": 0.6667,
+          "slice": "test",
+          "total_questions": 192
+        },
+        "qwen3-1.7b": {
+          "avg_accuracy": 0.0208,
+          "min_class_accuracy": 0.0,
+          "semantic_gap": 0.0625,
+          "range_accuracy_gap": 0.0833,
+          "slice": "test",
+          "total_questions": 192
+        }
+      }
+    }
+  }
+}
