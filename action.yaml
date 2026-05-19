@@ -1,9 +1,4 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
-milestone: core_claim_plus
-notes: "Improvements: removed visible test-selector leak, added disjoint train/test buffer split, added min-class and range-gap robustness metrics, aligned reference metric directions/descriptions. Notes: see DESIGN_NOTES.md."
+notes: "Run CPU post-hoc train/test split scoring over saved WhatCounts method responses."
