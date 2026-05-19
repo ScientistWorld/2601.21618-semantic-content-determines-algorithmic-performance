@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
+action: submit
 gpus: 1
 test: false
-milestone: none
-notes: ""
+milestone: method_runs
+notes: "Run Qwen2.5-14B on the full official WhatCounts main benchmark and rescore saved artifacts. Goal: test whether the stronger local model reaches non-trivial exact-count accuracy with a semantic-class gap sufficient for core_claim."
