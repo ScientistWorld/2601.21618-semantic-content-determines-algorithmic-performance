@@ -26,4 +26,4 @@
 - Current open-weight scores are near floor on the main prompt, so `core_claim` is not yet justified; prepared a stronger Qwen2.5-14B run to test the core claim.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`: the benchmark method, evaluator, data, environment, and end-to-end scripts are packaged, and the strongest local model reproduces the semantic-dependence pattern on the main prompt plus two representation-control variants.
+- Completed at milestone `core_claim_plus`.
