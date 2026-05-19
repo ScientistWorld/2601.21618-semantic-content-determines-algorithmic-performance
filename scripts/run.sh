@@ -48,7 +48,14 @@ python3 -c "import requests; print('  requests: ok')" 2>/dev/null || echo "  req
 # List available models
 echo ""
 echo "Available models:"
-for m in Qwen2.5-1.5B-Instruct; do
+MODEL_NAME="${MODEL_NAME:-qwen3-1.7b}"
+MODEL_DIR_NAME="$MODEL_NAME"
+case "$(printf '%s' "$MODEL_NAME" | tr '[:upper:]' '[:lower:]')" in
+    qwen2.5-1.5b) MODEL_DIR_NAME="Qwen2.5-1.5B-Instruct" ;;
+    qwen3-1.7b|qwen3-1.7b-instruct) MODEL_DIR_NAME="Qwen3-1.7B" ;;
+esac
+
+for m in "$MODEL_DIR_NAME"; do
     if [ -d "/home/user/data/downloads/$m" ]; then
         echo "  $m: OK ($(du -sh /home/user/data/downloads/$m | cut -f1))"
     else
@@ -73,7 +80,7 @@ echo ""
 mkdir -p method/responses
 mkdir -p scoring
 
-# Run the benchmark on all 3 experiments from reference.json.
+# Run the benchmark on the requested experiments from reference.json.
 echo "========================================"
 echo "Running WhatCounts benchmark..."
 echo "========================================"
@@ -81,13 +88,16 @@ echo ""
 
 EXPERIMENTS="${EXPERIMENTS:-original explicit_separator xml_wrapped}"
 QUESTIONS_PER_RANGE="${QUESTIONS_PER_RANGE:-20}"
+MODEL_TYPE="${MODEL_TYPE:-local}"
+
+echo "Using: $MODEL_TYPE / $MODEL_NAME"
 
 for EXPERIMENT_NAME in $EXPERIMENTS; do
     echo ""
     echo "---- Experiment: $EXPERIMENT_NAME | questions/range: $QUESTIONS_PER_RANGE ----"
     python3 -m method.benchmark \
-        --model-type local \
-        --model-name qwen2.5-1.5b \
+        --model-type "$MODEL_TYPE" \
+        --model-name "$MODEL_NAME" \
         --questions-per-range "$QUESTIONS_PER_RANGE" \
         --seed 42 \
         --experiment "$EXPERIMENT_NAME" \
