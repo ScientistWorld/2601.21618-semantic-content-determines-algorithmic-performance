@@ -29,7 +29,7 @@
 - **Semantic Gap: 0.25 (25% variation across semantic classes)**
 - Per-class accuracy: addresses=0%, chemicals=0%, cities=0%, names=25%, phones=0%, symbols=0%
 
-**The core claim is demonstrated on an open-weight local model: exact-count accuracy depends strongly on semantic class under a fixed prompt format.**
+This smoke run showed the pipeline could produce a semantic-class gap, but it used only a small question subset and is superseded by the full-manifest scores below.
 
 ### Qwen2.5-1.5B-Instruct (local GPU full run, official questions, 20 questions per class/range)
 - Main prompt: avg_accuracy=0.0292, semantic_gap=0.1000
@@ -64,7 +64,7 @@ Qwen3-1.7B completes the same three experiment groups, but its exact-count accur
 ## What Remains
 
 - Run the Qwen2.5-14B main benchmark to determine whether a stronger accessible model yields non-trivial accuracy and a meaningful semantic gap.
-- Proprietary paper models remain unavailable; reproductions use MiniMax-M2.7 API results from the prior run and Qwen2.5-1.5B-Instruct local results
+- Proprietary paper models remain unavailable; reproduced scores currently come from saved MiniMax-M2.7, Qwen2.5, and Qwen3 artifacts.
 - Additional paper ablations beyond explicit separator and XML wrapping are not reproduced in this workspace
 - Compare against paper's reported semantic gaps (paper: o3=40%, Claude=24%, DeepSeek=13%, Kimi=13%)
 
@@ -85,11 +85,11 @@ Qwen3-1.7B completes the same three experiment groups, but its exact-count accur
 
 | Paper | Our Reproduction | Reason |
 |-------|-----------------|--------|
-| Claude Sonnet 4, DeepSeek V3, o3, Kimi K2 | MiniMax-M2.7 (API) + Qwen2.5-1.5B (local) | Proprietary models not accessible |
-| 4 frontier models | 1-2 models available | API access limited |
-| 20 questions per range | 10 questions per range in the previous API result; Qwen smoke used 5 and the next job uses all 20 | Start with a cheap GPU validation before scaling |
-| Runtime model set | MiniMax-M2.7 previous API result + Qwen2.5-1.5B local job; Qwen3-1.7B run submitted | Proprietary paper models are not available locally |
+| Claude Sonnet 4, DeepSeek V3, o3, Kimi K2 | MiniMax-M2.7 historical API artifact plus local Qwen2.5/Qwen3 open-weight runs | Proprietary paper models not accessible |
+| 4 frontier models | Accessible local open-weight models and one historical API artifact | API access and GPU budget limited |
+| 20 questions per range | Full local scored runs use all 20 questions per class/range; the old MiniMax artifact is partial and not aligned to the fixed manifest | Local runs preserve the main benchmark scale; the historical API artifact is retained only for context |
+| Runtime model set | Qwen2.5-1.5B, Qwen2.5-7B, Qwen3-1.7B scored; Qwen2.5-14B downloaded and wired but not yet run | Stronger local run prepared after valid scores remained near floor |
 | Source item pools | Official generated main benchmark questions from the public WhatCounts report artifacts | Preserves the paper's generated items and targets for the core experiment |
 | All 7 ablation experiments | Main counting task plus explicit separator and XML wrapping variants | Time constraints |
 
-The core benchmark methodology (WhatCounts) is implemented with the paper's prompt, official main question artifacts, metrics, and evaluation protocol.
+The core benchmark methodology (WhatCounts) is implemented with the paper's prompt, official main question artifacts, metrics, and evaluation protocol. Current valid results support `method_runs`; they do not yet support `core_claim`.

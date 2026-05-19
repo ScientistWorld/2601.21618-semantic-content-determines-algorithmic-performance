@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-05-19 22:44] - method_runs
+- Final verification completed after evaluator hardening.
+- Confirmed `python3 validate.py --compare` and `bash scripts/evaluate.sh method/responses` pass.
+- Kept the milestone at `method_runs`: the WhatCounts implementation and reusable gym run end-to-end, but current valid scores remain too close to floor to support `core_claim`.
+
 ### [2026-05-19 22:35] - method_runs
 - Audited the existing reproduction with sub-agents and fixed a gym-integrity issue: evaluation now aligns responses to fixed labels from `data/official_questions.json` rather than trusting method-produced `ground_truth` fields.
 - Re-scored saved artifacts after the fix. The implemented WhatCounts method runs end-to-end on official questions and prompt variants, but the valid local-model scores are mostly near floor, so the current evidence is downgraded from `core_claim_plus` to `method_runs`.
