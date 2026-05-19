@@ -154,6 +154,8 @@ def create_local_runner(
     """Factory function to create a local runner for a specific model."""
     model_map = {
         "qwen2.5-1.5b": "Qwen2.5-1.5B-Instruct",
+        "qwen2.5-7b": "Qwen2.5-7B-Instruct",
+        "qwen2.5-7b-instruct": "Qwen2.5-7B-Instruct",
         "qwen3-1.7b": "Qwen3-1.7B",
         "qwen3-1.7b-instruct": "Qwen3-1.7B",
     }

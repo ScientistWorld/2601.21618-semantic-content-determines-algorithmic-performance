@@ -18,3 +18,8 @@
 ### [2026-05-19 20:57] - core_claim_plus
 - Reviewed failed Qwen3 job `d68f8e56-bd8`: the run stopped while loading the model because the container had a Transformers release without Qwen3 architecture support.
 - Updated the environment package pins and setup health check so the next container overlay installs a Qwen3-capable Transformers stack.
+
+### [2026-05-19 21:38] - core_claim_plus
+- Qwen3-1.7B completed the main, explicit-separator, and XML-wrapped WhatCounts experiments with saved response artifacts and updated scores.
+- The Qwen3 exact-count results are weak on the main benchmark, so a stronger open local model was added for a follow-up main-benchmark run.
+- Downloaded Qwen2.5-7B-Instruct, added it to the local model map, and prepared the next job to run the main WhatCounts experiment only.
