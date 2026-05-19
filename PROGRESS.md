@@ -3,6 +3,7 @@
 ## What Works
 
 - Full WhatCounts benchmark implementation (official question loading, model inference, evaluation)
+- Evaluation now aligns each response to fixed labels from `data/official_questions.json` using semantic class, count range, and question index. It no longer trusts `ground_truth` embedded in method response artifacts.
 - Official main benchmark questions extracted from the public `lamalab-org/whatcounts` reports: six classes, four count ranges, 20 questions per class/range
 - Procedural generators remain available for ablations and fallback use: addresses, chemicals, cities, names, phones, symbols
 - Response parsing extracting numeric counts from model outputs (including markdown bold, thinking content fallback)
@@ -19,6 +20,7 @@
 - `scripts/run.sh` now accepts `MODEL_NAME`, so the same job script can run Qwen2.5-1.5B or Qwen3-1.7B without editing code.
 - `scripts/reproduce.sh` now drives the full scored experiment set through the same configurable benchmark path used for submitted jobs.
 - Qwen2.5-7B-Instruct is downloaded in `data/downloads/` and wired as a supported local model for a stronger fully local main-benchmark run.
+- Qwen2.5-14B-Instruct is downloaded in `data/downloads/` and wired into the local runner for the next main-benchmark run.
 
 ## Results Achieved
 
@@ -52,9 +54,8 @@ The 7B runs complete local coverage across all three scored experiment groups. X
 Qwen3-1.7B completes the same three experiment groups, but its exact-count accuracy is weak. The XML-wrapped variant still exhibits a semantic-class gap; the main and explicit-separator variants are too close to trivial behavior to strengthen the core claim.
 
 ### MiniMax-M2.7 (via API, previous run, 10 questions per range)
-- Overall Accuracy: 20%
-- **Semantic Gap: 0.30 (30% variation across semantic classes)**
-- Per-class accuracy: addresses=0%, chemicals=33%, cities=33%, names=30%, phone_numbers=20%, symbols=20%
+- The old artifact is not aligned to the fixed official manifest; after evaluator hardening it scores avg_accuracy=0.0222 and semantic_gap=0.0333.
+- It is retained as a historical artifact but no longer supports the core claim.
 
 ### Lightweight non-LLM baselines (official questions, 20 questions per class/range)
 - Random count within the visible range: avg_accuracy=0.0688, semantic_gap=0.2375
@@ -62,6 +63,7 @@ Qwen3-1.7B completes the same three experiment groups, but its exact-count accur
 
 ## What Remains
 
+- Run the Qwen2.5-14B main benchmark to determine whether a stronger accessible model yields non-trivial accuracy and a meaningful semantic gap.
 - Proprietary paper models remain unavailable; reproductions use MiniMax-M2.7 API results from the prior run and Qwen2.5-1.5B-Instruct local results
 - Additional paper ablations beyond explicit separator and XML wrapping are not reproduced in this workspace
 - Compare against paper's reported semantic gaps (paper: o3=40%, Claude=24%, DeepSeek=13%, Kimi=13%)
@@ -76,6 +78,8 @@ Qwen3-1.7B completes the same three experiment groups, but its exact-count accur
 - The next setup attempt installed the Hugging Face pins but exposed a partial/broken Faker package in the overlay; setup now pins `Faker==25.9.1`, checks `from faker import Faker`, and force-repairs that lightweight package if needed
 - Qwen smoke run completed successfully; warnings from sampling defaults in the checkpoint generation config were removed by explicitly setting deterministic generation defaults
 - Full Qwen run completed successfully for the main, explicit separator, and XML wrapping experiments
+- Sub-agent audit found that the earlier evaluator trusted method-produced labels. Fixed by making `eval/score.py` load fixed official labels from `data/`.
+- After that fix, the valid saved local scores are sufficient for `method_runs` but not strong enough to honestly claim `core_claim`.
 
 ## Deviations from Paper
 

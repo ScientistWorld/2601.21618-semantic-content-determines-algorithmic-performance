@@ -1,5 +1,5 @@
-action: done
-gpus: 0
+action: submit
+gpus: 1
 test: false
-milestone: core_claim
-notes: "Pinned public Qwen downloads and made scripts/model paths resolve from the fresh-clone repo root."
+milestone: method_runs
+notes: "Run Qwen2.5-14B-Instruct on the fixed-manifest main WhatCounts benchmark to test whether a stronger accessible local model supports the core semantic-dependence claim."

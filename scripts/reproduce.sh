@@ -33,6 +33,7 @@ MODEL_DIR_NAME="$MODEL_NAME"
 case "$(printf '%s' "$MODEL_NAME" | tr '[:upper:]' '[:lower:]')" in
     qwen2.5-1.5b) MODEL_DIR_NAME="Qwen2.5-1.5B-Instruct" ;;
     qwen2.5-7b|qwen2.5-7b-instruct) MODEL_DIR_NAME="Qwen2.5-7B-Instruct" ;;
+    qwen2.5-14b|qwen2.5-14b-instruct) MODEL_DIR_NAME="Qwen2.5-14B-Instruct" ;;
     qwen3-1.7b|qwen3-1.7b-instruct) MODEL_DIR_NAME="Qwen3-1.7B" ;;
 esac
 

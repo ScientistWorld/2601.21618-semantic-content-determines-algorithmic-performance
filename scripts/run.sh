@@ -37,9 +37,9 @@ if [ "${RUN_MODE:-benchmark}" = "split_eval" ]; then
     exit 0
 fi
 
-MODEL_NAME="${MODEL_NAME:-qwen2.5-7b}"
+MODEL_NAME="${MODEL_NAME:-qwen2.5-14b}"
 MODEL_TYPE="${MODEL_TYPE:-local}"
-EXPERIMENTS="${EXPERIMENTS:-original explicit_separator xml_wrapped}"
+EXPERIMENTS="${EXPERIMENTS:-original}"
 QUESTIONS_PER_RANGE="${QUESTIONS_PER_RANGE:-20}"
 
 echo "Model: $MODEL_TYPE / $MODEL_NAME"
@@ -52,6 +52,7 @@ if [ "$MODEL_TYPE" = "local" ]; then
     case "$(printf '%s' "$MODEL_NAME" | tr '[:upper:]' '[:lower:]')" in
         qwen2.5-1.5b) MODEL_DIR_NAME="Qwen2.5-1.5B-Instruct" ;;
         qwen2.5-7b|qwen2.5-7b-instruct) MODEL_DIR_NAME="Qwen2.5-7B-Instruct" ;;
+        qwen2.5-14b|qwen2.5-14b-instruct) MODEL_DIR_NAME="Qwen2.5-14B-Instruct" ;;
         qwen3-1.7b|qwen3-1.7b-instruct) MODEL_DIR_NAME="Qwen3-1.7B" ;;
     esac
     test -e "data/downloads/$MODEL_DIR_NAME/config.json"

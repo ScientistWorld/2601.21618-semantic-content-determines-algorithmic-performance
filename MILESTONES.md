@@ -1,8 +1,13 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: method_runs**
 
 ## Progress Log
+
+### [2026-05-19 22:35] - method_runs
+- Audited the existing reproduction with sub-agents and fixed a gym-integrity issue: evaluation now aligns responses to fixed labels from `data/official_questions.json` rather than trusting method-produced `ground_truth` fields.
+- Re-scored saved artifacts after the fix. The implemented WhatCounts method runs end-to-end on official questions and prompt variants, but the valid local-model scores are mostly near floor, so the current evidence is downgraded from `core_claim_plus` to `method_runs`.
+- Downloaded and wired Qwen2.5-14B-Instruct for a stronger main-benchmark GPU run intended to test whether an accessible open-weight model can support the core semantic-dependence claim.
 
 ### [2026-05-19 20:50] - core_claim
 - Existing workspace implements the WhatCounts counting benchmark with official question artifacts, saved model responses, and reusable artifact-based evaluation.

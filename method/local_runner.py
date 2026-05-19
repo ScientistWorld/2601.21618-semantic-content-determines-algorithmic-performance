@@ -17,7 +17,7 @@ class LocalRunner:
         model_path: str,
         device: str = "auto",
         max_new_tokens: int = 32,
-        max_input_tokens: int = 16384,
+        max_input_tokens: int = 32768,
         temperature: float = 0.0,
         batch_size: int = 1,
         hf_home: str = None,
@@ -159,6 +159,8 @@ def create_local_runner(
         "qwen2.5-1.5b": "Qwen2.5-1.5B-Instruct",
         "qwen2.5-7b": "Qwen2.5-7B-Instruct",
         "qwen2.5-7b-instruct": "Qwen2.5-7B-Instruct",
+        "qwen2.5-14b": "Qwen2.5-14B-Instruct",
+        "qwen2.5-14b-instruct": "Qwen2.5-14B-Instruct",
         "qwen3-1.7b": "Qwen3-1.7B",
         "qwen3-1.7b-instruct": "Qwen3-1.7B",
     }
