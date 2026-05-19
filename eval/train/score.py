@@ -19,6 +19,10 @@ from collections import defaultdict
 from dataclasses import dataclass
 from typing import Iterable
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+
+from data.dataset import generate_prompt, load_official_questions
+
 
 SPLIT_NAME = "train"
 TRAIN_SPLIT_SEED = "whatcounts-visible-train-v2"
@@ -35,6 +39,89 @@ class Question:
     prompt: str
     count_range: str
     question_index: int
+
+
+_CLASS_ALIASES = {
+    "phone numbers": "phones",
+}
+
+
+def _normalize_class(name: str) -> str:
+    return _CLASS_ALIASES.get(name, name)
+
+
+def _range_tuple(range_text: str) -> tuple[int, int]:
+    numbers = re.findall(r"\d+", range_text)
+    if len(numbers) != 2:
+        raise ValueError(f"Cannot parse count range: {range_text!r}")
+    return int(numbers[0]), int(numbers[1])
+
+
+def _variant_question(base: Question, experiment: str) -> Question:
+    kwargs = {
+        "original": {},
+        "explicit_separator": {"explicit_separator": True},
+        "xml_wrapped": {"xml_wrapped": True},
+        "shuffled": {"shuffle_tokens_flag": True, "seed": 42 + base.question_index},
+    }.get(experiment, {})
+    items_text, prompt = generate_prompt(base.items, base.semantic_class, **kwargs)
+    return Question(
+        semantic_class=base.semantic_class,
+        items=base.items,
+        ground_truth=base.ground_truth,
+        items_text=items_text,
+        prompt=prompt,
+        count_range=base.count_range,
+        question_index=base.question_index,
+    )
+
+
+def fixed_questions(response_questions: list[dict], experiment: str) -> list[Question]:
+    """Align response metadata to labels from the tracked official manifest."""
+    classes = sorted({_normalize_class(q["semantic_class"]) for q in response_questions})
+    count_ranges = sorted(
+        {_range_tuple(q["count_range"]) for q in response_questions},
+        key=lambda pair: (pair[0], pair[1]),
+    )
+    questions_per_range = max(int(q["question_index"]) for q in response_questions) + 1
+    official = load_official_questions(
+        semantic_classes=classes,
+        count_ranges=count_ranges,
+        questions_per_range=questions_per_range,
+    )
+    lookup = {}
+    for question in official:
+        base = Question(**question.__dict__)
+        fixed = _variant_question(base, experiment)
+        lookup[(fixed.semantic_class, fixed.count_range, fixed.question_index)] = fixed
+
+    aligned = []
+    seen_keys = set()
+    for question in response_questions:
+        key = (
+            _normalize_class(question["semantic_class"]),
+            question["count_range"],
+            int(question["question_index"]),
+        )
+        if key in seen_keys:
+            raise ValueError(f"duplicate benchmark question key {key}")
+        seen_keys.add(key)
+        if key not in lookup:
+            raise ValueError(f"question key {key} is not in the fixed benchmark manifest")
+        aligned.append(lookup[key])
+    return aligned
+
+
+def question_to_dict(question: Question) -> dict:
+    return {
+        "semantic_class": question.semantic_class,
+        "items": question.items,
+        "ground_truth": question.ground_truth,
+        "items_text": question.items_text,
+        "prompt": question.prompt,
+        "count_range": question.count_range,
+        "question_index": question.question_index,
+    }
 
 
 def parse_count_response(response_text: str) -> int | None:
@@ -194,16 +281,18 @@ def evaluate_response_file(response_file: str) -> tuple[str, str, dict] | None:
             f"{response_file} has {len(questions)} questions but {len(responses)} responses"
         )
 
-    indices = train_indices(questions)
-    sliced_questions = [question_from_dict(questions[index]) for index in indices]
-    sliced_responses = [responses[index] for index in indices]
-    metrics = compute_metrics(sliced_questions, sliced_responses)
-
     filename = os.path.basename(response_file)
     match = re.match(r"responses_(.+)\.json", filename)
     model = data.get("model") or (match.group(1) if match else "unknown")
     raw_experiment = data.get("experiment", "original")
     exp_name = experiment_name(raw_experiment)
+
+    aligned_questions = fixed_questions(questions, raw_experiment)
+    split_input = [question_to_dict(question) for question in aligned_questions]
+    indices = train_indices(split_input)
+    sliced_questions = [aligned_questions[index] for index in indices]
+    sliced_responses = [responses[index] for index in indices]
+    metrics = compute_metrics(sliced_questions, sliced_responses)
 
     row = {
         "avg_accuracy": metrics["avg_accuracy"],

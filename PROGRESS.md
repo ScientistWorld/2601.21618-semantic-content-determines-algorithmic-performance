@@ -4,6 +4,7 @@
 
 - Full WhatCounts benchmark implementation (official question loading, model inference, evaluation)
 - Evaluation now aligns each response to fixed labels from `data/official_questions.json` using semantic class, count range, and question index. It no longer trusts `ground_truth` embedded in method response artifacts.
+- Train/test split evaluators also align response files to the fixed official manifest before slicing and scoring.
 - Official main benchmark questions extracted from the public `lamalab-org/whatcounts` reports: six classes, four count ranges, 20 questions per class/range
 - Procedural generators remain available for ablations and fallback use: addresses, chemicals, cities, names, phones, symbols
 - Response parsing extracting numeric counts from model outputs (including markdown bold, thinking content fallback)
@@ -71,6 +72,7 @@ Qwen3-1.7B completes the same three experiment groups, but its exact-count accur
 ## Issues Encountered
 
 - Current turn audit confirmed the implementation matches the paper's actual WhatCounts procedure: fixed duplicate-free semantic-class lists, pipe-separated prompts, exact-count correctness, and semantic-gap scoring. The remaining issue is not method fidelity but weak open-weight model performance on saved runs.
+- Sub-agent audit found that train/test split scorers trusted labels embedded in response artifacts. Fixed by aligning both split scorers to `data/official_questions.json`, then regenerated `scoring/scores_train.json` and `scoring/scores_test.json`.
 - Qwen3 expansion job `d68f8e56-bd8` failed before inference because `transformers==4.46.3` did not recognize `model_type: qwen3`; `environment/setup.sh` now pins `transformers==4.53.2`, `tokenizers==0.21.4`, and `huggingface_hub==0.36.2`, and explicitly checks `from transformers import Qwen3Config` so stale containers upgrade instead of skipping setup.
 - Address generator produced multiline items that confused the model (addresses fail on all ranges) - FIXED
 - MiniMax API rate limiting caused some failed requests (SSL errors, empty responses)
