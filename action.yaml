@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Run Qwen2.5-7B-Instruct on the main WhatCounts benchmark only, to strengthen the fully local core-claim evidence within the one-hour job limit."
+notes: "Run Qwen2.5-7B-Instruct on the explicit-separator and XML-wrapped WhatCounts variants, completing stronger local-model coverage across all scored experiments."
