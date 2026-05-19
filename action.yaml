@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Re-run CPU train/test scoring after replacing saturated min-class metric with worst-half class accuracy."
+notes: "Re-run CPU train/test scoring after removing non-metric metadata from split score rows."

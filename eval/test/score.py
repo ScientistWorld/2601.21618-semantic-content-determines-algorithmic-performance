@@ -248,10 +248,8 @@ def evaluate_response_file(response_file: str) -> tuple[str, str, dict] | None:
         "worst_half_class_accuracy": metrics["worst_half_class_accuracy"],
         "semantic_gap": metrics["semantic_gap"],
         "range_accuracy_gap": metrics["range_accuracy_gap"],
-        "slice": SPLIT_NAME,
-        "total_questions": metrics["total_questions"],
     }
-    return exp_name, model, row
+    return exp_name, model, row, metrics["total_questions"]
 
 
 def main() -> None:
@@ -278,7 +276,7 @@ def main() -> None:
             print(f"Skipping {response_file}: no questions")
             continue
 
-        exp_name, model, row = result
+        exp_name, model, row, total_questions = result
         entry = (exp_name, model)
         if expected_entries is not None and entry not in expected_entries:
             continue
@@ -290,7 +288,7 @@ def main() -> None:
             f"{exp_name:20s} {model:24s} "
             f"acc={row['avg_accuracy']:.4f} worst_half={row['worst_half_class_accuracy']:.4f} "
             f"sem_gap={row['semantic_gap']:.4f} range_gap={row['range_accuracy_gap']:.4f} "
-            f"n={row['total_questions']}"
+            f"n={total_questions}"
         )
 
     if expected_entries is not None:
