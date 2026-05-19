@@ -10,6 +10,10 @@
           "avg_accuracy": 0.0292,
           "semantic_gap": 0.1
         },
+        "qwen2.5-7b": {
+          "avg_accuracy": 0.0354,
+          "semantic_gap": 0.075
+        },
         "qwen3-1.7b": {
           "avg_accuracy": 0.0063,
           "semantic_gap": 0.025
