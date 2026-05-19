@@ -48,11 +48,13 @@ python3 -c "import requests; print('  requests: ok')" 2>/dev/null || echo "  req
 # List available models
 echo ""
 echo "Available models:"
-for m in Qwen2.5-1.5B-Instruct Qwen3-1.7B; do
+for m in Qwen2.5-1.5B-Instruct; do
     if [ -d "/home/user/data/downloads/$m" ]; then
         echo "  $m: OK ($(du -sh /home/user/data/downloads/$m | cut -f1))"
     else
-        echo "  $m: NOT FOUND — skipping"
+        echo "  $m: NOT FOUND"
+        echo "Run scripts/download.sh on an internet-enabled node before submitting."
+        exit 1
     fi
 done
 echo ""
@@ -71,8 +73,7 @@ echo ""
 mkdir -p method/responses
 mkdir -p scoring
 
-# Run the benchmark. We run two local models (Qwen2.5-1.5B and Qwen3-1.7B)
-# on the paper's main setting and two prompt-format variants.
+# Run the benchmark on all 3 experiments from reference.json.
 echo "========================================"
 echo "Running WhatCounts benchmark..."
 echo "========================================"
@@ -80,21 +81,17 @@ echo ""
 
 EXPERIMENTS="${EXPERIMENTS:-original explicit_separator xml_wrapped}"
 QUESTIONS_PER_RANGE="${QUESTIONS_PER_RANGE:-20}"
-MODELS="${MODELS:-qwen2.5-1.5b qwen3-1.7b}"
 
-for MODEL_NAME in $MODELS; do
-    for EXPERIMENT_NAME in $EXPERIMENTS; do
-        echo ""
-        echo "---- Model: $MODEL_NAME | Experiment: $EXPERIMENT_NAME | Q/range: $QUESTIONS_PER_RANGE ----"
-        python3 -m method.benchmark \
-            --model-type local \
-            --model-name "$MODEL_NAME" \
-            --questions-per-range "$QUESTIONS_PER_RANGE" \
-            --seed 42 \
-            --experiment "$EXPERIMENT_NAME" \
-            --output-dir method \
-        || echo "WARNING: $MODEL_NAME/$EXPERIMENT_NAME failed, continuing..."
-    done
+for EXPERIMENT_NAME in $EXPERIMENTS; do
+    echo ""
+    echo "---- Experiment: $EXPERIMENT_NAME | questions/range: $QUESTIONS_PER_RANGE ----"
+    python3 -m method.benchmark \
+        --model-type local \
+        --model-name qwen2.5-1.5b \
+        --questions-per-range "$QUESTIONS_PER_RANGE" \
+        --seed 42 \
+        --experiment "$EXPERIMENT_NAME" \
+        --output-dir method
 done
 
 echo ""

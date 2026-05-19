@@ -12,12 +12,12 @@ fi
 
 PACKAGES=(
     "torch"
-    "transformers>=4.51.0"
-    "tokenizers"
-    "huggingface_hub"
-    "accelerate"
+    "transformers==4.46.3"
+    "tokenizers==0.20.3"
+    "huggingface_hub==0.26.5"
+    "accelerate==1.1.1"
     "safetensors"
-    "Faker"
+    "Faker==25.9.1"
     "requests"
     "tqdm"
 )
