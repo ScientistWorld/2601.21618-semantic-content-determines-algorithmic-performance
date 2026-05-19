@@ -16,7 +16,4 @@
 - Semantic gap is non-zero across all 3 experiments with Qwen2.5
 
 ## Stop Justification
-- Core claim reproduced: semantic gap > 0 in all experiments
-- Effect magnitude consistent with paper's weaker models (kimi-k2: 6.25%)
-- xml_wrapping shows amplified gap (17.5%), matching paper pattern
-- Results verified via fresh GPU run on H100
+- Completed at milestone `core_claim_plus`.

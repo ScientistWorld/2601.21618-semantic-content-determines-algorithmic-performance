@@ -260,12 +260,33 @@ For each semantic class (addresses, chemicals, cities, names, phones, symbols):
 
 </details>
 
+### Iteration 2: glm-5.1
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 15m | **GPU**: 0.4h
+- **Jobs**: 6 total (3 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### 2026-05-19 - core_claim_plus (verified)
+- Fresh GPU run on H100 confirmed reproducible results
+- Qwen2.5-1.5B (480 questions, 100% response rate):
+  - whatcounts_main: 2.92% accuracy, **10% semantic gap**
+  - explicit_separator: 2.08% accuracy, 3.75% semantic gap
+  - xml_wrapping: 6.88% accuracy, **17.5% semantic gap**
+- MiniMax-M2.7 (180 questions, API with high empty rate):
+  - whatcounts_main: 20% accuracy, **30% semantic gap**
+- Core claim confirmed: semantic content determines counting accuracy
+- Semantic gap is non-zero across all 3 experiments with Qwen2.5
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.
