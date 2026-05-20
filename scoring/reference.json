@@ -24,6 +24,11 @@
           "higher_is_better": false,
           "coefficient": -0.3,
           "description": "Max-minus-min count-range accuracy gap, penalizing methods that only work for particular list lengths."
+        },
+        "mean_capped_relative_error": {
+          "higher_is_better": false,
+          "coefficient": -0.35,
+          "description": "Mean absolute count error divided by the true count and capped at 1.0, catching approximate or malformed answers that binary accuracy alone can hide."
         }
       },
       "results": {
@@ -62,6 +67,11 @@
           "higher_is_better": false,
           "coefficient": -0.3,
           "description": "Max-minus-min count-range accuracy gap under the explicit-separator prompt."
+        },
+        "mean_capped_relative_error": {
+          "higher_is_better": false,
+          "coefficient": -0.35,
+          "description": "Mean absolute count error divided by the true count and capped at 1.0 under the explicit-separator prompt."
         }
       },
       "results": {
@@ -99,6 +109,11 @@
           "higher_is_better": false,
           "coefficient": -0.3,
           "description": "Max-minus-min count-range accuracy gap under the XML-wrapped prompt."
+        },
+        "mean_capped_relative_error": {
+          "higher_is_better": false,
+          "coefficient": -0.35,
+          "description": "Mean absolute count error divided by the true count and capped at 1.0 under the XML-wrapped prompt."
         }
       },
       "results": {

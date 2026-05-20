@@ -193,6 +193,14 @@ def is_correct(response_text: str, ground_truth: int) -> bool:
     return predicted is not None and predicted == ground_truth
 
 
+def capped_relative_error(response_text: str, ground_truth: int) -> float:
+    """Return per-question relative count error capped at 1.0."""
+    predicted = parse_count_response(response_text)
+    if predicted is None:
+        return 1.0
+    return min(abs(predicted - ground_truth) / max(ground_truth, 1), 1.0)
+
+
 def stable_question_key(question: dict, index: int, seed: str) -> str:
     """Build a deterministic key that remains stable across response files."""
     payload = {
@@ -237,6 +245,7 @@ def compute_metrics(questions: Iterable[Question], responses: Iterable[str]) -> 
     range_results: dict[str, dict[str, int]] = {}
     total = 0
     correct_total = 0
+    relative_error_total = 0.0
 
     for question, response in zip(questions, responses):
         correct = is_correct(response, question.ground_truth)
@@ -247,6 +256,7 @@ def compute_metrics(questions: Iterable[Question], responses: Iterable[str]) -> 
         range_bucket["correct"] += int(correct)
         range_bucket["total"] += 1
         correct_total += int(correct)
+        relative_error_total += capped_relative_error(response, question.ground_truth)
         total += 1
 
     per_class = {
@@ -265,11 +275,13 @@ def compute_metrics(questions: Iterable[Question], responses: Iterable[str]) -> 
     )
     range_accuracy_gap = max(per_range.values()) - min(per_range.values()) if per_range else 0.0
     avg_accuracy = correct_total / total if total else 0.0
+    mean_capped_relative_error = relative_error_total / total if total else 0.0
     return {
         "avg_accuracy": round(avg_accuracy, 4),
         "worst_half_class_accuracy": round(worst_half_class_accuracy, 4),
         "semantic_gap": round(semantic_gap, 4),
         "range_accuracy_gap": round(range_accuracy_gap, 4),
+        "mean_capped_relative_error": round(mean_capped_relative_error, 4),
         "per_class_accuracy": {name: round(value, 4) for name, value in per_class.items()},
         "per_range_accuracy": {name: round(value, 4) for name, value in per_range.items()},
         "total_questions": total,
@@ -330,6 +342,7 @@ def evaluate_response_file(response_file: str) -> tuple[str, str, dict] | None:
         "worst_half_class_accuracy": metrics["worst_half_class_accuracy"],
         "semantic_gap": metrics["semantic_gap"],
         "range_accuracy_gap": metrics["range_accuracy_gap"],
+        "mean_capped_relative_error": metrics["mean_capped_relative_error"],
     }
     return exp_name, model, row, metrics["total_questions"]
 
@@ -363,6 +376,7 @@ def main() -> None:
             f"{exp_name:20s} {model:24s} "
             f"acc={row['avg_accuracy']:.4f} worst_half={row['worst_half_class_accuracy']:.4f} "
             f"sem_gap={row['semantic_gap']:.4f} range_gap={row['range_accuracy_gap']:.4f} "
+            f"rel_err={row['mean_capped_relative_error']:.4f} "
             f"n={total_questions}"
         )
 
