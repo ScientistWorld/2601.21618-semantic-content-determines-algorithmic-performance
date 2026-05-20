@@ -10,10 +10,10 @@
           "range_accuracy_gap": 0.125
         },
         "qwen2.5-14b": {
-          "avg_accuracy": 0.1667,
-          "worst_half_class_accuracy": 0.1146,
-          "semantic_gap": 0.1875,
-          "range_accuracy_gap": 0.6667
+          "avg_accuracy": 0.0573,
+          "worst_half_class_accuracy": 0.0104,
+          "semantic_gap": 0.1562,
+          "range_accuracy_gap": 0.2292
         },
         "qwen2.5-7b": {
           "avg_accuracy": 0.0573,
@@ -38,10 +38,10 @@
           "range_accuracy_gap": 0.1458
         },
         "qwen2.5-14b": {
-          "avg_accuracy": 0.0833,
-          "worst_half_class_accuracy": 0.0312,
-          "semantic_gap": 0.1562,
-          "range_accuracy_gap": 0.3333
+          "avg_accuracy": 0.0469,
+          "worst_half_class_accuracy": 0.0104,
+          "semantic_gap": 0.125,
+          "range_accuracy_gap": 0.1875
         },
         "qwen2.5-7b": {
           "avg_accuracy": 0.0208,
@@ -66,10 +66,10 @@
           "range_accuracy_gap": 0.2292
         },
         "qwen2.5-14b": {
-          "avg_accuracy": 0.2135,
-          "worst_half_class_accuracy": 0.1875,
-          "semantic_gap": 0.0938,
-          "range_accuracy_gap": 0.8333
+          "avg_accuracy": 0.1094,
+          "worst_half_class_accuracy": 0.0417,
+          "semantic_gap": 0.2188,
+          "range_accuracy_gap": 0.4375
         },
         "qwen2.5-7b": {
           "avg_accuracy": 0.1406,
