@@ -11,6 +11,9 @@ The scientist must evaluate using the WhatCounts benchmark protocol:
 
 The benchmark code in `data/dataset.py`, `data/official_questions.json`, and `eval/parse.py` defines the main protocol.
 The scientist may NOT modify the evaluation code to make their approach look better.
+Methods must answer from the rendered prompt text. They may not use benchmark
+metadata such as `ground_truth`, `question_index`, or the stored count-range
+field as an answer hint.
 
 For prompt-format variants, the scientist must keep the same item lists, count
 ranges, classes, and exact-count scoring. Only the specified prompt formatting

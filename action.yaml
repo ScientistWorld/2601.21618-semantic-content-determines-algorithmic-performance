@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Continuation audit passed: full/train/test evaluators were rerun on saved Qwen2.5-14B outputs, optional baseline scores were refreshed, validate.py --compare and syntax/compile checks pass, and the gym remains ready at core_claim_plus."
+notes: "Final verification passed: cleaned generated tracked artifacts, clarified scoring docs, reran full/train/test evaluators and validation checks, and kept the gym at core_claim_plus."

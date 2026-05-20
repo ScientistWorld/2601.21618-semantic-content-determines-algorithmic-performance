@@ -24,5 +24,10 @@
 - `python3 validate.py --compare`, shell syntax checks, and Python compile checks pass.
 - Confirmed `eval/` scores saved artifacts against fixed labels from `data/official_questions.json` and does not import or execute `method/`.
 
+### [2026-05-20 01:12] - core_claim_plus
+- Final verification kept the milestone at `core_claim_plus`.
+- Removed tracked generated job logs, scaffold examples, and trajectory records from the gym repository.
+- Re-ran full, train, and held-out test evaluators from saved responses; `python3 validate.py --compare`, shell syntax checks, and Python compile checks pass.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

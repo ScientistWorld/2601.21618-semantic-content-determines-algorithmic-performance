@@ -18,7 +18,7 @@
 - Wrapping accuracy: ability to identify items (return list with XML tags)
 - Token-shuffled accuracy: counting after shuffling tokens within items
 
-## Baselines and Targets
+## Published Reference Points
 
 The paper evaluates four frontier models and reports the following Semantic Gap (Δsem) values:
 - o3: ~40% (highest gap, best overall accuracy)
@@ -26,7 +26,10 @@ The paper evaluates four frontier models and reports the following Semantic Gap 
 - Kimi K2: ~13%
 - DeepSeek V3: ~13%
 
-These are targets for the semantic gap metric. Lower Δsem is better for robustness, but the paper shows better models tend to have higher gaps — meaning this is a fundamental limitation of current LLMs.
+These values are paper reference points, not optimization targets. Lower Δsem
+is better for robustness when accuracy is held fixed or improved. The paper's
+reported pattern is that stronger frontier models can still have large semantic
+gaps, which makes this a useful stress test for algorithmic invariance.
 
 For counting accuracy within each class, models range from ~20% to ~90% accuracy depending on the class and count range.
 

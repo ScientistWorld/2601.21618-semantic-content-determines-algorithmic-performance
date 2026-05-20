@@ -83,6 +83,7 @@ This is the active scored reproduction. The model was run with Qwen2.5 YaRN long
 - A verifier pass found `scripts/run.sh` had drifted into a split-evaluation-only script, while `scripts/reproduce.sh` expected it to run the method. Restored `run.sh` to run `scripts/method.sh` for `original`, `explicit_separator`, and `xml_wrapped` by default before all evaluators. `bash -n` checks and `python3 validate.py --compare` pass after the fix.
 - Final verification found that the full evaluator omitted the active `mean_capped_relative_error` metric even though `reference.json`, train, and test scoring used it. Added the metric to `eval/parse.py` and `eval/score.py`, regenerated `scores.json`, reran train/test scorers, and confirmed all score files expose the same metric set.
 - Final continuation audit confirmed the regenerated method score artifacts are unchanged and valid, and refreshed `scoring/baseline_scores.json` so the optional baselines include `mean_capped_relative_error`. Existing root-level `README.md` and `manifest.json` appear as character devices from the platform, which makes broad `git diff` fail; no reproduction files are affected.
+- Final verifier pass removed tracked generated `jobs/`, root `examples/`, and historical `trajectory/` records from version control. It also aligned the legacy evaluator wrapper with the active metric set, clarified that paper semantic gaps are reference points rather than optimization targets, and added a constraint against using benchmark metadata as answer hints.
 
 ## Deviations from Paper
 

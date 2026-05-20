@@ -124,6 +124,7 @@ def evaluate_all_experiments(
             "worst_half_class_accuracy": result["worst_half_class_accuracy"],
             "semantic_gap": result["semantic_gap"],
             "range_accuracy_gap": result["range_accuracy_gap"],
+            "mean_capped_relative_error": result["mean_capped_relative_error"],
         }
         if exp_name == "token_shuffling":
             row = {
