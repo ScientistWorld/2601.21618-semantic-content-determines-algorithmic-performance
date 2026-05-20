@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run scripts/evaluate_train.sh and scripts/evaluate_test.sh over saved final method responses to populate split scores."
+notes: "Hash-stratified train/test split; 15 train metrics and 15 test metrics for qwen2.5-14b across 3 experiments; train-test accuracy gaps 0.0104-0.0208 with close relative-error gaps; MiniMax artifact skipped as incomplete and not part of scoring/scores.json."
