@@ -5,9 +5,9 @@ Visible train-slice scorer for WhatCounts.
 This script mirrors eval/score.py's command-line contract:
     python eval/train/score.py [responses_dir] [output_path]
 
-It reads pre-generated method response files, scores a deterministic stratified
-half of each response file, and writes a scores JSON. It never imports from
-method/ and never runs model inference.
+It reads pre-generated method response files, scores the visible deterministic
+stratified slice of each response file, and writes a scores JSON. It never
+imports from method/ and never runs model inference.
 """
 import glob
 import hashlib
@@ -211,8 +211,9 @@ def train_indices(questions: list[dict]) -> list[int]:
     Select the visible development slice.
 
     Within each semantic-class/count-range cell, examples are ordered by a
-    stable hash and roughly 40% are selected. The held-out scorer is intentionally
-    not encoded here; the visible slice should not reveal the test selector.
+    stable hash and roughly 40% are selected. The held-out scorer is
+    intentionally not encoded here; the visible slice should not reveal the
+    test selector.
     """
     grouped: dict[tuple[str, str], list[tuple[str, int]]] = defaultdict(list)
     for index, question in enumerate(questions):
