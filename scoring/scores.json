@@ -6,7 +6,8 @@
           "avg_accuracy": 0.0437,
           "worst_half_class_accuracy": 0.0167,
           "semantic_gap": 0.0875,
-          "range_accuracy_gap": 0.175
+          "range_accuracy_gap": 0.175,
+          "mean_capped_relative_error": 0.7132
         }
       }
     },
@@ -16,7 +17,8 @@
           "avg_accuracy": 0.0437,
           "worst_half_class_accuracy": 0.0083,
           "semantic_gap": 0.1,
-          "range_accuracy_gap": 0.175
+          "range_accuracy_gap": 0.175,
+          "mean_capped_relative_error": 0.7334
         }
       }
     },
@@ -26,7 +28,8 @@
           "avg_accuracy": 0.0958,
           "worst_half_class_accuracy": 0.0583,
           "semantic_gap": 0.175,
-          "range_accuracy_gap": 0.3833
+          "range_accuracy_gap": 0.3833,
+          "mean_capped_relative_error": 0.6399
         }
       }
     }

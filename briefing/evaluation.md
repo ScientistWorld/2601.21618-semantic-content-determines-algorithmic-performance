@@ -14,6 +14,7 @@
 
 ### Secondary Metrics
 - Per-class accuracy breakdown across count ranges: (7-17), (85-115), (550-650), (950-1050)
+- Mean capped relative error: absolute count error divided by the true count and capped at 1.0
 - Wrapping accuracy: ability to identify items (return list with XML tags)
 - Token-shuffled accuracy: counting after shuffling tokens within items
 

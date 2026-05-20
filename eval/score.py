@@ -179,6 +179,7 @@ def evaluate_response_file(resp_file: str) -> dict:
         "experiment": experiment,
         "overall_accuracy": round(metrics["overall_accuracy"], 4),
         "semantic_gap": round(metrics["semantic_gap"], 4),
+        "mean_capped_relative_error": round(metrics["mean_capped_relative_error"], 4),
         "worst_half_class_accuracy": round(worst_half_class_accuracy, 4),
         "range_accuracy_gap": round(range_accuracy_gap, 4),
         "per_class_accuracy": {k: round(v, 4) for k, v in metrics["per_class_accuracy"].items()},
@@ -243,6 +244,7 @@ def main():
             "worst_half_class_accuracy": result["worst_half_class_accuracy"],
             "semantic_gap": result["semantic_gap"],
             "range_accuracy_gap": result["range_accuracy_gap"],
+            "mean_capped_relative_error": result["mean_capped_relative_error"],
         }
         if exp_name == "token_shuffling":
             row = {

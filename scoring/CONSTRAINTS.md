@@ -6,7 +6,7 @@ The scientist must evaluate using the WhatCounts benchmark protocol:
 - **4 count ranges**: (7-17), (85-115), (550-650), (950-1050)
 - **Pipe separator** between list items
 - **Prompt format**: `{items separated by |} How many {class_name} are above?`
-- **Metrics**: exact-count average accuracy, hard-class accuracy, semantic-class accuracy gap, and count-range accuracy gap
+- **Metrics**: exact-count average accuracy, hard-class accuracy, semantic-class accuracy gap, count-range accuracy gap, and capped relative count error
 - **Binary correctness**: response must exactly match ground-truth count
 
 The benchmark code in `data/dataset.py`, `data/official_questions.json`, and `eval/parse.py` defines the main protocol.
@@ -24,7 +24,7 @@ The scientist must compare against at least one baseline method. The baseline in
 
 ## Compliance Checklist
 - [ ] Evaluation uses the WhatCounts protocol (6 classes, 4 ranges, pipe separator, standard prompt)
-- [ ] Metrics computed are `avg_accuracy`, `worst_half_class_accuracy`, `semantic_gap`, and `range_accuracy_gap`
+- [ ] Metrics computed are `avg_accuracy`, `worst_half_class_accuracy`, `semantic_gap`, `range_accuracy_gap`, and `mean_capped_relative_error`
 - [ ] Evaluation code not modified to favor any approach
 - [ ] Model used is open-weight and appropriate for the benchmark
 - [ ] Results are from actual model runs, not fabricated

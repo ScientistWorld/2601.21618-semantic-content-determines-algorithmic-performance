@@ -74,6 +74,14 @@ def is_correct(response_text: str, ground_truth: int) -> bool:
     return predicted == ground_truth
 
 
+def capped_relative_error(response_text: str, ground_truth: int) -> float:
+    """Return absolute count error divided by ground truth, capped at 1.0."""
+    predicted = parse_count_response(response_text)
+    if predicted is None:
+        return 1.0
+    return min(abs(predicted - ground_truth) / max(ground_truth, 1), 1.0)
+
+
 def compute_accuracy(questions: list, responses: list) -> dict:
     """
     Compute per-class accuracy and overall accuracy.
@@ -90,6 +98,7 @@ def compute_accuracy(questions: list, responses: list) -> dict:
     class_results = {}
     overall_correct = 0
     overall_total = 0
+    relative_error_total = 0.0
 
     for q, response in zip(questions, responses):
         correct = is_correct(response, q.ground_truth)
@@ -101,6 +110,7 @@ def compute_accuracy(questions: list, responses: list) -> dict:
 
         overall_correct += int(correct)
         overall_total += 1
+        relative_error_total += capped_relative_error(response, q.ground_truth)
 
     # Compute per-class accuracy
     class_accuracy = {}
@@ -118,6 +128,9 @@ def compute_accuracy(questions: list, responses: list) -> dict:
     return {
         "overall_accuracy": overall_accuracy,
         "semantic_gap": semantic_gap,
+        "mean_capped_relative_error": (
+            relative_error_total / overall_total if overall_total > 0 else 0.0
+        ),
         "per_class_accuracy": class_accuracy,
         "per_class_details": class_results,
         "total_questions": overall_total,
