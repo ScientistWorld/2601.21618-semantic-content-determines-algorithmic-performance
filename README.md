@@ -606,6 +606,31 @@ For each semantic class (addresses, chemicals, cities, names, phones, symbols):
 
 </details>
 
+### Iteration 4: gpt-5.5 (designer_stage_1)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 2m | **GPU**: 0.0h
+- **Jobs**: 20 total (14 completed, 4 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-19 00:00] - method_runs
+- Implemented the WhatCounts benchmark with the paper's official question manifest, prompt variants, exact-count scoring, and semantic-gap metrics.
+- Prior Qwen2.5 local artifacts completed, but audit found that long prompts could be silently truncated at the default 32k context.
+- Patched local inference to enable Qwen2.5 long-context YaRN scaling and fail loudly on any remaining over-context prompt.
+- Submitting an untruncated Qwen2.5-14B rerun before reclaiming `core_claim` or `core_claim_plus`.
+
+### [2026-05-19 23:56] - method_runs
+- Job `5634c46d-12c` failed before model loading because an inner `import os` in `LocalRunner.__init__` shadowed the module-level import.
+- Removed the inner import and resubmitting the same no-truncation Qwen2.5-14B rerun.
+
+### [2026-05-20 00:42] - core_claim_plus
+- Job `7b9cbfd4-377` completed the no-truncation Qwen2.5-14B rerun across the main, explicit-separator, and XML-wrapped WhatCounts experiments.
+- Active scores now come only from verified full-context artifacts with `runner_config.max_input_tokens=131072`; older local response artifacts produced before the long-context fix were removed from scoring.
+- The main benchmark shows a semantic gap of 0.1000, and the XML-wrapped representation-control variant shows avg_accuracy=0.0958 with semantic_gap=0.1750.
+
+</details>
+
 
 ---
 
