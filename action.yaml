@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Improvements: added train/test mean_capped_relative_error metric, updated reference schema, tightened eval wrappers, refreshed DESIGN_NOTES.md. Notes: no Python scorers were run per write-files-only instruction."
