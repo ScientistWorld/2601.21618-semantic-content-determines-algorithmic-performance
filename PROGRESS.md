@@ -3,6 +3,7 @@
 ## What Works
 
 - Full WhatCounts benchmark implementation (official question loading, model inference, evaluation)
+- Final audit on 2026-05-20 re-ran `bash scripts/evaluate.sh method/responses`, `bash scripts/evaluate_train.sh method/responses`, `bash scripts/evaluate_test.sh method/responses`, `bash scripts/baseline.sh`, `python3 validate.py --compare`, shell syntax checks, and Python compile checks successfully.
 - Local HuggingFace inference now avoids silent truncation: Qwen2.5 models enable YaRN long-context scaling for the largest WhatCounts lists, and any prompt still exceeding the configured context raises an error instead of dropping items.
 - Evaluation now aligns each response to fixed labels from `data/official_questions.json` using semantic class, count range, and question index. It no longer trusts `ground_truth` embedded in method response artifacts.
 - Train/test split evaluators also align response files to the fixed official manifest before slicing and scoring.
@@ -81,6 +82,7 @@ This is the active scored reproduction. The model was run with Qwen2.5 YaRN long
 - After the no-truncation rerun, the valid saved local scores support `core_claim_plus`: the paper's actual WhatCounts computation runs on the official benchmark, shows semantic-class dependence in the main setting, and reproduces the same phenomenon on explicit-separator and XML-wrapped variants.
 - A verifier pass found `scripts/run.sh` had drifted into a split-evaluation-only script, while `scripts/reproduce.sh` expected it to run the method. Restored `run.sh` to run `scripts/method.sh` for `original`, `explicit_separator`, and `xml_wrapped` by default before all evaluators. `bash -n` checks and `python3 validate.py --compare` pass after the fix.
 - Final verification found that the full evaluator omitted the active `mean_capped_relative_error` metric even though `reference.json`, train, and test scoring used it. Added the metric to `eval/parse.py` and `eval/score.py`, regenerated `scores.json`, reran train/test scorers, and confirmed all score files expose the same metric set.
+- Final continuation audit confirmed the regenerated method score artifacts are unchanged and valid, and refreshed `scoring/baseline_scores.json` so the optional baselines include `mean_capped_relative_error`. Existing root-level `README.md` and `manifest.json` appear as character devices from the platform, which makes broad `git diff` fail; no reproduction files are affected.
 
 ## Deviations from Paper
 

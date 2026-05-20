@@ -19,5 +19,10 @@
 - Active scores now come only from verified full-context artifacts with `runner_config.max_input_tokens=131072`; older local response artifacts produced before the long-context fix were removed from scoring.
 - The main benchmark shows a semantic gap of 0.1000, and the XML-wrapped representation-control variant shows avg_accuracy=0.0958 with semantic_gap=0.1750.
 
+### [2026-05-20 01:05] - core_claim_plus
+- Re-ran the full, visible-train, and held-out-test evaluators on the saved method outputs.
+- `python3 validate.py --compare`, shell syntax checks, and Python compile checks pass.
+- Confirmed `eval/` scores saved artifacts against fixed labels from `data/official_questions.json` and does not import or execute `method/`.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

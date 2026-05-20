@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final verification passed: full and split scores now expose the same active metrics, docs are aligned, validate.py --compare passes, and the gym is ready at core_claim_plus."
+notes: "Continuation audit passed: full/train/test evaluators were rerun on saved Qwen2.5-14B outputs, optional baseline scores were refreshed, validate.py --compare and syntax/compile checks pass, and the gym remains ready at core_claim_plus."
