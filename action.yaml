@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Packager audit passed: download.sh uses public executable Hugging Face fetches for required local models, paths align with data/downloads, and validate.py passes."
+notes: "Verifier audit passed after restoring scripts/run.sh as the method-plus-evaluation job entrypoint; validate.py --compare passes and core_claim_plus artifacts remain scored."

@@ -27,6 +27,7 @@
 - `scripts/run.sh` now refreshes `scores.json`, `scores_train.json`, and `scores_test.json` after new method responses.
 - Qwen2.5-14B-Instruct completed the full 480-question main benchmark and is now included as a tracked local baseline in `scoring/reference.json`.
 - Qwen2.5-14B-Instruct completed explicit-separator and XML-wrapped representation-control variants, giving full local coverage of all three scored experiment groups.
+- Current packager audit restored `scripts/run.sh` as the actual compute-job entrypoint: it now runs the configured WhatCounts method experiments, then refreshes `scores.json`, `scores_train.json`, and `scores_test.json`.
 
 ## Results Achieved
 
@@ -77,6 +78,7 @@ This is the active scored reproduction. The model was run with Qwen2.5 YaRN long
 - Earlier Qwen runs completed successfully for the main, explicit separator, and XML wrapping experiments, but predated the no-truncation fix and are now treated as historical only.
 - Sub-agent audit found that the earlier evaluator trusted method-produced labels. Fixed by making `eval/score.py` load fixed official labels from `data/`.
 - After the no-truncation rerun, the valid saved local scores support `core_claim_plus`: the paper's actual WhatCounts computation runs on the official benchmark, shows semantic-class dependence in the main setting, and reproduces the same phenomenon on explicit-separator and XML-wrapped variants.
+- A verifier pass found `scripts/run.sh` had drifted into a split-evaluation-only script, while `scripts/reproduce.sh` expected it to run the method. Restored `run.sh` to run `scripts/method.sh` for `original`, `explicit_separator`, and `xml_wrapped` by default before all evaluators. `bash -n` checks and `python3 validate.py --compare` pass after the fix.
 
 ## Deviations from Paper
 
