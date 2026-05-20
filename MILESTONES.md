@@ -20,4 +20,4 @@
 - The main benchmark shows a semantic gap of 0.1000, and the XML-wrapped representation-control variant shows avg_accuracy=0.0958 with semantic_gap=0.1750.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`: the core WhatCounts claim is reproduced on the official main benchmark plus two prompt-format variants using an accessible open-weight model. Higher milestones would require additional ablations or proprietary frontier models not available in this environment.
+- Completed at milestone `core_claim_plus`.
