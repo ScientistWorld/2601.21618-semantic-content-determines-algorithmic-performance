@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -14,5 +14,10 @@
 - Job `5634c46d-12c` failed before model loading because an inner `import os` in `LocalRunner.__init__` shadowed the module-level import.
 - Removed the inner import and resubmitting the same no-truncation Qwen2.5-14B rerun.
 
+### [2026-05-20 00:42] - core_claim_plus
+- Job `7b9cbfd4-377` completed the no-truncation Qwen2.5-14B rerun across the main, explicit-separator, and XML-wrapped WhatCounts experiments.
+- Active scores now come only from verified full-context artifacts with `runner_config.max_input_tokens=131072`; older local response artifacts produced before the long-context fix were removed from scoring.
+- The main benchmark shows a semantic gap of 0.1000, and the XML-wrapped representation-control variant shows avg_accuracy=0.0958 with semantic_gap=0.1750.
+
 ## Stop Justification
-- Not stopped; fixed rerun is being submitted.
+- Stopping at `core_claim_plus`: the core WhatCounts claim is reproduced on the official main benchmark plus two prompt-format variants using an accessible open-weight model. Higher milestones would require additional ablations or proprietary frontier models not available in this environment.

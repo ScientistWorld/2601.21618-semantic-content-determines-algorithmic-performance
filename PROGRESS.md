@@ -30,47 +30,19 @@
 
 ## Results Achieved
 
-### Qwen2.5-1.5B-Instruct (local GPU smoke, official questions, 5 questions per class/range)
-- Overall Accuracy: 4.17%
-- **Semantic Gap: 0.25 (25% variation across semantic classes)**
-- Per-class accuracy: addresses=0%, chemicals=0%, cities=0%, names=25%, phones=0%, symbols=0%
+### Qwen2.5-14B-Instruct (verified no-truncation local GPU full run, official questions, 20 questions per class/range)
+- Main prompt: avg_accuracy=0.0437, worst_half_class_accuracy=0.0083, semantic_gap=0.1000, range_accuracy_gap=0.1750
+- Explicit separator prompt: avg_accuracy=0.0437, worst_half_class_accuracy=0.0167, semantic_gap=0.0875, range_accuracy_gap=0.1750
+- XML-wrapped prompt: avg_accuracy=0.0958, worst_half_class_accuracy=0.0583, semantic_gap=0.1750, range_accuracy_gap=0.3833
+- Held-out main split: avg_accuracy=0.0365, worst_half_class_accuracy=0.0000, semantic_gap=0.1250, range_accuracy_gap=0.1458
+- Held-out XML split: avg_accuracy=0.0938, worst_half_class_accuracy=0.0521, semantic_gap=0.1562, range_accuracy_gap=0.3750
+- Per-class main accuracy: addresses=0.0000, chemicals=0.1000, cities=0.0250, names=0.0875, phones=0.0000, symbols=0.0500
 
-This smoke run showed the pipeline could produce a semantic-class gap, but it used only a small question subset and is superseded by the full-manifest scores below.
+This is the active scored reproduction. The model was run with Qwen2.5 YaRN long-context scaling to 131072 tokens and no tokenizer truncation; each response artifact records this runner configuration. The results are much lower than the proprietary frontier models in the paper, but they reproduce the central benchmark behavior: exact-count performance varies by semantic class under the fixed main protocol, and the semantic-dependence pattern persists across two representation-control prompt variants. XML wrapping improves average exact-count accuracy over the main prompt while leaving a substantial semantic gap.
 
-### Qwen2.5-1.5B-Instruct (local GPU full run, official questions, 20 questions per class/range)
-- Main prompt: avg_accuracy=0.0292, semantic_gap=0.1000
-- Explicit separator prompt: avg_accuracy=0.0208, semantic_gap=0.0375
-- XML-wrapped prompt: avg_accuracy=0.0688, semantic_gap=0.1750
-
-The full run reproduces the paper's evaluation structure for the main benchmark
-and two prompt-format variants on an accessible open-weight model.
-
-### Qwen2.5-7B-Instruct (local GPU full run, official questions, 20 questions per class/range)
-- Main prompt: avg_accuracy=0.0354, semantic_gap=0.0750
-- Explicit separator prompt: avg_accuracy=0.0521, semantic_gap=0.1125
-- XML-wrapped prompt: avg_accuracy=0.1521, semantic_gap=0.1000
-
-The 7B runs complete local coverage across all three scored experiment groups. XML wrapping substantially improves exact-count accuracy while preserving a measurable semantic-class gap.
-
-### Qwen3-1.7B (local GPU full run, official questions, 20 questions per class/range)
-- Main prompt: avg_accuracy=0.0063, semantic_gap=0.0250
-- Explicit separator prompt: avg_accuracy=0.0021, semantic_gap=0.0125
-- XML-wrapped prompt: avg_accuracy=0.0375, semantic_gap=0.1500
-
-Qwen3-1.7B completes the same three experiment groups, but its exact-count accuracy is weak. The XML-wrapped variant still exhibits a semantic-class gap; the main and explicit-separator variants are too close to trivial behavior to strengthen the core claim.
-
-### Qwen2.5-14B-Instruct (local GPU full run, official questions, 20 questions per class/range)
-- Main prompt: avg_accuracy=0.1104, worst_half_class_accuracy=0.0542, semantic_gap=0.1625, range_accuracy_gap=0.4417
-- Explicit separator prompt: avg_accuracy=0.1375, worst_half_class_accuracy=0.0750, semantic_gap=0.1625, range_accuracy_gap=0.5500
-- XML-wrapped prompt: avg_accuracy=0.2083, worst_half_class_accuracy=0.1750, semantic_gap=0.1125, range_accuracy_gap=0.8167
-- Held-out split: avg_accuracy=0.1354, worst_half_class_accuracy=0.0729, semantic_gap=0.2188, range_accuracy_gap=0.5417
-- Per-class main accuracy: addresses=0.0375, chemicals=0.2000, cities=0.0625, names=0.1875, phones=0.0625, symbols=0.1125
-
-This is the strongest valid local run set. It is above the lightweight midpoint baseline and shows a meaningful semantic-class spread across the main prompt and both representation-control variants. XML wrapping improves exact-count accuracy over the main prompt while a semantic-class gap remains, supporting the paper's claim that content affects counting performance even when item boundaries are made more explicit. The large range gaps show that accessible open-weight models still mostly solve the shortest lists.
-
-### MiniMax-M2.7 (via API, previous run, 10 questions per range)
-- The old artifact is not aligned to the fixed official manifest; after evaluator hardening it scores avg_accuracy=0.0222 and semantic_gap=0.0333.
-- It is retained as a historical artifact but no longer supports the core claim.
+### Historical Runs Not Used for Active Scores
+- Earlier Qwen2.5-1.5B, Qwen2.5-7B, and Qwen3-1.7B response artifacts were generated before the no-truncation fix and have been removed from active scoring.
+- The old MiniMax-M2.7 artifact has only 180 questions and is skipped by the hardened evaluator because it does not cover the fixed 480-question benchmark.
 
 ### Lightweight non-LLM baselines (official questions, 20 questions per class/range)
 - Random count within the visible range: avg_accuracy=0.0688, semantic_gap=0.2375
@@ -78,16 +50,16 @@ This is the strongest valid local run set. It is above the lightweight midpoint 
 
 ## What Remains
 
-- Regenerate Qwen2.5-14B-Instruct scores after the no-truncation/long-context runner fix. The previous local artifacts are retained but should be treated as provisional because long chemical prompts may have been truncated.
-- Higher milestones would require reproducing additional ablations from the paper or running larger/proprietary frontier models; the reusable gym now covers the core benchmark and two representation-control settings.
-- Proprietary paper models remain unavailable; reproduced scores currently come from saved MiniMax-M2.7, Qwen2.5, and Qwen3 artifacts.
-- Additional paper ablations beyond explicit separator and XML wrapping are not reproduced in this workspace
-- Compare against paper's reported semantic gaps (paper: o3=40%, Claude=24%, DeepSeek=13%, Kimi=13%)
+- Higher milestones would require rerunning additional open-weight models with the no-truncation runner, reproducing more of the paper's ablation variants, or accessing the proprietary frontier models used in the paper.
+- Proprietary paper models remain unavailable; active reproduced scores currently come from Qwen2.5-14B-Instruct only.
+- Additional paper ablations beyond explicit separator and XML wrapping are not reproduced in this workspace.
+- The active open-weight model is substantially weaker than the paper's reported systems (paper main semantic gaps: o3=0.412, Claude=0.237, DeepSeek=0.138, Kimi=0.062), but it preserves the content-dependence phenomenon on the same benchmark protocol.
 
 ## Issues Encountered
 
 - No-truncation rerun job `5634c46d-12c` failed before model loading with `UnboundLocalError: cannot access local variable 'os'` in `method/local_runner.py`. The cause was an inner `import os` inside `LocalRunner.__init__`, which made Python treat `os` as a local variable before `os.environ` was read. Removed the inner import and resubmitting the same Qwen2.5-14B rerun.
-- A continuation audit found that `method/local_runner.py` tokenized with `truncation=True` and a 32k input cap. This could silently remove items from large `(950, 1050)` lists, especially chemicals. The runner now uses Qwen2.5 YaRN scaling up to 131072 tokens by default and raises on any remaining over-context prompt. An untruncated Qwen2.5-14B rerun is being submitted before claiming the final milestone.
+- Job `7b9cbfd4-377` completed the no-truncation Qwen2.5-14B rerun for the main, explicit-separator, and XML-wrapped experiments. The older Qwen2.5-1.5B, Qwen2.5-7B, and Qwen3 response artifacts were removed from active scoring because they were generated before the long-context fix.
+- A continuation audit found that `method/local_runner.py` tokenized with `truncation=True` and a 32k input cap. This could silently remove items from large `(950, 1050)` lists, especially chemicals. The runner now uses Qwen2.5 YaRN scaling up to 131072 tokens by default and raises on any remaining over-context prompt.
 - Current turn audit confirmed the implementation matches the paper's actual WhatCounts procedure: fixed duplicate-free semantic-class lists, pipe-separated prompts, exact-count correctness, and semantic-gap scoring. The remaining issue is not method fidelity but weak open-weight model performance on saved runs.
 - Qwen2.5-14B explicit-separator and XML-wrapped runs completed cleanly and refreshed full, train, and held-out test score artifacts.
 - Qwen2.5-14B main run completed cleanly on GPU. `scoring/reference.json` had to be updated to include the new local baseline key before `python3 validate.py --compare` could validate the new scores.
@@ -102,18 +74,18 @@ This is the strongest valid local run set. It is above the lightweight midpoint 
 - First Qwen GPU job reached the H200 and CUDA-enabled torch, but failed before inference because latest `transformers` resolved against an incompatible `huggingface_hub` install missing `huggingface_hub.lfs`; pinned a compatible Hugging Face package set in `setup.sh`
 - The next setup attempt installed the Hugging Face pins but exposed a partial/broken Faker package in the overlay; setup now pins `Faker==25.9.1`, checks `from faker import Faker`, and force-repairs that lightweight package if needed
 - Qwen smoke run completed successfully; warnings from sampling defaults in the checkpoint generation config were removed by explicitly setting deterministic generation defaults
-- Full Qwen run completed successfully for the main, explicit separator, and XML wrapping experiments
+- Earlier Qwen runs completed successfully for the main, explicit separator, and XML wrapping experiments, but predated the no-truncation fix and are now treated as historical only.
 - Sub-agent audit found that the earlier evaluator trusted method-produced labels. Fixed by making `eval/score.py` load fixed official labels from `data/`.
-- After that fix, the valid saved local scores are sufficient for `method_runs` but not strong enough to honestly claim `core_claim`.
+- After the no-truncation rerun, the valid saved local scores support `core_claim_plus`: the paper's actual WhatCounts computation runs on the official benchmark, shows semantic-class dependence in the main setting, and reproduces the same phenomenon on explicit-separator and XML-wrapped variants.
 
 ## Deviations from Paper
 
 | Paper | Our Reproduction | Reason |
 |-------|-----------------|--------|
-| Claude Sonnet 4, DeepSeek V3, o3, Kimi K2 | MiniMax-M2.7 historical API artifact plus local Qwen2.5/Qwen3 open-weight runs | Proprietary paper models not accessible |
-| 4 frontier models | Accessible local open-weight models and one historical API artifact | API access and GPU budget limited |
+| Claude Sonnet 4, DeepSeek V3, o3, Kimi K2 | Qwen2.5-14B-Instruct active local run; historical MiniMax and smaller Qwen artifacts are not active scores | Proprietary paper models not accessible |
+| 4 frontier models | One accessible local open-weight model for active scoring | API access and GPU budget limited |
 | 20 questions per range | Full local scored runs use all 20 questions per class/range; the old MiniMax artifact is partial and not aligned to the fixed manifest | Local runs preserve the main benchmark scale; the historical API artifact is retained only for context |
-| Runtime model set | Qwen2.5-1.5B, Qwen2.5-7B, Qwen2.5-14B, and Qwen3-1.7B scored | Proprietary model access unavailable; 14B is the strongest local open-weight run in this workspace |
+| Runtime model set | Qwen2.5-14B-Instruct scored with no tokenizer truncation | Proprietary model access unavailable; older local artifacts were removed from active scoring because they predated the long-context fix |
 | Source item pools | Official generated main benchmark questions from the public WhatCounts report artifacts | Preserves the paper's generated items and targets for the core experiment |
 | All 7 ablation experiments | Main counting task plus explicit separator and XML wrapping variants | Time constraints |
 

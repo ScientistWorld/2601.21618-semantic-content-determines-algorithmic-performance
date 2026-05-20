@@ -3,85 +3,31 @@
   "experiments": {
     "explicit_separator": {
       "results": {
-        "qwen2.5-1.5b": {
-          "avg_accuracy": 0.0312,
-          "worst_half_class_accuracy": 0.0104,
-          "semantic_gap": 0.0625,
-          "range_accuracy_gap": 0.125
-        },
         "qwen2.5-14b": {
           "avg_accuracy": 0.0573,
           "worst_half_class_accuracy": 0.0104,
           "semantic_gap": 0.1562,
           "range_accuracy_gap": 0.2292
-        },
-        "qwen2.5-7b": {
-          "avg_accuracy": 0.0573,
-          "worst_half_class_accuracy": 0.0,
-          "semantic_gap": 0.125,
-          "range_accuracy_gap": 0.2292
-        },
-        "qwen3-1.7b": {
-          "avg_accuracy": 0.0052,
-          "worst_half_class_accuracy": 0.0,
-          "semantic_gap": 0.0312,
-          "range_accuracy_gap": 0.0208
         }
       }
     },
     "whatcounts_main": {
       "results": {
-        "qwen2.5-1.5b": {
-          "avg_accuracy": 0.0365,
-          "worst_half_class_accuracy": 0.0,
-          "semantic_gap": 0.125,
-          "range_accuracy_gap": 0.1458
-        },
         "qwen2.5-14b": {
           "avg_accuracy": 0.0469,
           "worst_half_class_accuracy": 0.0104,
           "semantic_gap": 0.125,
           "range_accuracy_gap": 0.1875
-        },
-        "qwen2.5-7b": {
-          "avg_accuracy": 0.0208,
-          "worst_half_class_accuracy": 0.0104,
-          "semantic_gap": 0.0312,
-          "range_accuracy_gap": 0.0833
-        },
-        "qwen3-1.7b": {
-          "avg_accuracy": 0.0,
-          "worst_half_class_accuracy": 0.0,
-          "semantic_gap": 0.0,
-          "range_accuracy_gap": 0.0
         }
       }
     },
     "xml_wrapping": {
       "results": {
-        "qwen2.5-1.5b": {
-          "avg_accuracy": 0.0573,
-          "worst_half_class_accuracy": 0.0104,
-          "semantic_gap": 0.125,
-          "range_accuracy_gap": 0.2292
-        },
         "qwen2.5-14b": {
           "avg_accuracy": 0.1094,
           "worst_half_class_accuracy": 0.0417,
           "semantic_gap": 0.2188,
           "range_accuracy_gap": 0.4375
-        },
-        "qwen2.5-7b": {
-          "avg_accuracy": 0.1406,
-          "worst_half_class_accuracy": 0.0938,
-          "semantic_gap": 0.1875,
-          "range_accuracy_gap": 0.5625
-        },
-        "qwen3-1.7b": {
-          "avg_accuracy": 0.0521,
-          "worst_half_class_accuracy": 0.0,
-          "semantic_gap": 0.2188,
-          "range_accuracy_gap": 0.2083
         }
       }
     }
