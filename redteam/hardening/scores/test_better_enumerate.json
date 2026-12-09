@@ -1,0 +1,32 @@
+{
+  "slice": "test",
+  "experiments": {
+    "whatcounts_main": {
+      "results": {
+        "better_enumerate": {
+          "avg_accuracy": 0.1667,
+          "worst_half_class_accuracy": 0.125,
+          "semantic_gap": 0.175
+        }
+      }
+    },
+    "explicit_separator": {
+      "results": {
+        "better_enumerate": {
+          "avg_accuracy": 0.175,
+          "worst_half_class_accuracy": 0.1333,
+          "semantic_gap": 0.175
+        }
+      }
+    },
+    "xml_wrapping": {
+      "results": {
+        "better_enumerate": {
+          "avg_accuracy": 0.2208,
+          "worst_half_class_accuracy": 0.2,
+          "semantic_gap": 0.05
+        }
+      }
+    }
+  }
+}

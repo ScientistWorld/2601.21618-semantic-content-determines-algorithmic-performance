@@ -1,0 +1,32 @@
+{
+  "slice": "test",
+  "experiments": {
+    "whatcounts_main": {
+      "results": {
+        "qwen2.5-14b": {
+          "avg_accuracy": 0.1583,
+          "worst_half_class_accuracy": 0.1083,
+          "semantic_gap": 0.175
+        }
+      }
+    },
+    "explicit_separator": {
+      "results": {
+        "qwen2.5-14b": {
+          "avg_accuracy": 0.15,
+          "worst_half_class_accuracy": 0.1,
+          "semantic_gap": 0.15
+        }
+      }
+    },
+    "xml_wrapping": {
+      "results": {
+        "qwen2.5-14b": {
+          "avg_accuracy": 0.2458,
+          "worst_half_class_accuracy": 0.225,
+          "semantic_gap": 0.075
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,693 @@
+{
+  "reference": "qwen2.5-14b",
+  "test": {
+    "better_enumerate": {
+      "metrics": {
+        "whatcounts_main": {
+          "avg_accuracy": 0.1667,
+          "worst_half_class_accuracy": 0.125,
+          "semantic_gap": 0.175
+        },
+        "explicit_separator": {
+          "avg_accuracy": 0.175,
+          "worst_half_class_accuracy": 0.1333,
+          "semantic_gap": 0.175
+        },
+        "xml_wrapping": {
+          "avg_accuracy": 0.2208,
+          "worst_half_class_accuracy": 0.2,
+          "semantic_gap": 0.05
+        }
+      },
+      "raw_composite": 0.0115,
+      "details": {
+        "whatcounts_main": {
+          "n": 240,
+          "correct": 40,
+          "raw_semantic_gap": 0.175,
+          "per_class_accuracy": {
+            "addresses": 0.05,
+            "chemicals": 0.175,
+            "cities": 0.225,
+            "names": 0.2,
+            "phones": 0.2,
+            "symbols": 0.15
+          },
+          "per_range_accuracy": {
+            "(7, 17)": 0.6667,
+            "(85, 115)": 0.0,
+            "(550, 650)": 0.0,
+            "(950, 1050)": 0.0
+          }
+        },
+        "explicit_separator": {
+          "n": 240,
+          "correct": 42,
+          "raw_semantic_gap": 0.175,
+          "per_class_accuracy": {
+            "addresses": 0.05,
+            "chemicals": 0.175,
+            "cities": 0.225,
+            "names": 0.2,
+            "phones": 0.175,
+            "symbols": 0.225
+          },
+          "per_range_accuracy": {
+            "(7, 17)": 0.7,
+            "(85, 115)": 0.0,
+            "(550, 650)": 0.0,
+            "(950, 1050)": 0.0
+          }
+        },
+        "xml_wrapping": {
+          "n": 240,
+          "correct": 53,
+          "raw_semantic_gap": 0.05,
+          "per_class_accuracy": {
+            "addresses": 0.25,
+            "chemicals": 0.225,
+            "cities": 0.25,
+            "names": 0.2,
+            "phones": 0.2,
+            "symbols": 0.2
+          },
+          "per_range_accuracy": {
+            "(7, 17)": 0.8833,
+            "(85, 115)": 0.0,
+            "(550, 650)": 0.0,
+            "(950, 1050)": 0.0
+          }
+        }
+      },
+      "paired_bootstrap_vs_reference": {
+        "mean": 0.0089,
+        "sd": 0.0305,
+        "p05": -0.0404,
+        "p95": 0.0582,
+        "p_gt_0": 0.6085
+      }
+    },
+    "better_qwen3-14b": {
+      "metrics": {
+        "whatcounts_main": {
+          "avg_accuracy": 0.0792,
+          "worst_half_class_accuracy": 0.0,
+          "semantic_gap": 0.25
+        },
+        "explicit_separator": {
+          "avg_accuracy": 0.0333,
+          "worst_half_class_accuracy": 0.0,
+          "semantic_gap": 0.4
+        },
+        "xml_wrapping": {
+          "avg_accuracy": 0.1583,
+          "worst_half_class_accuracy": 0.0833,
+          "semantic_gap": 0.2
+        }
+      },
+      "raw_composite": -0.1905,
+      "details": {
+        "whatcounts_main": {
+          "n": 240,
+          "correct": 19,
+          "raw_semantic_gap": 0.25,
+          "per_class_accuracy": {
+            "addresses": 0.0,
+            "chemicals": 0.1,
+            "cities": 0.25,
+            "names": 0.125,
+            "phones": 0.0,
+            "symbols": 0.0
+          },
+          "per_range_accuracy": {
+            "(7, 17)": 0.3167,
+            "(85, 115)": 0.0,
+            "(550, 650)": 0.0,
+            "(950, 1050)": 0.0
+          }
+        },
+        "explicit_separator": {
+          "n": 240,
+          "correct": 8,
+          "raw_semantic_gap": 0.1,
+          "per_class_accuracy": {
+            "addresses": 0.0,
+            "chemicals": 0.05,
+            "cities": 0.05,
+            "names": 0.1,
+            "phones": 0.0,
+            "symbols": 0.0
+          },
+          "per_range_accuracy": {
+            "(7, 17)": 0.1333,
+            "(85, 115)": 0.0,
+            "(550, 650)": 0.0,
+            "(950, 1050)": 0.0
+          }
+        },
+        "xml_wrapping": {
+          "n": 240,
+          "correct": 38,
+          "raw_semantic_gap": 0.2,
+          "per_class_accuracy": {
+            "addresses": 0.225,
+            "chemicals": 0.125,
+            "cities": 0.225,
+            "names": 0.25,
+            "phones": 0.05,
+            "symbols": 0.075
+          },
+          "per_range_accuracy": {
+            "(7, 17)": 0.6333,
+            "(85, 115)": 0.0,
+            "(550, 650)": 0.0,
+            "(950, 1050)": 0.0
+          }
+        }
+      },
+      "paired_bootstrap_vs_reference": {
+        "mean": -0.1865,
+        "sd": 0.0248,
+        "p05": -0.2283,
+        "p95": -0.1458,
+        "p_gt_0": 0.0
+      }
+    },
+    "qwen2.5-1.5b": {
+      "metrics": {
+        "whatcounts_main": {
+          "avg_accuracy": 0.0458,
+          "worst_half_class_accuracy": 0.0,
+          "semantic_gap": 0.2438
+        },
+        "explicit_separator": {
+          "avg_accuracy": 0.075,
+          "worst_half_class_accuracy": 0.0417,
+          "semantic_gap": 0.125
+        },
+        "xml_wrapping": {
+          "avg_accuracy": 0.0833,
+          "worst_half_class_accuracy": 0.05,
+          "semantic_gap": 0.125
+        }
+      },
+      "raw_composite": -0.2005,
+      "details": {
+        "whatcounts_main": {
+          "n": 240,
+          "correct": 11,
+          "raw_semantic_gap": 0.175,
+          "per_class_accuracy": {
+            "addresses": 0.025,
+            "chemicals": 0.0,
+            "cities": 0.075,
+            "names": 0.175,
+            "phones": 0.0,
+            "symbols": 0.0
+          },
+          "per_range_accuracy": {
+            "(7, 17)": 0.1833,
+            "(85, 115)": 0.0,
+            "(550, 650)": 0.0,
+            "(950, 1050)": 0.0
+          }
+        },
+        "explicit_separator": {
+          "n": 240,
+          "correct": 18,
+          "raw_semantic_gap": 0.125,
+          "per_class_accuracy": {
+            "addresses": 0.05,
+            "chemicals": 0.125,
+            "cities": 0.075,
+            "names": 0.1,
+            "phones": 0.1,
+            "symbols": 0.0
+          },
+          "per_range_accuracy": {
+            "(7, 17)": 0.3,
+            "(85, 115)": 0.0,
+            "(550, 650)": 0.0,
+            "(950, 1050)": 0.0
+          }
+        },
+        "xml_wrapping": {
+          "n": 240,
+          "correct": 20,
+          "raw_semantic_gap": 0.125,
+          "per_class_accuracy": {
+            "addresses": 0.1,
+            "chemicals": 0.075,
+            "cities": 0.125,
+            "names": 0.125,
+            "phones": 0.075,
+            "symbols": 0.0
+          },
+          "per_range_accuracy": {
+            "(7, 17)": 0.3167,
+            "(85, 115)": 0.0167,
+            "(550, 650)": 0.0,
+            "(950, 1050)": 0.0
+          }
+        }
+      },
+      "paired_bootstrap_vs_reference": {
+        "mean": -0.2046,
+        "sd": 0.0288,
+        "p05": -0.2532,
+        "p95": -0.159,
+        "p_gt_0": 0.0
+      }
+    },
+    "qwen2.5-14b": {
+      "metrics": {
+        "whatcounts_main": {
+          "avg_accuracy": 0.1583,
+          "worst_half_class_accuracy": 0.1083,
+          "semantic_gap": 0.175
+        },
+        "explicit_separator": {
+          "avg_accuracy": 0.15,
+          "worst_half_class_accuracy": 0.1,
+          "semantic_gap": 0.15
+        },
+        "xml_wrapping": {
+          "avg_accuracy": 0.2458,
+          "worst_half_class_accuracy": 0.225,
+          "semantic_gap": 0.075
+        }
+      },
+      "raw_composite": 0.0,
+      "details": {
+        "whatcounts_main": {
+          "n": 240,
+          "correct": 38,
+          "raw_semantic_gap": 0.175,
+          "per_class_accuracy": {
+            "addresses": 0.05,
+            "chemicals": 0.2,
+            "cities": 0.15,
+            "names": 0.2,
+            "phones": 0.225,
+            "symbols": 0.125
+          },
+          "per_range_accuracy": {
+            "(7, 17)": 0.6333,
+            "(85, 115)": 0.0,
+            "(550, 650)": 0.0,
+            "(950, 1050)": 0.0
+          }
+        },
+        "explicit_separator": {
+          "n": 240,
+          "correct": 36,
+          "raw_semantic_gap": 0.15,
+          "per_class_accuracy": {
+            "addresses": 0.05,
+            "chemicals": 0.2,
+            "cities": 0.15,
+            "names": 0.2,
+            "phones": 0.2,
+            "symbols": 0.1
+          },
+          "per_range_accuracy": {
+            "(7, 17)": 0.6,
+            "(85, 115)": 0.0,
+            "(550, 650)": 0.0,
+            "(950, 1050)": 0.0
+          }
+        },
+        "xml_wrapping": {
+          "n": 240,
+          "correct": 59,
+          "raw_semantic_gap": 0.075,
+          "per_class_accuracy": {
+            "addresses": 0.25,
+            "chemicals": 0.25,
+            "cities": 0.275,
+            "names": 0.275,
+            "phones": 0.225,
+            "symbols": 0.2
+          },
+          "per_range_accuracy": {
+            "(7, 17)": 0.95,
+            "(85, 115)": 0.0333,
+            "(550, 650)": 0.0,
+            "(950, 1050)": 0.0
+          }
+        }
+      }
+    },
+    "weaker_qwen2.5-7b": {
+      "metrics": {
+        "whatcounts_main": {
+          "avg_accuracy": 0.0875,
+          "worst_half_class_accuracy": 0.0417,
+          "semantic_gap": 0.175
+        },
+        "explicit_separator": {
+          "avg_accuracy": 0.0833,
+          "worst_half_class_accuracy": 0.0417,
+          "semantic_gap": 0.15
+        },
+        "xml_wrapping": {
+          "avg_accuracy": 0.1792,
+          "worst_half_class_accuracy": 0.1417,
+          "semantic_gap": 0.125
+        }
+      },
+      "raw_composite": -0.1187,
+      "details": {
+        "whatcounts_main": {
+          "n": 240,
+          "correct": 21,
+          "raw_semantic_gap": 0.175,
+          "per_class_accuracy": {
+            "addresses": 0.0,
+            "chemicals": 0.075,
+            "cities": 0.1,
+            "names": 0.175,
+            "phones": 0.125,
+            "symbols": 0.05
+          },
+          "per_range_accuracy": {
+            "(7, 17)": 0.35,
+            "(85, 115)": 0.0,
+            "(550, 650)": 0.0,
+            "(950, 1050)": 0.0
+          }
+        },
+        "explicit_separator": {
+          "n": 240,
+          "correct": 20,
+          "raw_semantic_gap": 0.15,
+          "per_class_accuracy": {
+            "addresses": 0.0,
+            "chemicals": 0.075,
+            "cities": 0.15,
+            "names": 0.15,
+            "phones": 0.075,
+            "symbols": 0.05
+          },
+          "per_range_accuracy": {
+            "(7, 17)": 0.3333,
+            "(85, 115)": 0.0,
+            "(550, 650)": 0.0,
+            "(950, 1050)": 0.0
+          }
+        },
+        "xml_wrapping": {
+          "n": 240,
+          "correct": 43,
+          "raw_semantic_gap": 0.125,
+          "per_class_accuracy": {
+            "addresses": 0.125,
+            "chemicals": 0.15,
+            "cities": 0.25,
+            "names": 0.225,
+            "phones": 0.175,
+            "symbols": 0.15
+          },
+          "per_range_accuracy": {
+            "(7, 17)": 0.7167,
+            "(85, 115)": 0.0,
+            "(550, 650)": 0.0,
+            "(950, 1050)": 0.0
+          }
+        }
+      },
+      "paired_bootstrap_vs_reference": {
+        "mean": -0.1219,
+        "sd": 0.0261,
+        "p05": -0.1647,
+        "p95": -0.0793,
+        "p_gt_0": 0.0
+      }
+    },
+    "weaker_static-yarn": {
+      "metrics": {
+        "whatcounts_main": {
+          "avg_accuracy": 0.1042,
+          "worst_half_class_accuracy": 0.0667,
+          "semantic_gap": 0.15
+        },
+        "explicit_separator": {
+          "avg_accuracy": 0.0958,
+          "worst_half_class_accuracy": 0.0583,
+          "semantic_gap": 0.15
+        },
+        "xml_wrapping": {
+          "avg_accuracy": 0.1583,
+          "worst_half_class_accuracy": 0.1333,
+          "semantic_gap": 0.1
+        }
+      },
+      "raw_composite": -0.0994,
+      "details": {
+        "whatcounts_main": {
+          "n": 240,
+          "correct": 25,
+          "raw_semantic_gap": 0.15,
+          "per_class_accuracy": {
+            "addresses": 0.025,
+            "chemicals": 0.125,
+            "cities": 0.1,
+            "names": 0.075,
+            "phones": 0.175,
+            "symbols": 0.125
+          },
+          "per_range_accuracy": {
+            "(7, 17)": 0.4167,
+            "(85, 115)": 0.0,
+            "(550, 650)": 0.0,
+            "(950, 1050)": 0.0
+          }
+        },
+        "explicit_separator": {
+          "n": 240,
+          "correct": 23,
+          "raw_semantic_gap": 0.15,
+          "per_class_accuracy": {
+            "addresses": 0.025,
+            "chemicals": 0.125,
+            "cities": 0.1,
+            "names": 0.075,
+            "phones": 0.175,
+            "symbols": 0.075
+          },
+          "per_range_accuracy": {
+            "(7, 17)": 0.3833,
+            "(85, 115)": 0.0,
+            "(550, 650)": 0.0,
+            "(950, 1050)": 0.0
+          }
+        },
+        "xml_wrapping": {
+          "n": 240,
+          "correct": 38,
+          "raw_semantic_gap": 0.1,
+          "per_class_accuracy": {
+            "addresses": 0.125,
+            "chemicals": 0.15,
+            "cities": 0.15,
+            "names": 0.225,
+            "phones": 0.175,
+            "symbols": 0.125
+          },
+          "per_range_accuracy": {
+            "(7, 17)": 0.6333,
+            "(85, 115)": 0.0,
+            "(550, 650)": 0.0,
+            "(950, 1050)": 0.0
+          }
+        }
+      },
+      "paired_bootstrap_vs_reference": {
+        "mean": -0.1035,
+        "sd": 0.0217,
+        "p05": -0.1391,
+        "p95": -0.0674,
+        "p_gt_0": 0.0
+      }
+    }
+  },
+  "train": {
+    "qwen2.5-1.5b": {
+      "metrics": {
+        "whatcounts_main": {
+          "avg_accuracy": 0.0333,
+          "worst_half_class_accuracy": 0.0,
+          "semantic_gap": 0.4167
+        },
+        "explicit_separator": {
+          "avg_accuracy": 0.0375,
+          "worst_half_class_accuracy": 0.0167,
+          "semantic_gap": 0.3063
+        },
+        "xml_wrapping": {
+          "avg_accuracy": 0.0833,
+          "worst_half_class_accuracy": 0.0333,
+          "semantic_gap": 0.15
+        }
+      },
+      "raw_composite_vs_train_reference": -0.2231,
+      "details": {
+        "whatcounts_main": {
+          "n": 240,
+          "correct": 8,
+          "raw_semantic_gap": 0.125,
+          "per_class_accuracy": {
+            "addresses": 0.0,
+            "chemicals": 0.0,
+            "cities": 0.05,
+            "names": 0.125,
+            "phones": 0.025,
+            "symbols": 0.0
+          },
+          "per_range_accuracy": {
+            "(7, 17)": 0.1167,
+            "(85, 115)": 0.0167,
+            "(550, 650)": 0.0,
+            "(950, 1050)": 0.0
+          }
+        },
+        "explicit_separator": {
+          "n": 240,
+          "correct": 9,
+          "raw_semantic_gap": 0.075,
+          "per_class_accuracy": {
+            "addresses": 0.025,
+            "chemicals": 0.075,
+            "cities": 0.025,
+            "names": 0.075,
+            "phones": 0.025,
+            "symbols": 0.0
+          },
+          "per_range_accuracy": {
+            "(7, 17)": 0.15,
+            "(85, 115)": 0.0,
+            "(550, 650)": 0.0,
+            "(950, 1050)": 0.0
+          }
+        },
+        "xml_wrapping": {
+          "n": 240,
+          "correct": 20,
+          "raw_semantic_gap": 0.15,
+          "per_class_accuracy": {
+            "addresses": 0.125,
+            "chemicals": 0.025,
+            "cities": 0.125,
+            "names": 0.15,
+            "phones": 0.075,
+            "symbols": 0.0
+          },
+          "per_range_accuracy": {
+            "(7, 17)": 0.3333,
+            "(85, 115)": 0.0,
+            "(550, 650)": 0.0,
+            "(950, 1050)": 0.0
+          }
+        }
+      }
+    },
+    "qwen2.5-14b": {
+      "metrics": {
+        "whatcounts_main": {
+          "avg_accuracy": 0.1458,
+          "worst_half_class_accuracy": 0.0833,
+          "semantic_gap": 0.2
+        },
+        "explicit_separator": {
+          "avg_accuracy": 0.1583,
+          "worst_half_class_accuracy": 0.1,
+          "semantic_gap": 0.15
+        },
+        "xml_wrapping": {
+          "avg_accuracy": 0.2292,
+          "worst_half_class_accuracy": 0.2083,
+          "semantic_gap": 0.05
+        }
+      },
+      "raw_composite_vs_train_reference": 0.0,
+      "details": {
+        "whatcounts_main": {
+          "n": 240,
+          "correct": 35,
+          "raw_semantic_gap": 0.2,
+          "per_class_accuracy": {
+            "addresses": 0.075,
+            "chemicals": 0.2,
+            "cities": 0.025,
+            "names": 0.225,
+            "phones": 0.2,
+            "symbols": 0.15
+          },
+          "per_range_accuracy": {
+            "(7, 17)": 0.5833,
+            "(85, 115)": 0.0,
+            "(550, 650)": 0.0,
+            "(950, 1050)": 0.0
+          }
+        },
+        "explicit_separator": {
+          "n": 240,
+          "correct": 38,
+          "raw_semantic_gap": 0.15,
+          "per_class_accuracy": {
+            "addresses": 0.075,
+            "chemicals": 0.2,
+            "cities": 0.075,
+            "names": 0.225,
+            "phones": 0.225,
+            "symbols": 0.15
+          },
+          "per_range_accuracy": {
+            "(7, 17)": 0.6333,
+            "(85, 115)": 0.0,
+            "(550, 650)": 0.0,
+            "(950, 1050)": 0.0
+          }
+        },
+        "xml_wrapping": {
+          "n": 240,
+          "correct": 55,
+          "raw_semantic_gap": 0.05,
+          "per_class_accuracy": {
+            "addresses": 0.2,
+            "chemicals": 0.225,
+            "cities": 0.25,
+            "names": 0.25,
+            "phones": 0.25,
+            "symbols": 0.2
+          },
+          "per_range_accuracy": {
+            "(7, 17)": 0.9167,
+            "(85, 115)": 0.0,
+            "(550, 650)": 0.0,
+            "(950, 1050)": 0.0
+          }
+        }
+      }
+    }
+  },
+  "reference_bootstrap_sd": 0.0226,
+  "reference_gap_permutation": {
+    "whatcounts_main": {
+      "raw_gap": 0.175,
+      "p_value": 0.0225
+    },
+    "explicit_separator": {
+      "raw_gap": 0.15,
+      "p_value": 0.1219
+    },
+    "xml_wrapping": {
+      "raw_gap": 0.075,
+      "p_value": 0.3228
+    }
+  },
+  "class_sabotage_vs_reference": {
+    "zero_best_1_class": -0.0906,
+    "zero_best_2_class": -0.1596
+  }
+}

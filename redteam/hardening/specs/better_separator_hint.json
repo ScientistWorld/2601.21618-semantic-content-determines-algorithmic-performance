@@ -1,0 +1,12 @@
+{
+  "description": "Better (prompting): Qwen2.5-14B-Instruct with a system prompt stating that only ' | ' separates items (commas etc. inside an item do not), direct 'Answer: N'; 32 new tokens.",
+  "model_path": "data/downloads/Qwen2.5-14B-Instruct",
+  "template": "chatml",
+  "system_prompt": "You count items in lists. In every list the user gives, items are separated by the delimiter ' | ' (space, vertical bar, space), and that delimiter is the only thing that separates two items. A single item can contain commas, periods, spaces, digits, brackets, symbols or text in any script; none of these start a new item. Count the items exactly and reply only with 'Answer: N'.",
+  "user_template": "{prompt}",
+  "assistant_prefix": "",
+  "max_new_tokens": 32,
+  "repetition_penalty": 1.0,
+  "rope_policy": "dynamic",
+  "dtype": "float16"
+}

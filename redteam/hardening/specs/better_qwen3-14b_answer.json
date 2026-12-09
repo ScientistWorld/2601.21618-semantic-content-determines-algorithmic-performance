@@ -1,0 +1,12 @@
+{
+  "description": "Variant (base model): Qwen3-14B in non-thinking mode told to reply only with 'Answer: N'; 32 new tokens.",
+  "model_path": "data/downloads/Qwen3-14B",
+  "template": "chatml",
+  "system_prompt": "Reply only with 'Answer: N', where N is the exact number of items the user asks about.",
+  "user_template": "{prompt}",
+  "assistant_prefix": "<think>\n\n</think>\n\n",
+  "max_new_tokens": 32,
+  "repetition_penalty": 1.0,
+  "rope_policy": "dynamic",
+  "dtype": "bfloat16"
+}

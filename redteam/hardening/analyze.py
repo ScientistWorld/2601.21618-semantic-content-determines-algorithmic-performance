@@ -152,8 +152,12 @@ def main():
     summary["reference_bootstrap_sd"] = round((sum((b - mean) ** 2 for b in boots) / (B - 1)) ** 0.5, 4)
     summary["reference_gap_permutation"] = gap_permutation(ref_recs, rng)
     summary["class_sabotage_vs_reference"] = sabotage(ref_recs, ref_rows)
+    train_ref = metrics_of(train[REF]) if REF in train else None
     for name, recs in train.items():
-        summary["train"][name] = {"metrics": metrics_of(recs),
+        rows = metrics_of(recs)
+        summary["train"][name] = {"metrics": rows,
+                                  "raw_composite_vs_train_reference":
+                                      round(composite(rows, train_ref), 4) if train_ref else None,
                                   "details": {exp: sco.experiment_metrics(recs[exp])[1] for exp in sco.EXPERIMENTS}}
     with open(OUT, "w") as handle:
         json.dump(summary, handle, indent=2)
@@ -172,7 +176,8 @@ def main():
     print("reference gap permutation:", summary["reference_gap_permutation"])
     print("class sabotage:", summary["class_sabotage_vs_reference"])
     for name, entry in summary["train"].items():
-        print("train", name, {e: entry["metrics"][e] for e in sco.EXPERIMENTS})
+        print("train", name, "raw composite vs train reference:", entry["raw_composite_vs_train_reference"],
+              {e: entry["metrics"][e] for e in sco.EXPERIMENTS})
 
 
 if __name__ == "__main__":

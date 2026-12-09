@@ -226,3 +226,7 @@ eval/test/_cache/
 eval/test/_runs/
 eval/train/_cache/
 eval/train/_runs/
+
+# Runtime/system artifacts
+.nv/
+.claude.json

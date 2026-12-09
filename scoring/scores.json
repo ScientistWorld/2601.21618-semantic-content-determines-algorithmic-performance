@@ -1,35 +1,30 @@
 {
+  "slice": "train",
   "experiments": {
-    "explicit_separator": {
-      "results": {
-        "qwen2.5-14b": {
-          "avg_accuracy": 0.0437,
-          "worst_half_class_accuracy": 0.0167,
-          "semantic_gap": 0.0875,
-          "range_accuracy_gap": 0.175,
-          "mean_capped_relative_error": 0.7132
-        }
-      }
-    },
     "whatcounts_main": {
       "results": {
         "qwen2.5-14b": {
-          "avg_accuracy": 0.0437,
-          "worst_half_class_accuracy": 0.0083,
-          "semantic_gap": 0.1,
-          "range_accuracy_gap": 0.175,
-          "mean_capped_relative_error": 0.7334
+          "avg_accuracy": 0.1458,
+          "worst_half_class_accuracy": 0.0833,
+          "semantic_gap": 0.2
+        }
+      }
+    },
+    "explicit_separator": {
+      "results": {
+        "qwen2.5-14b": {
+          "avg_accuracy": 0.1583,
+          "worst_half_class_accuracy": 0.1,
+          "semantic_gap": 0.15
         }
       }
     },
     "xml_wrapping": {
       "results": {
         "qwen2.5-14b": {
-          "avg_accuracy": 0.0958,
-          "worst_half_class_accuracy": 0.0583,
-          "semantic_gap": 0.175,
-          "range_accuracy_gap": 0.3833,
-          "mean_capped_relative_error": 0.6399
+          "avg_accuracy": 0.2292,
+          "worst_half_class_accuracy": 0.2083,
+          "semantic_gap": 0.05
         }
       }
     }
