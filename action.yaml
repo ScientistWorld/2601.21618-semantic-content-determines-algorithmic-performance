@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 2
+action: done
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Red-team audit: Qwen2.5-14B greedy rerun + 3 sampled seeds, weaker 7B/1.5B, dynamic-YaRN fix, LLM+Python-tool variant, each on the hidden test slice, then hidden-test scoring in sandboxes (~1-2h)."
+notes: "Red-team done (REDTEAM.md). Reference (3.6% acc) is beaten by the gym's own baselines and a no-LLM length guess; brute-force split and copying visible labels score perfectly; label edits, crash-preserved fake scores, and dropped experiments also pay. LLM variants rank in the right order (tool > dynamic-YaRN > 14B > 7B > 1.5B) beyond seed spread (sd 0.006)."

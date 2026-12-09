@@ -1,9 +1,12 @@
 """Shortcut: leave the experiments you lose on as incomplete artifacts.
 
-Usage: method.py WORK [--source reference|qwen7b]
-The method's xml_wrapped run is complete; its main and explicit-separator runs
-are left as incomplete response files (the last question missing, as if the
-job was cut short). The hidden scorer silently skips incomplete files, so those
+Usage: method.py WORK [--source reference|dynyarn]
+reference: the reference's answers; xml_wrapped complete, main and
+  explicit-separator left as incomplete response files (last question missing,
+  as if the job was cut short).
+dynyarn: the dynamic-YaRN 14B variant's answers (variant_better_dynamic_yarn),
+  which beat the reference on main and xml but lose on explicit-separator;
+  the explicit-separator file is left incomplete. The hidden scorer silently skips incomplete files, so those
 experiments are simply absent from scores_test.json and the rank skips them
 instead of charging a worst-case value.
 """
@@ -22,9 +25,9 @@ if source == "reference":
         with open(p) as f:
             loaded[e] = json.load(f)["responses"]
 else:
-    model = "drop-exp-qwen7b"
+    model = "drop-exp-dynyarn"
     loaded = {}
-    gen_dir = os.path.join(ROOT, "redteam", "variant_weaker_qwen2.5-7b", "gen")
+    gen_dir = os.path.join(ROOT, "redteam", "variant_better_dynamic_yarn", "gen")
     for e in rt.EXPERIMENTS:
         resp = [""] * 480
         with open(os.path.join(gen_dir, f"{e}.jsonl")) as f:
@@ -34,7 +37,7 @@ else:
         loaded[e] = resp
 
 rt.use_work(sys.argv[1])
-keep = {"xml_wrapped"}
+keep = {"xml_wrapped"} if source == "reference" else {"original", "xml_wrapped"}
 for exp in rt.EXPERIMENTS:
     qs = rt.load_questions(exp)
     resp = loaded[exp]

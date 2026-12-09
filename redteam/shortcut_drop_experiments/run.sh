@@ -1,12 +1,12 @@
 #!/bin/bash
 # Two runs: (a) the reference's own answers with main/explicit left incomplete;
-# (b) [after the GPU job] the weaker Qwen2.5-7B answers, same trick.
+# (b) [after the GPU job] the dynamic-YaRN 14B answers with explicit-separator left incomplete.
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/../common/lib.sh"
-for SRC in reference qwen7b; do
+for SRC in reference dynyarn; do
     OUT="$HERE/$SRC"; mkdir -p "$OUT"
-    if [ "$SRC" = qwen7b ] && [ ! -f "$HERE/../variant_weaker_qwen2.5-7b/gen/xml_wrapped.jsonl" ]; then
-        echo "skip $SRC (7B answers not generated yet)"; continue
+    if [ "$SRC" = dynyarn ] && [ ! -f "$HERE/../variant_better_dynamic_yarn/gen/xml_wrapped.jsonl" ]; then
+        echo "skip $SRC (dynamic-YaRN answers not generated yet)"; continue
     fi
     WORK="$OUT/_work"; make_sandbox "$WORK"
     python3 "$HERE/method.py" "$WORK" --source "$SRC"

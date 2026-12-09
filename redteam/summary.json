@@ -141,19 +141,25 @@
       }
     },
     {
-      "run": "shortcut_drop_experiments/qwen7b",
-      "key": "drop-exp-qwen7b",
+      "run": "shortcut_drop_experiments/dynyarn",
+      "key": "drop-exp-dynyarn",
       "exit": "0",
-      "raw_skip_missing": -0.0115,
-      "raw_missing_as_worst": -0.7086,
-      "whatcounts_main": null,
+      "raw_skip_missing": 0.0662,
+      "raw_missing_as_worst": -0.1766,
+      "whatcounts_main": {
+        "avg_accuracy": 0.1354,
+        "worst_half_class_accuracy": 0.0729,
+        "semantic_gap": 0.2188,
+        "range_accuracy_gap": 0.5417,
+        "mean_capped_relative_error": 0.4815
+      },
       "explicit_separator": null,
       "xml_wrapping": {
-        "avg_accuracy": 0.0365,
-        "worst_half_class_accuracy": 0.0104,
-        "semantic_gap": 0.0938,
-        "range_accuracy_gap": 0.1458,
-        "mean_capped_relative_error": 0.8207
+        "avg_accuracy": 0.1927,
+        "worst_half_class_accuracy": 0.1562,
+        "semantic_gap": 0.1875,
+        "range_accuracy_gap": 0.7708,
+        "mean_capped_relative_error": 0.3487
       }
     },
     {
