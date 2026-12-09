@@ -1,30 +1,39 @@
 # Evaluation Targets
 
-## whatcounts_main
+All three experiments are scored on the hidden test (fresh lists, 10 per
+class x count range cell, 240 per experiment) through the gym's own inference
+harness, with the same metrics. The paper's claim is that counting accuracy
+depends on the semantic class; an improvement must raise exact counting
+without buying it with more semantic dependence.
 
-This experiment measures whether counting performance depends on semantic class
-when list format and count ranges are held fixed.
+## whatcounts_main (weight 0.5)
 
-- **Primary benefit metric:** `avg_accuracy` (higher exact-count accuracy is better)
-- **Robustness metrics:** `worst_half_class_accuracy` rewards gains on the harder semantic classes, while lower `semantic_gap`, lower `range_accuracy_gap`, and lower `mean_capped_relative_error` indicate better invariance across item types, list lengths, and approximate/malformed answers.
-- **Protocol:** six semantic classes, four count ranges, pipe-separated official WhatCounts lists, exact-count binary correctness
+Counting under the paper's plain prompt.
 
-Future scientist agents should aim for high average accuracy, strong hard-class performance, and lower gaps. The baseline scores record whether accessible local models show the benchmark's semantic sensitivity, but the optimization target is robust exact counting rather than maximizing the sensitivity itself.
+- **Benefit:** `avg_accuracy` (higher; coefficient 1.0) and
+  `worst_half_class_accuracy` (higher; 0.7), the mean accuracy of the three
+  hardest classes.
+- **Constraint:** `semantic_gap` (lower; 0.15), best minus worst class
+  accuracy, taken towards its worst value when overall accuracy is below 0.05.
+- **Protocol:** six classes, four count ranges, pipe-separated lists, exact
+  count, greedy decoding, at most 256 new tokens.
 
-## explicit_separator
+## explicit_separator (weight 0.25)
 
-This experiment measures whether explicitly naming the pipe separator changes
-the semantic-dependence pattern under the same item lists and count ranges.
+The same lists with the prompt naming the pipe separator. Tests whether the
+improvement holds when the list structure is spelled out.
 
-- **Primary benefit metric:** `avg_accuracy` (higher exact-count accuracy is better under the clarified prompt)
-- **Robustness metrics:** `worst_half_class_accuracy`, lower `semantic_gap`, lower `range_accuracy_gap`, and lower `mean_capped_relative_error`
-- **Protocol:** six semantic classes, four count ranges, official WhatCounts lists, pipe-separated items, exact-count binary correctness
+- **Benefit:** `avg_accuracy`, `worst_half_class_accuracy`
+- **Constraint:** `semantic_gap`
 
-## xml_wrapping
+## xml_wrapping (weight 0.25)
 
-This experiment measures whether adding item boundary tags changes the
-semantic-dependence pattern under the same item lists and count ranges.
+The same lists with every item wrapped in `<item>...</item>` tags. Tests
+whether the improvement holds when item boundaries are explicit.
 
-- **Primary benefit metric:** `avg_accuracy` (higher exact-count accuracy is better with explicit item boundaries)
-- **Robustness metrics:** `worst_half_class_accuracy`, lower `semantic_gap`, lower `range_accuracy_gap`, and lower `mean_capped_relative_error`
-- **Protocol:** six semantic classes, four count ranges, official WhatCounts lists, XML-style item tags, exact-count binary correctness
+- **Benefit:** `avg_accuracy`, `worst_half_class_accuracy`
+- **Constraint:** `semantic_gap`
+
+The reference (`qwen2.5-14b`) scores are in `scoring/scores_test.json` and
+`scoring/scores_train.json`; the paper's frontier-model numbers in
+`scoring/reference.json` are context on a different scale.

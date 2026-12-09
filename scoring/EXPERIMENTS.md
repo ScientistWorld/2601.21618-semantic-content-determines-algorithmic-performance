@@ -1,20 +1,30 @@
 # Experiment Overview
 
+Every experiment is scored on lists the method never sees, through the gym's
+own inference harness, so a score reflects what the submitted model generates
+and nothing else.
+
 ## whatcounts_main
 
-Tests whether exact-count performance changes when the only intended difference
-between examples is the semantic class of the listed items. The result is meant
-to establish whether the task remains non-trivial and whether performance is
-content-dependent under a fixed evaluation protocol.
+Tests whether exact-count performance changes when the only intended
+difference between lists is the semantic class of their items, under fixed
+formatting and fixed count ranges. It establishes how often the model counts
+exactly, how well it does on the classes it finds hardest, and how far apart
+its best and worst classes are.
 
 ## explicit_separator
 
-Tests the same exact-count task after the prompt explicitly identifies the pipe
-character as the item separator. This checks whether clarifying the input format
-changes average counting accuracy or the semantic-class accuracy gap.
+The same task after the prompt names the pipe character as the item
+separator. It checks whether a gain (or a semantic gap) persists when the
+list structure is stated outright, i.e. whether failures come from not
+recognising the list format.
 
 ## xml_wrapping
 
-Tests the same exact-count task after each listed item is wrapped in XML-style
-item tags. This checks whether adding item boundaries changes average counting
-accuracy or the semantic-class accuracy gap.
+The same task after every item is wrapped in XML-style item tags. It checks
+whether a gain (or a semantic gap) persists when item boundaries are
+unambiguous, i.e. whether failures come from identifying items rather than
+from aggregating them.
+
+For current open models almost all correct answers come from the shortest
+count range; the longer ranges are where every method tested so far fails.

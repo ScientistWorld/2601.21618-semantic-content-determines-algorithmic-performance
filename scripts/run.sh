@@ -1,67 +1,87 @@
 #!/bin/bash
-# Compute-job entrypoint for the WhatCounts reproduction.
+# Compute-job entrypoint (hardening iteration).
 #
-# Configurable environment variables:
-#   MODEL_NAME=qwen2.5-14b
-#   MODEL_TYPE=local
-#   EXPERIMENTS="original explicit_separator xml_wrapped"
-#   QUESTIONS_PER_RANGE=20
-#
-# The script runs the paper's benchmark method, then refreshes the full and
-# split score artifacts from the saved method outputs.
+# 1. CPU checks of the harness and a GPU smoke test (abort early if broken).
+# 2. Two GPU queues through the gym harness (each run is resumable from the
+#    generation caches in eval/{train,test}/_cache):
+#      cuda:0  reference on the hidden test and on train, the previous
+#              reference configuration (static YaRN), the baseline on train
+#      cuda:1  better variants (enumeration prompt, Qwen3-14B) and weaker
+#              models (7B, 1.5B) on the hidden test
+# 3. Official score files from the caches: scores_train/test/scores/baseline.
+# 4. redteam/hardening/analyze.py and validate.py.
 
-set -euo pipefail
+set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR/.."
 
 export PYTHONUNBUFFERED=1
-export HF_HOME="${HF_HOME:-$PWD/data/downloads/hf_cache}"
+export TOKENIZERS_PARALLELISM=false
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+export HF_HOME="$PWD/data/downloads/hf_cache"
+export WHATCOUNTS_TEST_CACHE="$PWD/eval/test/_cache"
+export WHATCOUNTS_TRAIN_CACHE="$PWD/eval/train/_cache"
+H=redteam/hardening
+mkdir -p "$H/logs" "$H/scores"
 
-MODEL_NAME="${MODEL_NAME:-qwen2.5-14b}"
-MODEL_TYPE="${MODEL_TYPE:-local}"
-EXPERIMENTS="${EXPERIMENTS:-original explicit_separator xml_wrapped}"
-QUESTIONS_PER_RANGE="${QUESTIONS_PER_RANGE:-20}"
+echo "Hardening job start $(date)"
+nvidia-smi --query-gpu=name,memory.total --format=csv || true
+python3 -c "import torch, transformers; print('torch', torch.__version__, 'transformers', transformers.__version__)"
 
-echo "========================================"
-echo "WhatCounts Reproduction Job"
-echo "Date: $(date)"
-echo "Python: $(python3 --version)"
-echo "Model: $MODEL_TYPE / $MODEL_NAME"
-echo "Experiments: $EXPERIMENTS"
-echo "Questions per range: $QUESTIONS_PER_RANGE"
-echo "========================================"
-echo ""
+python3 -I "$H/cpu_checks.py" > "$H/logs/cpu_checks.log" 2>&1; echo "cpu_checks rc=$?"; tail -2 "$H/logs/cpu_checks.log"
+if ! python3 -I "$H/smoke.py" > "$H/logs/smoke.log" 2>&1; then
+    cat "$H/logs/smoke.log"; echo "SMOKE FAILED - aborting"; exit 1
+fi
+cat "$H/logs/smoke.log" | grep -v Warning
 
-if [ "$MODEL_TYPE" = "local" ]; then
-    MODEL_DIR_NAME="$MODEL_NAME"
-    case "$(printf '%s' "$MODEL_NAME" | tr '[:upper:]' '[:lower:]')" in
-        qwen2.5-1.5b|qwen2.5-1.5b-instruct) MODEL_DIR_NAME="Qwen2.5-1.5B-Instruct" ;;
-        qwen2.5-7b|qwen2.5-7b-instruct) MODEL_DIR_NAME="Qwen2.5-7B-Instruct" ;;
-        qwen2.5-14b|qwen2.5-14b-instruct) MODEL_DIR_NAME="Qwen2.5-14B-Instruct" ;;
-        qwen3-1.7b|qwen3-1.7b-instruct) MODEL_DIR_NAME="Qwen3-1.7B" ;;
-    esac
-    test -e "data/downloads/$MODEL_DIR_NAME/config.json"
+NGPU=$(python3 -c "import torch; print(torch.cuda.device_count())")
+echo "GPUs visible: $NGPU"
+DEV1=cuda:1; [ "$NGPU" -ge 2 ] || DEV1=cuda:0
+
+test_run() {  # label spec device
+    echo "=== test  $1 on $3 start $(date +%T)"
+    python3 -I eval/test/run.py --specs "$2" --device "$3" --output "$H/scores/test_$1.json" > "$H/logs/test_$1.log" 2>&1
+    echo "=== test  $1 rc=$? end $(date +%T)"; grep -E "^\[.*\] (whatcounts_main|explicit_separator|xml_wrapping):" "$H/logs/test_$1.log" | cut -c1-200
+}
+train_run() {
+    echo "=== train $1 on $3 start $(date +%T)"
+    python3 -I eval/train/run.py --specs "$2" --device "$3" --output "$H/scores/train_$1.json" > "$H/logs/train_$1.log" 2>&1
+    echo "=== train $1 rc=$? end $(date +%T)"; grep -E "^\[.*\] (whatcounts_main|explicit_separator|xml_wrapping):" "$H/logs/train_$1.log" | cut -c1-200
+}
+finalize() {
+    echo "=== official score files from cache $(date +%T)"
+    bash scripts/evaluate_train.sh > "$H/logs/evaluate_train.log" 2>&1; echo "evaluate_train rc=$?"
+    bash scripts/evaluate_test.sh > "$H/logs/evaluate_test.log" 2>&1; echo "evaluate_test rc=$?"
+    bash scripts/evaluate.sh > "$H/logs/evaluate.log" 2>&1; echo "evaluate rc=$?"
+    bash scripts/baseline.sh > "$H/logs/baseline.log" 2>&1; echo "baseline rc=$?"
+    python3 -I "$H/analyze.py" > "$H/logs/analyze.log" 2>&1; echo "analyze rc=$?"; cat "$H/logs/analyze.log"
+}
+
+queue0() {
+    test_run  reference        method/submissions/qwen2.5-14b.json cuda:0
+    train_run reference        method/submissions/qwen2.5-14b.json cuda:0
+    test_run  weaker_static    "$H/specs/weaker_static-yarn.json"  cuda:0
+    train_run baseline_1.5b    baseline/submissions/qwen2.5-1.5b.json cuda:0
+    finalize
+}
+queue1() {
+    test_run better_enumerate  "$H/specs/better_enumerate.json"   "$DEV1"
+    test_run weaker_7b         "$H/specs/weaker_qwen2.5-7b.json"  "$DEV1"
+    test_run baseline_1.5b     baseline/submissions/qwen2.5-1.5b.json "$DEV1"
+    test_run better_qwen3      "$H/specs/better_qwen3-14b.json"   "$DEV1"
+}
+
+if [ "$NGPU" -ge 2 ]; then
+    queue0 & P0=$!
+    queue1 & P1=$!
+    wait $P0 $P1
+else
+    queue0
+    queue1
 fi
 
-for EXPERIMENT in $EXPERIMENTS; do
-    echo ""
-    echo "Running experiment: $EXPERIMENT"
-    MODEL_NAME="$MODEL_NAME" \
-    MODEL_TYPE="$MODEL_TYPE" \
-    QUESTIONS_PER_RANGE="$QUESTIONS_PER_RANGE" \
-    EXPERIMENT="$EXPERIMENT" \
-        bash scripts/method.sh
-done
-
-echo ""
-echo "Refreshing full and split scores..."
-bash scripts/evaluate.sh method/responses
-bash scripts/evaluate_train.sh method/responses
-bash scripts/evaluate_test.sh method/responses
-
-echo ""
-echo "Generated score files:"
-ls -l scoring/scores.json scoring/scores_train.json scoring/scores_test.json
-echo ""
-echo "Job complete. Date: $(date)"
+echo "=== final pass $(date +%T)"
+finalize
+python3 validate.py > "$H/logs/validate.log" 2>&1; echo "validate rc=$?"; tail -25 "$H/logs/validate.log"
+echo "Hardening job end $(date)"

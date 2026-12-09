@@ -1,26 +1,11 @@
 #!/bin/bash
-# Run simple non-LLM baselines for the WhatCounts benchmark.
-#
-# Usage:
-#   bash scripts/baseline.sh
-
-set -e
-
+# Score the simple baseline submissions in baseline/submissions/ on the train
+# split and write scoring/baseline_scores.json. Needs one CUDA GPU.
+set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR/.."
-
-echo "WhatCounts Baseline Evaluation"
-echo "=============================="
-
-QUESTIONS_PER_RANGE="${QUESTIONS_PER_RANGE:-20}"
-SEED="${SEED:-42}"
-
-python3 -m baseline.baselines \
-    --questions-per-range "$QUESTIONS_PER_RANGE" \
-    --seed "$SEED" \
-    --output-dir baseline/responses
-
-python3 eval/score.py baseline/responses scoring/baseline_scores.json
-
-echo ""
-echo "Baseline evaluation complete."
+export PYTHONUNBUFFERED=1
+export TOKENIZERS_PARALLELISM=false
+export PYTORCH_CUDA_ALLOC_CONF="${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:True}"
+python3 -I eval/train/run.py --specs baseline/submissions/*.json --output scoring/baseline_scores.json "$@"
+echo "Done. Results in scoring/baseline_scores.json"

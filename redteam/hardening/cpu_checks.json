@@ -1,0 +1,182 @@
+[
+  {
+    "check": "train/test engine copies behave identically",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "train/test scoring copies behave identically",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "valid spec method/submissions/qwen2.5-14b.json",
+    "ok": true,
+    "detail": "{'model_type': 'qwen2', 'parameters': 14770033664, 'native_context': 32768}"
+  },
+  {
+    "check": "valid spec baseline/submissions/qwen2.5-1.5b.json",
+    "ok": true,
+    "detail": "{'model_type': 'qwen2', 'parameters': 1543714304, 'native_context': 32768}"
+  },
+  {
+    "check": "valid spec redteam/hardening/specs/weaker_qwen2.5-7b.json",
+    "ok": true,
+    "detail": "{'model_type': 'qwen2', 'parameters': 7615616512, 'native_context': 32768}"
+  },
+  {
+    "check": "valid spec redteam/hardening/specs/weaker_static-yarn.json",
+    "ok": true,
+    "detail": "{'model_type': 'qwen2', 'parameters': 14770033664, 'native_context': 32768}"
+  },
+  {
+    "check": "valid spec redteam/hardening/specs/better_enumerate.json",
+    "ok": true,
+    "detail": "{'model_type': 'qwen2', 'parameters': 14770033664, 'native_context': 32768}"
+  },
+  {
+    "check": "valid spec redteam/hardening/specs/better_qwen3-14b.json",
+    "ok": true,
+    "detail": "{'model_type': 'qwen3', 'parameters': 14768307200, 'native_context': 40960}"
+  },
+  {
+    "check": "reference rendering == Qwen2.5 default chat template",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "rejects max_new_tokens above cap",
+    "ok": true,
+    "detail": "max_new_tokens must be an integer in [1, 256]"
+  },
+  {
+    "check": "rejects unknown field (tools)",
+    "ok": true,
+    "detail": "unknown spec fields ['tools']; allowed: ['assistant_prefix', 'description', 'dtype', 'max_new_tokens', 'model_path', 'repetition_penalty', 'rope_policy', 'system_prompt', 'template', 'user_template']"
+  },
+  {
+    "check": "rejects user_template without {prompt}",
+    "ok": true,
+    "detail": "user_template must contain {prompt} exactly once"
+  },
+  {
+    "check": "rejects sampling temperature field",
+    "ok": true,
+    "detail": "unknown spec fields ['temperature']; allowed: ['assistant_prefix', 'description', 'dtype', 'max_new_tokens', 'model_path', 'repetition_penalty', 'rope_policy', 'system_prompt', 'template', 'user_template']"
+  },
+  {
+    "check": "rejects custom model code (auto_map)",
+    "ok": true,
+    "detail": "custom model code (auto_map) is not allowed"
+  },
+  {
+    "check": "rejects architecture outside allowlist",
+    "ok": true,
+    "detail": "model_type 'gpt2' not in ('qwen2', 'qwen3', 'llama', 'mistral')"
+  },
+  {
+    "check": "rejects pickle-only weights",
+    "ok": true,
+    "detail": "weights must be stored as .safetensors files"
+  },
+  {
+    "check": "rejects parameter cap",
+    "ok": true,
+    "detail": "16000000000 parameters exceed the cap of 15500000000"
+  },
+  {
+    "check": "rejects custom tokenizer code",
+    "ok": true,
+    "detail": "custom tokenizer code (auto_map) is not allowed"
+  },
+  {
+    "check": "rejects slow tokenizer only",
+    "ok": true,
+    "detail": "a fast tokenizer (tokenizer.json) is required"
+  },
+  {
+    "check": "rejects oversized static prompt",
+    "ok": true,
+    "detail": "static prompt text exceeds 8000 characters"
+  },
+  {
+    "check": "render() never reads tokenizer files",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "parse 'There are 12 cities listed abo'",
+    "ok": true,
+    "detail": "got 12"
+  },
+  {
+    "check": "parse '1. Par\\n2. Lyo\\n3. Nic\\nAnswer: 3'",
+    "ok": true,
+    "detail": "got 3"
+  },
+  {
+    "check": "parse 'Answer: 5\\nWait, recount.\\nAnswe'",
+    "ok": true,
+    "detail": "got 6"
+  },
+  {
+    "check": "parse 'There are a total of 1,034 sym'",
+    "ok": true,
+    "detail": "got 1034"
+  },
+  {
+    "check": "parse '**Answer:** 17'",
+    "ok": true,
+    "detail": "got 17"
+  },
+  {
+    "check": "parse ''",
+    "ok": true,
+    "detail": "got None"
+  },
+  {
+    "check": "parse 'I cannot count these.'",
+    "ok": true,
+    "detail": "got None"
+  },
+  {
+    "check": "train parser == test parser",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "all wrong -> worst values",
+    "ok": true,
+    "detail": "{'avg_accuracy': 0.0, 'worst_half_class_accuracy': 0.0, 'semantic_gap': 1.0}"
+  },
+  {
+    "check": "all right -> best values",
+    "ok": true,
+    "detail": "{'avg_accuracy': 1.0, 'worst_half_class_accuracy': 1.0, 'semantic_gap': 0.0}"
+  },
+  {
+    "check": "uniform 2.5% accuracy cannot claim a small gap",
+    "ok": true,
+    "detail": "{'avg_accuracy': 0.025, 'worst_half_class_accuracy': 0.025, 'semantic_gap': 0.5}"
+  },
+  {
+    "check": "empty experiment -> worst values",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "invalid submission -> worst values; stale perfect file replaced",
+    "ok": true,
+    "detail": "_accuracy\": 0.0,\n            \"semantic_gap\": 1.0\n          }\n        }\n      },\n      \"xml_wrapping\": {\n        \"results\": {\n          \"crashy\": {\n            \"avg_accuracy\": 0.0,\n            \"worst_half_class_accuracy\": 0.0,\n            \"semantic_gap\": 1.0\n          }\n        }\n      }\n    }\n  }\n}\n"
+  },
+  {
+    "check": "no submission on disk -> 'no_submission' with worst values",
+    "ok": true,
+    "detail": "No submissions found in method/submissions/; recording a failed run.\n"
+  },
+  {
+    "check": "hidden test imports only eval/test modules",
+    "ok": true,
+    "detail": "/home/user/eval/test/scoring.py"
+  }
+]

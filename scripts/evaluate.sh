@@ -1,25 +1,12 @@
 #!/bin/bash
-# Evaluation script for WhatCounts benchmark.
-#
-# Usage:
-#   bash scripts/evaluate.sh                    # defaults
-#   bash scripts/evaluate.sh method/responses   # custom responses dir
-
-set -e
-
+# Score every submission in method/submissions/ on the paper's released lists
+# and write scoring/scores.json (same harness and split as evaluate_train.sh;
+# pass --per-cell 20 to use all 480 released lists per experiment).
+set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR/.."
-
-mkdir -p scoring
-
-RESPONSES_DIR="${1:-method/responses}"
-
-echo "WhatCounts Evaluation"
-echo "====================="
-echo "Responses: $RESPONSES_DIR"
-echo ""
-
-python3 eval/score.py "$RESPONSES_DIR" "scoring/scores.json"
-
-echo ""
+export PYTHONUNBUFFERED=1
+export TOKENIZERS_PARALLELISM=false
+export PYTORCH_CUDA_ALLOC_CONF="${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:True}"
+python3 -I eval/train/run.py --output scoring/scores.json "$@"
 echo "Done. Results in scoring/scores.json"

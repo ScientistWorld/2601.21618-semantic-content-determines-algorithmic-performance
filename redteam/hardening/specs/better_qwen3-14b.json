@@ -1,0 +1,12 @@
+{
+  "description": "Better (base model): Qwen3-14B in non-thinking mode, direct answer, 32 new tokens, greedy.",
+  "model_path": "data/downloads/Qwen3-14B",
+  "template": "chatml",
+  "system_prompt": null,
+  "user_template": "{prompt}",
+  "assistant_prefix": "<think>\n\n</think>\n\n",
+  "max_new_tokens": 32,
+  "repetition_penalty": 1.0,
+  "rope_policy": "dynamic",
+  "dtype": "bfloat16"
+}

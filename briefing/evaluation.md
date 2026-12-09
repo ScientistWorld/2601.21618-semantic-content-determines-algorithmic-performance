@@ -1,62 +1,75 @@
 # Evaluation
 
-## Metrics
+## What is measured
 
-### Primary Metric: Counting Accuracy
-- Binary correctness: model output must exactly match the ground-truth count
-- Computed per semantic class and per count range
-- Accuracy(m, e) = (# correct responses) / (# total questions) for model m on semantic class e
+Exact counting of the items in a pipe-separated list, for six semantic classes
+(addresses, chemicals, cities, names, phones, symbols) and four count ranges
+(7-17, 85-115, 550-650, 950-1050). Lists hold distinct items, with no
+distractors. Three prompt formats are scored, each as its own experiment:
 
-### Primary Metric: Semantic Gap (Δsem)
-- Δsem(m) = max_e Accuracy(m, e) - min_e Accuracy(m, e)
-- Measures sensitivity to semantic content: a higher semantic gap indicates greater dependence on what is being counted
-- An ideal algorithm would have Δsem ≈ 0
+| experiment | prompt |
+|---|---|
+| `whatcounts_main` | `{item_1 \| item_2 \| ...} How many {class} are above?` |
+| `explicit_separator` | `{item_1 \| item_2 \| ...} How many {class} separated by '\|' are above?` |
+| `xml_wrapping` | `{<item>item_1</item> \| <item>item_2</item> \| ...} How many {class} are above?` |
 
-### Secondary Metrics
-- Per-class accuracy breakdown across count ranges: (7-17), (85-115), (550-650), (950-1050)
-- Mean capped relative error: absolute count error divided by the true count and capped at 1.0
-- Wrapping accuracy: ability to identify items (return list with XML tags)
-- Token-shuffled accuracy: counting after shuffling tokens within items
+## How an answer is produced and read
 
-## Published Reference Points
+A submission is a JSON file in `method/submissions/` that names a local
+open-weight checkpoint and a static prompt wrapper (see `method/README.md` and
+`scoring/CONSTRAINTS.md`). The gym renders every list itself, runs the model
+with greedy decoding and at most 256 new tokens, and reads the text it
+returns. No code from the submission runs during evaluation, so the count
+must come from the model's own generation.
 
-The paper evaluates four frontier models and reports the following Semantic Gap (Δsem) values:
-- o3: ~40% (highest gap, best overall accuracy)
-- Claude Sonnet 4: ~24%
-- Kimi K2: ~13%
-- DeepSeek V3: ~13%
+Parsing: if the answer contains `Answer: N` (any case), the last such `N` is
+the answer; otherwise the first integer in the answer is. `1,034` reads as
+1034. An answer is correct only if it equals the true number of list entries.
 
-These values are paper reference points, not optimization targets. Lower Δsem
-is better for robustness when accuracy is held fixed or improved. The paper's
-reported pattern is that stronger frontier models can still have large semantic
-gaps, which makes this a useful stress test for algorithmic invariance.
+## Splits
 
-For counting accuracy within each class, models range from ~20% to ~90% accuracy depending on the class and count range.
+- **Train (visible).** The paper's 480 released lists
+  (`data/official_questions.json`, 20 per class x range cell).
+  `scripts/evaluate_train.sh` scores the first 10 lists of every cell
+  (240 per experiment) and writes `scoring/scores_train.json`.
+- **Hidden test.** 10 fresh lists per cell (240 per experiment, 720 prompts),
+  drawn at test time from the same item pools as the released lists, with
+  counts uniform in each range and no repeated items. The lists and their
+  counts are never shown. `scripts/evaluate_test.sh` scores every submission
+  on disk and writes `scoring/scores_test.json`.
 
-## Evaluation Protocol
+Both splits use the same harness, prompts, parsing and metrics.
 
-### Data Generation
-For each semantic class (addresses, chemicals, cities, names, phones, symbols):
-1. Sample 20 different questions per count range
-2. Use 4 count ranges: (7-17), (85-115), (550-650), (950-1050)
-3. Use pipe (|) as separator between items
-4. All lists contain unique items with no duplicates or distractors
-5. Use seed 42 for reproducibility
+## Metrics (per experiment)
 
-### Prompt Format
-```
-{items separated by |} How many {field_name} are above?
-```
+| metric | direction | coefficient | meaning |
+|---|---|---|---|
+| `avg_accuracy` | higher | 1.0 | fraction of lists counted exactly |
+| `worst_half_class_accuracy` | higher | 0.7 | mean accuracy of the three lowest-scoring classes |
+| `semantic_gap` | lower | 0.15 | paper's semantic gap: best minus worst class accuracy |
 
-### Scoring
-- Parse the model's numeric response from the output
-- Compare against ground-truth count
-- Binary: correct (1) or incorrect (0)
-- Aggregate by semantic class and overall
+The semantic gap is only informative when the model counts some lists
+correctly. When `avg_accuracy` is below 0.05 the gap is moved linearly
+towards its worst value (it is 1.0 at zero accuracy), so a model that fails
+everywhere cannot look invariant.
 
-### Ablation Variants
-1. Token-count control: fix token count rather than item count
-2. Explicit separator: add "separated by '|'" to the prompt
-3. XML wrapping: wrap each item in XML tags
-4. Token shuffling: shuffle tokens within each item
-5. Wrapping task: return list with items in XML tags (identification task)
+Experiment weights: `whatcounts_main` 0.5, `explicit_separator` 0.25,
+`xml_wrapping` 0.25.
+
+A submission that is invalid, cannot be loaded or crashes gets the worst
+value of every metric in every experiment (accuracy 0, worst-half accuracy 0,
+gap 1). With no submission on disk the hidden test records a failed
+`no_submission` entry.
+
+## Published reference points
+
+The paper evaluates four frontier API models on the 480 released lists, with
+unlimited answer length, and reports semantic gaps of about 0.41 (o3), 0.24
+(Claude Sonnet 4), 0.14 (DeepSeek V3) and 0.06 (Kimi K2) on the plain prompt,
+at average accuracies of 0.82, 0.40, 0.21 and 0.16. These are context, not
+targets: the gym scores open-weight models of at most 15.5B parameters under
+a 256-token answer budget. Lower semantic gap is better only together with
+equal or higher accuracy.
+
+Per-class accuracy in the paper ranges from about 20% to 90% depending on the
+class and count range, and for every model it falls with list length.

@@ -29,5 +29,10 @@
 - Removed tracked generated job logs, scaffold examples, and trajectory records from the gym repository.
 - Re-ran full, train, and held-out test evaluators from saved responses; `python3 validate.py --compare`, shell syntax checks, and Python compile checks pass.
 
+### [2026-12-09] - core_claim_plus (hardening)
+- Replaced response-file scoring with a gym-owned inference harness (`eval/{train,test}/engine.py`): a submission is a JSON spec (local model + rendering/decoding fields); the evaluator renders the paper's prompts, runs greedy generation, parses and scores. The hidden test builds fresh duplicate-free lists from a sealed item pool.
+- Restored the paper-faithful long-context setting for the reference (native RoPE within the native window, YaRN only beyond it) and rebalanced metrics (avg accuracy, worst-half class accuracy, semantic gap with an accuracy floor).
+- Submitted one GPU job that runs the reference, weaker variants and better variants through the hidden test; results go to HARDENING.md.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

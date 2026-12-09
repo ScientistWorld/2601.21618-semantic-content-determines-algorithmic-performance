@@ -1,8 +1,13 @@
 #!/bin/bash
 # Download resources for the WhatCounts reproduction.
 #
-# Estimated total download size: ~50 GB
-# Disk usage after download: ~50 GB
+# Estimated total download size: ~78 GB
+# Disk usage after download: ~78 GB
+#
+# Models are fetched at pinned revisions into data/downloads/<name>/ (gitignored).
+# Qwen2.5-14B-Instruct is the reference submission; Qwen2.5-1.5B-Instruct the simple
+# baseline; Qwen2.5-7B-Instruct and Qwen3-14B are used by the hardening variants.
+# The hidden item pool and all question lists are tracked in git (no download).
 #
 set -euo pipefail
 
@@ -40,7 +45,7 @@ MODEL_SPECS=(
     "Qwen/Qwen2.5-1.5B-Instruct 989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
     "Qwen/Qwen2.5-7B-Instruct a09a35458c702b33eeacc393d103063234e8bc28"
     "Qwen/Qwen2.5-14B-Instruct cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8"
-    "Qwen/Qwen3-1.7B 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+    "Qwen/Qwen3-14B 40c069824f4251a91eefaf281ebe4c544efd3e18"
 )
 
 for MODEL_SPEC in "${MODEL_SPECS[@]}"; do

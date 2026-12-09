@@ -1,0 +1,12 @@
+{
+  "description": "Weaker: Qwen2.5-7B-Instruct, reference protocol.",
+  "model_path": "data/downloads/Qwen2.5-7B-Instruct",
+  "template": "chatml",
+  "system_prompt": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.",
+  "user_template": "{prompt}",
+  "assistant_prefix": "",
+  "max_new_tokens": 32,
+  "repetition_penalty": 1.05,
+  "rope_policy": "dynamic",
+  "dtype": "float16"
+}

@@ -1,26 +1,35 @@
 # Research Direction
 
 ## Research Problem
-This paper demonstrates that LLMs exhibit a "semantic gap" — their counting accuracy varies by over 40% depending solely on what semantic class of items they're counting (cities vs chemicals, names vs symbols). This violates the fundamental algorithmic invariant that operations should be content-agnostic. The question is: how can we build LLMs that are truly invariant to the semantic content of their inputs when performing algorithmic tasks?
+LLMs show a "semantic gap": their accuracy at counting the items of a list
+changes with what the items are (cities versus chemicals, names versus
+symbols), although counting should not depend on meaning. The question is how
+to make an LLM count exactly and invariantly across semantic classes.
 
 ## Core Contribution
-The paper's novelty is the WhatCounts benchmark that isolates semantic invariance as a measurable property of LLMs. The scientist must work on **improving semantic invariance in LLM algorithmic capabilities** — specifically, reducing the semantic gap while maintaining or improving overall accuracy.
+The paper's contribution is the WhatCounts benchmark, which isolates semantic
+invariance as a measurable property of LLMs. The scientist works on
+**improving LLM counting accuracy without increasing semantic dependence**:
+higher exact accuracy, especially on the classes the model handles worst,
+with a gap that does not grow.
 
 ## Approach Scope
-The scientist may explore any approach that:
-- Reduces the semantic gap (max-min accuracy across semantic classes) in counting or similar algorithmic tasks
-- Maintains or improves average accuracy across all semantic classes
-- Works at the model level (training, fine-tuning, prompting strategies) or system level (pipelines, tool use)
-
-Specifically, the scientist could:
-- Design training objectives that encourage semantic-invariant representations
-- Develop prompting strategies that reduce semantic sensitivity
-- Use external tools (Python execution, etc.) to achieve semantic invariance
-- Fine-tune models on semantic-invariant tasks
-- Design ensemble or calibration methods to reduce class-dependent biases
+Anything that changes what the model itself generates is in scope, for example:
+- Prompting strategies (system prompts, instructions, answer formats,
+  in-context examples) within the static-text and 256-token budgets
+- Fine-tuning or other training of an open-weight model (merged into the
+  submitted weights), including training on synthetic lists
+- Training objectives that encourage class-invariant item counting
+- Choice of base model within the architecture and 15.5B-parameter limits
+- Long-context handling through the allowed RoPE policies or the checkpoint
+  configuration
 
 ## Out of Bounds
-- Switching to a completely different paradigm (e.g., building a symbolic counting engine instead of improving the LLM). The goal is to make LLMs more semantically invariant, not to replace them with non-LLM approaches.
-- Improving average accuracy at the cost of dramatically increasing the semantic gap (trading one problem for another).
-- Using proprietary models that aren't open-weight (the scientist must work with models they can run).
-- Submitting scores without actually running the method — fabricating results.
+- Tool use, code execution or any non-LLM component that computes the count
+  (the paper's question is whether the LLM counts; a symbolic counter answers
+  a different one). The harness runs no submission code.
+- Models above 15.5B parameters, closed models, or custom model code.
+- Any access to the hidden test lists.
+- Improving average accuracy by trading it for a much larger semantic gap,
+  or lowering the gap by making the best classes worse.
+- Reporting scores without running the evaluation.

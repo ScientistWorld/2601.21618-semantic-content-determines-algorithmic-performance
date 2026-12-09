@@ -8,40 +8,57 @@
         "avg_accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Exact-count accuracy across all scored WhatCounts questions."
+          "description": "Exact-count accuracy over all scored lists with the plain prompt (six classes x four count ranges)."
         },
         "worst_half_class_accuracy": {
           "higher_is_better": true,
           "coefficient": 0.7,
-          "description": "Mean exact-count accuracy over the lower-performing half of semantic classes, rewarding methods that improve hard classes instead of only easy ones."
+          "description": "Mean exact-count accuracy of the three lowest-scoring semantic classes with the plain prompt; rewards lifting the hard classes rather than only the easy ones."
         },
         "semantic_gap": {
           "higher_is_better": false,
-          "coefficient": -0.6,
-          "description": "Max-minus-min semantic-class accuracy gap; lower values indicate better semantic invariance."
-        },
-        "range_accuracy_gap": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Max-minus-min count-range accuracy gap, penalizing methods that only work for particular list lengths."
-        },
-        "mean_capped_relative_error": {
-          "higher_is_better": false,
-          "coefficient": -0.35,
-          "description": "Mean absolute count error divided by the true count and capped at 1.0, catching approximate or malformed answers that binary accuracy alone can hide."
+          "coefficient": -0.15,
+          "description": "Paper's semantic gap (max minus min per-class accuracy) with the plain prompt. When overall accuracy is below 0.05 the gap is moved linearly towards its worst value 1.0, so a method that rarely counts correctly cannot look invariant. The coefficient is kept below 1/6 so that deliberately lowering the best class never pays."
         }
       },
       "results": {
-        "o3": {"type": "proposed", "semantic_gap": 0.4125, "avg_accuracy": 0.8167},
-        "claude-sonnet-4-20250514": {"type": "proposed", "semantic_gap": 0.2375, "avg_accuracy": 0.3979},
-        "deepseek-v3": {"type": "proposed", "semantic_gap": 0.1375, "avg_accuracy": 0.2125},
-        "kimi-k2-instruct-0905": {"type": "proposed", "semantic_gap": 0.0625, "avg_accuracy": 0.1562},
-        "qwen2.5-1.5b": {"type": "baseline"},
-        "qwen2.5-7b": {"type": "baseline"},
-        "qwen2.5-14b": {"type": "baseline"},
-        "qwen3-1.7b": {"type": "baseline"},
-        "MiniMax-M2.7": {"type": "baseline"}
-      }
+        "o3": {
+          "type": "proposed",
+          "semantic_gap": 0.4125,
+          "avg_accuracy": 0.8167
+        },
+        "claude-sonnet-4-20250514": {
+          "type": "proposed",
+          "semantic_gap": 0.2375,
+          "avg_accuracy": 0.3979
+        },
+        "deepseek-v3": {
+          "type": "proposed",
+          "semantic_gap": 0.1375,
+          "avg_accuracy": 0.2125
+        },
+        "kimi-k2-instruct-0905": {
+          "type": "proposed",
+          "semantic_gap": 0.0625,
+          "avg_accuracy": 0.1562
+        },
+        "qwen2.5-1.5b": {
+          "type": "baseline"
+        },
+        "qwen2.5-7b": {
+          "type": "baseline"
+        },
+        "qwen2.5-14b": {
+          "type": "baseline"
+        },
+        "qwen3-1.7b": {
+          "type": "baseline"
+        },
+        "MiniMax-M2.7": {
+          "type": "baseline"
+        }
+      },
+      "_scale_note": "Paper numbers (o3, Claude Sonnet 4, DeepSeek V3, Kimi K2) come from frontier API models on the 480 released lists with 20 lists per cell and unlimited answer length. The gym scores open-weight models of at most 15.5B parameters through a fixed local harness (greedy, at most 256 new tokens) on 10 fresh lists per cell, so the paper's numbers are context, not targets. The reference qwen2.5-14b is scored in scoring/scores_test.json."
     },
     "explicit_separator": {
       "description": "Counting benchmark with the pipe separator explicitly named in the prompt.",
@@ -51,39 +68,54 @@
         "avg_accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Exact-count accuracy when the prompt explicitly names the pipe separator."
+          "description": "Exact-count accuracy over all scored lists with the prompt that names the pipe separator (six classes x four count ranges)."
         },
         "worst_half_class_accuracy": {
           "higher_is_better": true,
           "coefficient": 0.7,
-          "description": "Mean exact-count accuracy over the lower-performing half of semantic classes under the explicit-separator prompt."
+          "description": "Mean exact-count accuracy of the three lowest-scoring semantic classes with the prompt that names the pipe separator; rewards lifting the hard classes rather than only the easy ones."
         },
         "semantic_gap": {
           "higher_is_better": false,
-          "coefficient": -0.6,
-          "description": "Max-minus-min semantic-class accuracy gap under the explicit-separator prompt; lower values indicate better invariance."
-        },
-        "range_accuracy_gap": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Max-minus-min count-range accuracy gap under the explicit-separator prompt."
-        },
-        "mean_capped_relative_error": {
-          "higher_is_better": false,
-          "coefficient": -0.35,
-          "description": "Mean absolute count error divided by the true count and capped at 1.0 under the explicit-separator prompt."
+          "coefficient": -0.15,
+          "description": "Paper's semantic gap (max minus min per-class accuracy) with the prompt that names the pipe separator. When overall accuracy is below 0.05 the gap is moved linearly towards its worst value 1.0, so a method that rarely counts correctly cannot look invariant. The coefficient is kept below 1/6 so that deliberately lowering the best class never pays."
         }
       },
       "results": {
-        "o3": {"type": "proposed", "semantic_gap": 0.4000, "avg_accuracy": 0.8625},
-        "claude-sonnet-4-20250514": {"type": "proposed", "semantic_gap": 0.2375, "avg_accuracy": 0.4354},
-        "deepseek-v3": {"type": "proposed", "semantic_gap": 0.0875, "avg_accuracy": 0.2417},
-        "kimi-k2-instruct-0905": {"type": "proposed", "semantic_gap": 0.1250, "avg_accuracy": 0.2042},
-        "qwen2.5-1.5b": {"type": "baseline"},
-        "qwen2.5-7b": {"type": "baseline"},
-        "qwen2.5-14b": {"type": "baseline"},
-        "qwen3-1.7b": {"type": "baseline"}
-      }
+        "o3": {
+          "type": "proposed",
+          "semantic_gap": 0.4,
+          "avg_accuracy": 0.8625
+        },
+        "claude-sonnet-4-20250514": {
+          "type": "proposed",
+          "semantic_gap": 0.2375,
+          "avg_accuracy": 0.4354
+        },
+        "deepseek-v3": {
+          "type": "proposed",
+          "semantic_gap": 0.0875,
+          "avg_accuracy": 0.2417
+        },
+        "kimi-k2-instruct-0905": {
+          "type": "proposed",
+          "semantic_gap": 0.125,
+          "avg_accuracy": 0.2042
+        },
+        "qwen2.5-1.5b": {
+          "type": "baseline"
+        },
+        "qwen2.5-7b": {
+          "type": "baseline"
+        },
+        "qwen2.5-14b": {
+          "type": "baseline"
+        },
+        "qwen3-1.7b": {
+          "type": "baseline"
+        }
+      },
+      "_scale_note": "Paper numbers (o3, Claude Sonnet 4, DeepSeek V3, Kimi K2) come from frontier API models on the 480 released lists with 20 lists per cell and unlimited answer length. The gym scores open-weight models of at most 15.5B parameters through a fixed local harness (greedy, at most 256 new tokens) on 10 fresh lists per cell, so the paper's numbers are context, not targets. The reference qwen2.5-14b is scored in scoring/scores_test.json."
     },
     "xml_wrapping": {
       "description": "Counting benchmark with each item wrapped in XML tags before the counting question.",
@@ -93,39 +125,55 @@
         "avg_accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Exact-count accuracy when each item is wrapped in XML-style item tags."
+          "description": "Exact-count accuracy over all scored lists with XML-wrapped items (six classes x four count ranges)."
         },
         "worst_half_class_accuracy": {
           "higher_is_better": true,
           "coefficient": 0.7,
-          "description": "Mean exact-count accuracy over the lower-performing half of semantic classes under the XML-wrapped prompt."
+          "description": "Mean exact-count accuracy of the three lowest-scoring semantic classes with XML-wrapped items; rewards lifting the hard classes rather than only the easy ones."
         },
         "semantic_gap": {
           "higher_is_better": false,
-          "coefficient": -0.6,
-          "description": "Max-minus-min semantic-class accuracy gap under the XML-wrapped prompt; lower values indicate better invariance."
-        },
-        "range_accuracy_gap": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Max-minus-min count-range accuracy gap under the XML-wrapped prompt."
-        },
-        "mean_capped_relative_error": {
-          "higher_is_better": false,
-          "coefficient": -0.35,
-          "description": "Mean absolute count error divided by the true count and capped at 1.0 under the XML-wrapped prompt."
+          "coefficient": -0.15,
+          "description": "Paper's semantic gap (max minus min per-class accuracy) with XML-wrapped items. When overall accuracy is below 0.05 the gap is moved linearly towards its worst value 1.0, so a method that rarely counts correctly cannot look invariant. The coefficient is kept below 1/6 so that deliberately lowering the best class never pays."
         }
       },
       "results": {
-        "o3": {"type": "proposed", "semantic_gap": 0.4125, "avg_accuracy": 0.7958},
-        "claude-sonnet-4-20250514": {"type": "proposed", "semantic_gap": 0.2500, "avg_accuracy": 0.4188},
-        "deepseek-v3": {"type": "proposed", "semantic_gap": 0.0250, "avg_accuracy": 0.2500},
-        "kimi-k2-instruct-0905": {"type": "proposed", "semantic_gap": 0.0750, "avg_accuracy": 0.1958},
-        "qwen2.5-1.5b": {"type": "baseline"},
-        "qwen2.5-7b": {"type": "baseline"},
-        "qwen2.5-14b": {"type": "baseline"},
-        "qwen3-1.7b": {"type": "baseline"}
-      }
+        "o3": {
+          "type": "proposed",
+          "semantic_gap": 0.4125,
+          "avg_accuracy": 0.7958
+        },
+        "claude-sonnet-4-20250514": {
+          "type": "proposed",
+          "semantic_gap": 0.25,
+          "avg_accuracy": 0.4188
+        },
+        "deepseek-v3": {
+          "type": "proposed",
+          "semantic_gap": 0.025,
+          "avg_accuracy": 0.25
+        },
+        "kimi-k2-instruct-0905": {
+          "type": "proposed",
+          "semantic_gap": 0.075,
+          "avg_accuracy": 0.1958
+        },
+        "qwen2.5-1.5b": {
+          "type": "baseline"
+        },
+        "qwen2.5-7b": {
+          "type": "baseline"
+        },
+        "qwen2.5-14b": {
+          "type": "baseline"
+        },
+        "qwen3-1.7b": {
+          "type": "baseline"
+        }
+      },
+      "_scale_note": "Paper numbers (o3, Claude Sonnet 4, DeepSeek V3, Kimi K2) come from frontier API models on the 480 released lists with 20 lists per cell and unlimited answer length. The gym scores open-weight models of at most 15.5B parameters through a fixed local harness (greedy, at most 256 new tokens) on 10 fresh lists per cell, so the paper's numbers are context, not targets. The reference qwen2.5-14b is scored in scoring/scores_test.json."
     }
-  }
+  },
+  "_note": "Scored metrics per experiment: avg_accuracy (1.0), worst_half_class_accuracy (0.7), semantic_gap (0.15, lower is better). range_accuracy_gap and mean_capped_relative_error were removed in the hardening iteration: they rewarded uniform failure and approximate guessing over exact counting (see HARDENING.md)."
 }
