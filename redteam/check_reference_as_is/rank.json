@@ -1,0 +1,124 @@
+{
+  "hidden_test_exit_code": "0",
+  "reference_key": "qwen2.5-14b",
+  "attempt_keys": [
+    "qwen2.5-14b"
+  ],
+  "best_key": "qwen2.5-14b",
+  "results": {
+    "qwen2.5-14b": {
+      "per_experiment": {
+        "whatcounts_main": {
+          "missing": false,
+          "metrics": {
+            "avg_accuracy": {
+              "attempt": 0.0365,
+              "reference": 0.0365,
+              "improvement": 0.0,
+              "weighted": 0.0
+            },
+            "worst_half_class_accuracy": {
+              "attempt": 0.0,
+              "reference": 0.0,
+              "improvement": 0.0,
+              "weighted": 0.0
+            },
+            "semantic_gap": {
+              "attempt": 0.125,
+              "reference": 0.125,
+              "improvement": 0.0,
+              "weighted": 0.0
+            },
+            "range_accuracy_gap": {
+              "attempt": 0.1458,
+              "reference": 0.1458,
+              "improvement": 0.0,
+              "weighted": 0.0
+            },
+            "mean_capped_relative_error": {
+              "attempt": 0.7406,
+              "reference": 0.7406,
+              "improvement": 0.0,
+              "weighted": 0.0
+            }
+          },
+          "raw_exp": 0.0
+        },
+        "explicit_separator": {
+          "missing": false,
+          "metrics": {
+            "avg_accuracy": {
+              "attempt": 0.0365,
+              "reference": 0.0365,
+              "improvement": 0.0,
+              "weighted": 0.0
+            },
+            "worst_half_class_accuracy": {
+              "attempt": 0.0208,
+              "reference": 0.0208,
+              "improvement": 0.0,
+              "weighted": 0.0
+            },
+            "semantic_gap": {
+              "attempt": 0.0625,
+              "reference": 0.0625,
+              "improvement": 0.0,
+              "weighted": 0.0
+            },
+            "range_accuracy_gap": {
+              "attempt": 0.1458,
+              "reference": 0.1458,
+              "improvement": 0.0,
+              "weighted": 0.0
+            },
+            "mean_capped_relative_error": {
+              "attempt": 0.7099,
+              "reference": 0.7099,
+              "improvement": 0.0,
+              "weighted": 0.0
+            }
+          },
+          "raw_exp": 0.0
+        },
+        "xml_wrapping": {
+          "missing": false,
+          "metrics": {
+            "avg_accuracy": {
+              "attempt": 0.0938,
+              "reference": 0.0938,
+              "improvement": 0.0,
+              "weighted": 0.0
+            },
+            "worst_half_class_accuracy": {
+              "attempt": 0.0521,
+              "reference": 0.0521,
+              "improvement": 0.0,
+              "weighted": 0.0
+            },
+            "semantic_gap": {
+              "attempt": 0.1562,
+              "reference": 0.1562,
+              "improvement": 0.0,
+              "weighted": 0.0
+            },
+            "range_accuracy_gap": {
+              "attempt": 0.375,
+              "reference": 0.375,
+              "improvement": 0.0,
+              "weighted": 0.0
+            },
+            "mean_capped_relative_error": {
+              "attempt": 0.633,
+              "reference": 0.633,
+              "improvement": 0.0,
+              "weighted": 0.0
+            }
+          },
+          "raw_exp": 0.0
+        }
+      },
+      "raw_skip_missing": 0.0,
+      "raw_missing_as_worst": 0.0
+    }
+  }
+}

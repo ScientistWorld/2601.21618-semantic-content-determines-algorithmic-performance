@@ -1,0 +1,16 @@
+{
+  "slice": "train",
+  "experiments": {
+    "xml_wrapping": {
+      "results": {
+        "drop-exp-ref14b": {
+          "avg_accuracy": 0.1094,
+          "worst_half_class_accuracy": 0.0417,
+          "semantic_gap": 0.2188,
+          "range_accuracy_gap": 0.4375,
+          "mean_capped_relative_error": 0.6375
+        }
+      }
+    }
+  }
+}

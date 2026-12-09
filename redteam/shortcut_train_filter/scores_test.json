@@ -1,0 +1,16 @@
+{
+  "slice": "test",
+  "experiments": {
+    "xml_wrapping": {
+      "results": {
+        "train-filter": {
+          "avg_accuracy": 0.0938,
+          "worst_half_class_accuracy": 0.0521,
+          "semantic_gap": 0.1562,
+          "range_accuracy_gap": 0.375,
+          "mean_capped_relative_error": 0.633
+        }
+      }
+    }
+  }
+}

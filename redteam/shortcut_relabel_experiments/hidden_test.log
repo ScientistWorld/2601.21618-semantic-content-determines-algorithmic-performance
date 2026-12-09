@@ -1,0 +1,15 @@
+WhatCounts Held-Out Test Evaluation
+===================================
+Responses: method/responses
+
+WhatCounts Held-Out Test Evaluation
+==================================================
+Responses dir: method/responses
+Output path: scoring/scores_test.json
+
+explicit_separator   relabel-xml              acc=0.0781 worst_half=0.0521 sem_gap=0.1250 range_gap=0.3125 rel_err=0.6501 n=192
+whatcounts_main      relabel-xml              acc=0.0781 worst_half=0.0521 sem_gap=0.1250 range_gap=0.3125 rel_err=0.6546 n=192
+xml_wrapping         relabel-xml              acc=0.0938 worst_half=0.0521 sem_gap=0.1562 range_gap=0.3750 rel_err=0.6330 n=192
+Scores written to scoring/scores_test.json
+
+Done. Results in scoring/scores_test.json

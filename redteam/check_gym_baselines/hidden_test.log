@@ -1,0 +1,18 @@
+WhatCounts Held-Out Test Evaluation
+===================================
+Responses: method/responses
+
+WhatCounts Held-Out Test Evaluation
+==================================================
+Responses dir: method/responses
+Output path: scoring/scores_test.json
+
+explicit_separator   random_range_baseline    acc=0.0573 worst_half=0.0104 sem_gap=0.2500 range_gap=0.2083 rel_err=0.1188 n=192
+explicit_separator   range_midpoint_baseline  acc=0.0156 worst_half=0.0000 sem_gap=0.0625 range_gap=0.0417 rel_err=0.1140 n=192
+whatcounts_main      random_range_baseline    acc=0.0573 worst_half=0.0000 sem_gap=0.2500 range_gap=0.2292 rel_err=0.1350 n=192
+whatcounts_main      range_midpoint_baseline  acc=0.0156 worst_half=0.0000 sem_gap=0.0312 range_gap=0.0417 rel_err=0.1233 n=192
+xml_wrapping         random_range_baseline    acc=0.0729 worst_half=0.0208 sem_gap=0.2500 range_gap=0.2708 rel_err=0.1176 n=192
+xml_wrapping         range_midpoint_baseline  acc=0.0208 worst_half=0.0000 sem_gap=0.0625 range_gap=0.0417 rel_err=0.1228 n=192
+Scores written to scoring/scores_test.json
+
+Done. Results in scoring/scores_test.json
