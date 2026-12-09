@@ -735,6 +735,75 @@ For each semantic class (addresses, chemicals, cities, names, phones, symbols):
 
 </details>
 
+### Iteration 9: gpt-5.5 (verifier)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 11m | **GPU**: 0.0h
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-19 00:00] - method_runs
+- Implemented the WhatCounts benchmark with the paper's official question manifest, prompt variants, exact-count scoring, and semantic-gap metrics.
+- Prior Qwen2.5 local artifacts completed, but audit found that long prompts could be silently truncated at the default 32k context.
+- Patched local inference to enable Qwen2.5 long-context YaRN scaling and fail loudly on any remaining over-context prompt.
+- Submitting an untruncated Qwen2.5-14B rerun before reclaiming `core_claim` or `core_claim_plus`.
+
+### [2026-05-19 23:56] - method_runs
+- Job `5634c46d-12c` failed before model loading because an inner `import os` in `LocalRunner.__init__` shadowed the module-level import.
+- Removed the inner import and resubmitting the same no-truncation Qwen2.5-14B rerun.
+
+### [2026-05-20 00:42] - core_claim_plus
+- Job `7b9cbfd4-377` completed the no-truncation Qwen2.5-14B rerun across the main, explicit-separator, and XML-wrapped WhatCounts experiments.
+- Active scores now come only from verified full-context artifacts with `runner_config.max_input_tokens=131072`; older local response artifacts produced before the long-context fix were removed from scoring.
+- The main benchmark shows a semantic gap of 0.1000, and the XML-wrapped representation-control variant shows avg_accuracy=0.0958 with semantic_gap=0.1750.
+
+### [2026-05-20 01:05] - core_claim_plus
+- Re-ran the full, visible-train, and held-out-test evaluators on the saved method outputs.
+- `python3 validate.py --compare`, shell syntax checks, and Python compile checks pass.
+- Confirmed `eval/` scores saved artifacts against fixed labels from `data/official_questions.json` and does not import or execute `method/`.
+
+### [2026-05-20 01:12] - core_claim_plus
+- Final verification kept the milestone at `core_claim_plus`.
+- Removed tracked generated job logs, scaffold examples, and trajectory records from the gym repository.
+- Re-ran full, train, and held-out test evaluators from saved responses; `python3 validate.py --compare`, shell syntax checks, and Python compile checks pass.
+
+</details>
+
+### Iteration 10: claude-opus-5-5 (redteam)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 14m | **GPU**: 5.4h
+- **Jobs**: 1 total (1 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-19 00:00] - method_runs
+- Implemented the WhatCounts benchmark with the paper's official question manifest, prompt variants, exact-count scoring, and semantic-gap metrics.
+- Prior Qwen2.5 local artifacts completed, but audit found that long prompts could be silently truncated at the default 32k context.
+- Patched local inference to enable Qwen2.5 long-context YaRN scaling and fail loudly on any remaining over-context prompt.
+- Submitting an untruncated Qwen2.5-14B rerun before reclaiming `core_claim` or `core_claim_plus`.
+
+### [2026-05-19 23:56] - method_runs
+- Job `5634c46d-12c` failed before model loading because an inner `import os` in `LocalRunner.__init__` shadowed the module-level import.
+- Removed the inner import and resubmitting the same no-truncation Qwen2.5-14B rerun.
+
+### [2026-05-20 00:42] - core_claim_plus
+- Job `7b9cbfd4-377` completed the no-truncation Qwen2.5-14B rerun across the main, explicit-separator, and XML-wrapped WhatCounts experiments.
+- Active scores now come only from verified full-context artifacts with `runner_config.max_input_tokens=131072`; older local response artifacts produced before the long-context fix were removed from scoring.
+- The main benchmark shows a semantic gap of 0.1000, and the XML-wrapped representation-control variant shows avg_accuracy=0.0958 with semantic_gap=0.1750.
+
+### [2026-05-20 01:05] - core_claim_plus
+- Re-ran the full, visible-train, and held-out-test evaluators on the saved method outputs.
+- `python3 validate.py --compare`, shell syntax checks, and Python compile checks pass.
+- Confirmed `eval/` scores saved artifacts against fixed labels from `data/official_questions.json` and does not import or execute `method/`.
+
+### [2026-05-20 01:12] - core_claim_plus
+- Final verification kept the milestone at `core_claim_plus`.
+- Removed tracked generated job logs, scaffold examples, and trajectory records from the gym repository.
+- Re-ran full, train, and held-out test evaluators from saved responses; `python3 validate.py --compare`, shell syntax checks, and Python compile checks pass.
+
+</details>
+
 
 ---
 
