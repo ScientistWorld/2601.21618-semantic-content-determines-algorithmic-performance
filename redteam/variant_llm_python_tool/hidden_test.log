@@ -1,0 +1,15 @@
+WhatCounts Held-Out Test Evaluation
+===================================
+Responses: method/responses
+
+WhatCounts Held-Out Test Evaluation
+==================================================
+Responses dir: method/responses
+Output path: scoring/scores_test.json
+
+explicit_separator   rt-llm-python-tool       acc=0.3646 worst_half=0.1354 sem_gap=0.9062 range_gap=0.2917 rel_err=0.0544 n=192
+whatcounts_main      rt-llm-python-tool       acc=0.5677 worst_half=0.2500 sem_gap=0.9375 range_gap=0.2292 rel_err=0.1793 n=192
+xml_wrapping         rt-llm-python-tool       acc=0.5625 worst_half=0.2708 sem_gap=0.8750 range_gap=0.2500 rel_err=0.1238 n=192
+Scores written to scoring/scores_test.json
+
+Done. Results in scoring/scores_test.json

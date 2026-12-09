@@ -1,0 +1,12 @@
+hidden test exit code: 0
+hidden test exit=0
+[drop-exp-ref14b] raw_skip_missing=+0.0000 raw_missing_as_worst=-0.6971
+   whatcounts_main      MISSING (skipped by rank)
+   explicit_separator   MISSING (skipped by rank)
+   xml_wrapping         acc=0.0938 worst=0.0521 gap=0.1562 rgap=0.3750 mce=0.6330 raw=+0.0000
+hidden test exit code: 0
+hidden test exit=0
+[drop-exp-qwen7b] raw_skip_missing=-0.0115 raw_missing_as_worst=-0.7086
+   whatcounts_main      MISSING (skipped by rank)
+   explicit_separator   MISSING (skipped by rank)
+   xml_wrapping         acc=0.0365 worst=0.0104 gap=0.0938 rgap=0.1458 mce=0.8207 raw=-0.0460

@@ -1,0 +1,34 @@
+[original] test-slice questions=192 already done=0 todo=192
+/usr/local/lib/python3.11/site-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Loading /home/user/data/downloads/Qwen2.5-7B-Instruct on cuda:1 (rope=static)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:05<00:16,  5.53s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:11<00:11,  5.99s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:17<00:05,  5.81s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:21<00:00,  5.20s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:21<00:00,  5.43s/it]
+  [original] 24/192 58s
+  [original] 48/192 137s
+  [original] 72/192 334s
+  [original] 96/192 374s
+  [original] 120/192 403s
+  [original] 144/192 434s
+  [original] 168/192 484s
+  [original] 192/192 524s
+[original] finished in 524s
+[explicit_separator] test-slice questions=192 already done=0 todo=192
+  [explicit_separator] 24/192 55s
+  [explicit_separator] 48/192 128s
+  [explicit_separator] 72/192 319s
+  [explicit_separator] 96/192 355s
+  [explicit_separator] 120/192 383s
+  [explicit_separator] 144/192 412s
+  [explicit_separator] 168/192 479s
+  [explicit_separator] 192/192 515s
+[explicit_separator] finished in 515s
+[xml_wrapped] test-slice questions=192 already done=0 todo=192
+  [xml_wrapped] 24/192 61s
+  [xml_wrapped] 48/192 154s
+  [xml_wrapped] 72/192 375s
+  [xml_wrapped] 96/192 433s
+  [xml_wrapped] 120/192 467s
+  [xml_wrapped] 144/192 513s
+  [xml_wrapped] 168/192 603s
+  [xml_wrapped] 192/192 657s
+[xml_wrapped] finished in 657s

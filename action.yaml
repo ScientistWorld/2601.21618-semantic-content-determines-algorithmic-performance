@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 2
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Red-team audit: Qwen2.5-14B greedy rerun + 3 sampled seeds, weaker 7B/1.5B, dynamic-YaRN fix, LLM+Python-tool variant, each on the hidden test slice, then hidden-test scoring in sandboxes (~1-2h)."

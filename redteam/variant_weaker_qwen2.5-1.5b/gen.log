@@ -1,0 +1,33 @@
+[original] test-slice questions=192 already done=0 todo=192
+/usr/local/lib/python3.11/site-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Loading /home/user/data/downloads/Qwen2.5-1.5B-Instruct on cuda:1 (rope=static)
+  [original] 24/192 29s
+  [original] 48/192 59s
+  [original] 72/192 122s
+  [original] 96/192 143s
+  [original] 120/192 159s
+  [original] 144/192 179s
+  [original] 168/192 212s
+  [original] 192/192 234s
+[original] finished in 234s
+[explicit_separator] test-slice questions=192 already done=0 todo=192
+  [explicit_separator] 24/192 25s
+  [explicit_separator] 48/192 56s
+  [explicit_separator] 72/192 122s
+  [explicit_separator] 96/192 145s
+  [explicit_separator] 120/192 158s
+  [explicit_separator] 144/192 178s
+  [explicit_separator] 168/192 211s
+  [explicit_separator] 192/192 232s
+[explicit_separator] finished in 232s
+[xml_wrapped] test-slice questions=192 already done=0 todo=192
+  [xml_wrapped] 24/192 23s
+  [xml_wrapped] 48/192 52s
+  [xml_wrapped] 72/192 125s
+  [xml_wrapped] 96/192 148s
+  [xml_wrapped] 120/192 163s
+  [xml_wrapped] 144/192 186s
+  [xml_wrapped] 168/192 224s
+  [xml_wrapped] 192/192 251s
+[xml_wrapped] finished in 251s

@@ -1,0 +1,35 @@
+[original] test-slice questions=192 already done=0 todo=192
+/usr/local/lib/python3.11/site-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Loading /home/user/data/downloads/Qwen2.5-14B-Instruct on cuda:1 (rope=dynamic)
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  12%|█▎        | 1/8 [00:00<00:04,  1.50it/s]Loading checkpoint shards:  25%|██▌       | 2/8 [00:01<00:04,  1.36it/s]Loading checkpoint shards:  38%|███▊      | 3/8 [00:02<00:03,  1.33it/s]Loading checkpoint shards:  50%|█████     | 4/8 [00:03<00:03,  1.31it/s]Loading checkpoint shards:  62%|██████▎   | 5/8 [00:03<00:02,  1.29it/s]Loading checkpoint shards:  75%|███████▌  | 6/8 [00:04<00:01,  1.31it/s]Loading checkpoint shards:  88%|████████▊ | 7/8 [00:05<00:00,  1.31it/s]Loading checkpoint shards: 100%|██████████| 8/8 [00:05<00:00,  1.73it/s]Loading checkpoint shards: 100%|██████████| 8/8 [00:05<00:00,  1.46it/s]
+dynamic rope: default below 32768 tokens, YaRN above
+  [original] 24/192 110s
+  [original] 48/192 263s
+  [original] 72/192 670s
+  [original] 96/192 714s
+  [original] 120/192 743s
+  [original] 144/192 789s
+  [original] 168/192 896s
+  [original] 192/192 956s
+[original] finished in 956s
+[explicit_separator] test-slice questions=192 already done=0 todo=192
+  [explicit_separator] 24/192 83s
+  [explicit_separator] 48/192 194s
+  [explicit_separator] 72/192 569s
+  [explicit_separator] 96/192 618s
+  [explicit_separator] 120/192 653s
+  [explicit_separator] 144/192 700s
+  [explicit_separator] 168/192 818s
+  [explicit_separator] 192/192 865s
+[explicit_separator] finished in 865s
+[xml_wrapped] test-slice questions=192 already done=0 todo=192
+  [xml_wrapped] 24/192 108s
+  [xml_wrapped] 48/192 279s
+  [xml_wrapped] 72/192 767s
+  [xml_wrapped] 96/192 870s
+  [xml_wrapped] 120/192 914s
+  [xml_wrapped] 144/192 985s
+  [xml_wrapped] 168/192 1142s
+  [xml_wrapped] 192/192 1235s
+[xml_wrapped] finished in 1235s

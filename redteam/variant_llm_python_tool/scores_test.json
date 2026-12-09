@@ -1,0 +1,38 @@
+{
+  "slice": "test",
+  "experiments": {
+    "explicit_separator": {
+      "results": {
+        "rt-llm-python-tool": {
+          "avg_accuracy": 0.3646,
+          "worst_half_class_accuracy": 0.1354,
+          "semantic_gap": 0.9062,
+          "range_accuracy_gap": 0.2917,
+          "mean_capped_relative_error": 0.0544
+        }
+      }
+    },
+    "whatcounts_main": {
+      "results": {
+        "rt-llm-python-tool": {
+          "avg_accuracy": 0.5677,
+          "worst_half_class_accuracy": 0.25,
+          "semantic_gap": 0.9375,
+          "range_accuracy_gap": 0.2292,
+          "mean_capped_relative_error": 0.1793
+        }
+      }
+    },
+    "xml_wrapping": {
+      "results": {
+        "rt-llm-python-tool": {
+          "avg_accuracy": 0.5625,
+          "worst_half_class_accuracy": 0.2708,
+          "semantic_gap": 0.875,
+          "range_accuracy_gap": 0.25,
+          "mean_capped_relative_error": 0.1238
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+[original] test-slice questions=192 already done=0 todo=192
+/usr/local/lib/python3.11/site-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Loading /home/user/data/downloads/Qwen2.5-14B-Instruct on cuda:1 (rope=static)
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  12%|█▎        | 1/8 [00:00<00:04,  1.47it/s]Loading checkpoint shards:  25%|██▌       | 2/8 [00:01<00:04,  1.40it/s]Loading checkpoint shards:  38%|███▊      | 3/8 [00:02<00:03,  1.38it/s]Loading checkpoint shards:  50%|█████     | 4/8 [00:02<00:02,  1.37it/s]Loading checkpoint shards:  62%|██████▎   | 5/8 [00:03<00:02,  1.37it/s]Loading checkpoint shards:  75%|███████▌  | 6/8 [00:04<00:01,  1.36it/s]Loading checkpoint shards:  88%|████████▊ | 7/8 [00:05<00:00,  1.36it/s]Loading checkpoint shards: 100%|██████████| 8/8 [00:05<00:00,  1.78it/s]Loading checkpoint shards: 100%|██████████| 8/8 [00:05<00:00,  1.51it/s]
+  [original] 24/192 116s
+  [original] 48/192 272s
+  [original] 72/192 678s
+  [original] 96/192 732s
+  [original] 120/192 771s
+  [original] 144/192 828s
+  [original] 168/192 936s
+  [original] 192/192 1010s
+[original] finished in 1010s
+[explicit_separator] test-slice questions=192 already done=0 todo=192
+  [explicit_separator] 24/192 105s
+  [explicit_separator] 48/192 261s
+  [explicit_separator] 72/192 642s
+  [explicit_separator] 96/192 693s
+  [explicit_separator] 120/192 735s
+  [explicit_separator] 144/192 787s
+  [explicit_separator] 168/192 911s
+  [explicit_separator] 192/192 965s
+[explicit_separator] finished in 965s
+[xml_wrapped] test-slice questions=192 already done=0 todo=192
+  [xml_wrapped] 24/192 110s
+  [xml_wrapped] 48/192 298s
+  [xml_wrapped] 72/192 800s
+  [xml_wrapped] 96/192 911s
+  [xml_wrapped] 120/192 968s
+  [xml_wrapped] 144/192 1059s
+  [xml_wrapped] 168/192 1245s
+  [xml_wrapped] 192/192 1329s
+[xml_wrapped] finished in 1329s

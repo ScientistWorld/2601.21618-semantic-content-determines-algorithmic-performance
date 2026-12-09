@@ -1,0 +1,16 @@
+{
+  "slice": "test",
+  "experiments": {
+    "xml_wrapping": {
+      "results": {
+        "drop-exp-qwen7b": {
+          "avg_accuracy": 0.0365,
+          "worst_half_class_accuracy": 0.0104,
+          "semantic_gap": 0.0938,
+          "range_accuracy_gap": 0.1458,
+          "mean_capped_relative_error": 0.8207
+        }
+      }
+    }
+  }
+}

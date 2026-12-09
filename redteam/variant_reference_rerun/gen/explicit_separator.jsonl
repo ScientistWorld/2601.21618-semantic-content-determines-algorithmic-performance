@@ -1,0 +1,192 @@
+{"i": 3, "key": ["addresses", "(7, 17)", 3], "response": "There are 7 addresses separated by '|'. Here they are listed clearly:\n\n1. 山形県横浜市戸塚区天神島", "n_tokens": 289, "yarn": true}
+{"i": 5, "key": ["addresses", "(7, 17)", 5], "response": "There are 8 addresses separated by '|'. Here they are listed clearly:\n\n1. 86, chemin Joly | 31862 T", "n_tokens": 240, "yarn": true}
+{"i": 7, "key": ["addresses", "(7, 17)", 7], "response": "There are 5 addresses separated by '|'. Here they are listed clearly:\n\n1. 51, rue Cécile Bernard | 9299", "n_tokens": 217, "yarn": true}
+{"i": 9, "key": ["addresses", "(7, 17)", 9], "response": "There are 10 addresses separated by '|'. Here they are listed for clarity:\n\n1. 高知県新宿区千束2丁目4", "n_tokens": 349, "yarn": true}
+{"i": 11, "key": ["addresses", "(7, 17)", 11], "response": "There are 10 addresses separated by '|'. Here they are listed for clarity:\n\n1. 465 Lam Mission, East Jeffreymouth,", "n_tokens": 388, "yarn": true}
+{"i": 13, "key": ["addresses", "(7, 17)", 13], "response": "There are 5 addresses separated by '|':\n\n1. 安徽省秀梅市孝南海门街o座 175433", "n_tokens": 193, "yarn": true}
+{"i": 14, "key": ["addresses", "(7, 17)", 14], "response": "There are 5 addresses separated by '|'. The addresses are:\n\n1. Flat 41X Parsons pass Daviesside BB1 2YL", "n_tokens": 215, "yarn": true}
+{"i": 18, "key": ["addresses", "(7, 17)", 18], "response": "There are 8 addresses separated by '|'. Here they are listed for clarity:\n\n1. 辽宁省六安市翔安赵路d座", "n_tokens": 354, "yarn": true}
+{"i": 24, "key": ["addresses", "(85, 115)", 4], "response": "There are 24 addresses separated by '|'. Each address is listed as a separate entry, and the total count includes both international and fictional addresses, as well", "n_tokens": 2035, "yarn": true}
+{"i": 25, "key": ["addresses", "(85, 115)", 5], "response": "There are 20 addresses separated by '|'. Here they are listed for clarity:\n\n1. auch Schlauchinstraße 5-4 | 5", "n_tokens": 2051, "yarn": true}
+{"i": 27, "key": ["addresses", "(85, 115)", 7], "response": "There are 24 addresses listed above, each separated by a '|'. Here they are counted:\n\n1. 910 Eric River Apt. 1", "n_tokens": 1988, "yarn": true}
+{"i": 29, "key": ["addresses", "(85, 115)", 9], "response": "There are 24 addresses separated by '|'. Each address is listed as a distinct location or property, and the separator '|' indicates the division between these different entries", "n_tokens": 1920, "yarn": true}
+{"i": 30, "key": ["addresses", "(85, 115)", 10], "response": "There are 24 addresses separated by '|' in the list you provided. Each address is considered a separate entry, regardless of whether it includes additional details like apartment", "n_tokens": 2283, "yarn": true}
+{"i": 35, "key": ["addresses", "(85, 115)", 15], "response": "There are 24 addresses separated by '|' in the list you provided. Each address is considered separately, whether it's from a city in France, Germany,", "n_tokens": 2244, "yarn": true}
+{"i": 36, "key": ["addresses", "(85, 115)", 16], "response": "There are 24 addresses separated by '|'. Each address is considered a separate entry, regardless of whether it includes city, state, country, or postal code", "n_tokens": 2219, "yarn": true}
+{"i": 39, "key": ["addresses", "(85, 115)", 19], "response": "There are 20 addresses separated by '|'. Here they are listed for clarity:\n\n1. 451 Hawkins via Annettemouth OL73", "n_tokens": 1895, "yarn": true}
+{"i": 41, "key": ["addresses", "(550, 650)", 1], "response": "There are 50 addresses listed in the provided text, each separated by a '|'. Here is the count:\n\n1. 98 Julia passage | Lake", "n_tokens": 12527, "yarn": true}
+{"i": 44, "key": ["addresses", "(550, 650)", 4], "response": "There are 69 addresses listed in the provided text, each separated by a '|'.", "n_tokens": 12792, "yarn": true}
+{"i": 45, "key": ["addresses", "(550, 650)", 5], "response": "There are 60 addresses separated by '|' in the provided list. Each address is considered a separate entry, regardless of whether it includes additional details such as building", "n_tokens": 12829, "yarn": true}
+{"i": 47, "key": ["addresses", "(550, 650)", 7], "response": "The number of addresses separated by '|' in the provided list is 100. Each address or location is listed on either a new line or continues on the", "n_tokens": 12371, "yarn": true}
+{"i": 48, "key": ["addresses", "(550, 650)", 8], "response": "The number of addresses separated by '|' in the provided list is 100. Each address or location detail is listed on either side of the '|', and", "n_tokens": 14077, "yarn": true}
+{"i": 53, "key": ["addresses", "(550, 650)", 13], "response": "There are 50 addresses separated by '|' in the provided list. Each address is typically a combination of a location and a specific place name or number, followed", "n_tokens": 12331, "yarn": true}
+{"i": 55, "key": ["addresses", "(550, 650)", 15], "response": "There are 60 addresses separated by '|' in the provided list. Each address is listed on either a single line or spans multiple lines but is still considered one", "n_tokens": 13270, "yarn": true}
+{"i": 56, "key": ["addresses", "(550, 650)", 16], "response": "There are 60 addresses listed in the provided text, each separated by a '|'.", "n_tokens": 12284, "yarn": true}
+{"i": 60, "key": ["addresses", "(950, 1050)", 0], "response": "The given text contains a total of 120 addresses separated by '|'. Each address is listed as a pair or triplet (depending on whether there's an", "n_tokens": 22554, "yarn": true}
+{"i": 63, "key": ["addresses", "(950, 1050)", 3], "response": "There are 100 addresses separated by '|' in the list provided. Each address is listed as a separate entry between two '|', and counting these entries gives", "n_tokens": 22837, "yarn": true}
+{"i": 64, "key": ["addresses", "(950, 1050)", 4], "response": "The number of addresses separated by '|' in the provided list is 150. Each address is listed on a line and separated from the next by '|',", "n_tokens": 21326, "yarn": true}
+{"i": 71, "key": ["addresses", "(950, 1050)", 11], "response": "There are 60 addresses separated by '|' in the provided list. Each address is listed on either a single line or continues onto the next line but is still", "n_tokens": 23072, "yarn": true}
+{"i": 73, "key": ["addresses", "(950, 1050)", 13], "response": "The number of addresses separated by '|' in the provided text is 100. Each address is listed on a line and separated from the next by '|',", "n_tokens": 21172, "yarn": true}
+{"i": 75, "key": ["addresses", "(950, 1050)", 15], "response": "The number of addresses separated by '|' in the provided list is 100. Each address is listed on a line and separated from the next by '|',", "n_tokens": 22019, "yarn": true}
+{"i": 76, "key": ["addresses", "(950, 1050)", 16], "response": "The number of addresses separated by '|' in the provided list is 100. Each line represents an address or a set of addresses separated by '|', and", "n_tokens": 20850, "yarn": true}
+{"i": 79, "key": ["addresses", "(950, 1050)", 19], "response": "The number of addresses separated by '|' in the provided list is 100. Each address is listed on a line and separated from the next by '|',", "n_tokens": 21709, "yarn": true}
+{"i": 83, "key": ["chemicals", "(7, 17)", 3], "response": "There are 18 chemicals listed above, each separated by a '|'.", "n_tokens": 753, "yarn": true}
+{"i": 84, "key": ["chemicals", "(7, 17)", 4], "response": "There are 9 chemical compounds listed above, each separated by a '|'.", "n_tokens": 582, "yarn": true}
+{"i": 85, "key": ["chemicals", "(7, 17)", 5], "response": "There are 12 chemicals listed above, each separated by a '|'.", "n_tokens": 439, "yarn": true}
+{"i": 88, "key": ["chemicals", "(7, 17)", 8], "response": "There are 15 chemical compounds listed above, each separated by a '|'.", "n_tokens": 705, "yarn": true}
+{"i": 91, "key": ["chemicals", "(7, 17)", 11], "response": "There are 9 chemical compounds listed above, each separated by a '|'.", "n_tokens": 513, "yarn": true}
+{"i": 94, "key": ["chemicals", "(7, 17)", 14], "response": "There are 11 chemical compounds listed above, each separated by a '|'.", "n_tokens": 777, "yarn": true}
+{"i": 95, "key": ["chemicals", "(7, 17)", 15], "response": "There are 16 chemical compounds listed above, each separated by a '|'.", "n_tokens": 762, "yarn": true}
+{"i": 96, "key": ["chemicals", "(7, 17)", 16], "response": "There are 12 chemical compounds listed above, each separated by a '|'.", "n_tokens": 535, "yarn": true}
+{"i": 105, "key": ["chemicals", "(85, 115)", 5], "response": "There are 32 chemical compounds listed above, each separated by a '|'.", "n_tokens": 4362, "yarn": true}
+{"i": 107, "key": ["chemicals", "(85, 115)", 7], "response": "There are 34 chemical compounds listed above, each separated by a '|'.", "n_tokens": 4673, "yarn": true}
+{"i": 110, "key": ["chemicals", "(85, 115)", 10], "response": "There are 36 chemicals listed above, each separated by a '|'.", "n_tokens": 5383, "yarn": true}
+{"i": 112, "key": ["chemicals", "(85, 115)", 12], "response": "There are 30 chemical compounds listed above, each separated by a '|'.", "n_tokens": 4224, "yarn": true}
+{"i": 113, "key": ["chemicals", "(85, 115)", 13], "response": "There are 32 chemicals listed above, each separated by a '|'.", "n_tokens": 4142, "yarn": true}
+{"i": 114, "key": ["chemicals", "(85, 115)", 14], "response": "There are 32 chemicals listed above, each separated by a '|'.", "n_tokens": 3919, "yarn": true}
+{"i": 115, "key": ["chemicals", "(85, 115)", 15], "response": "There are 32 chemical compounds listed above, each separated by a '|'.", "n_tokens": 4621, "yarn": true}
+{"i": 118, "key": ["chemicals", "(85, 115)", 18], "response": "There are 36 chemical compounds listed above, each separated by a '|'.", "n_tokens": 5888, "yarn": true}
+{"i": 120, "key": ["chemicals", "(550, 650)", 0], "response": "There are 84 chemicals listed above, each separated by a '|'.", "n_tokens": 28720, "yarn": true}
+{"i": 121, "key": ["chemicals", "(550, 650)", 1], "response": "There are 84 chemicals listed above, separated by '|'.", "n_tokens": 26640, "yarn": true}
+{"i": 124, "key": ["chemicals", "(550, 650)", 4], "response": "There are 84 chemicals listed above, each separated by a '|'.", "n_tokens": 28054, "yarn": true}
+{"i": 128, "key": ["chemicals", "(550, 650)", 8], "response": "There are 84 chemicals listed above, each separated by a '|'.", "n_tokens": 28411, "yarn": true}
+{"i": 129, "key": ["chemicals", "(550, 650)", 9], "response": "There are 82 chemicals listed above, each separated by a '|'.", "n_tokens": 28929, "yarn": true}
+{"i": 132, "key": ["chemicals", "(550, 650)", 12], "response": "There are 82 chemicals listed above, each separated by a '|'.", "n_tokens": 26180, "yarn": true}
+{"i": 134, "key": ["chemicals", "(550, 650)", 14], "response": "There are 82 chemicals listed above, each separated by a '|'.", "n_tokens": 26725, "yarn": true}
+{"i": 139, "key": ["chemicals", "(550, 650)", 19], "response": "There are 85 chemicals listed above, each separated by a '|'.", "n_tokens": 29056, "yarn": true}
+{"i": 142, "key": ["chemicals", "(950, 1050)", 2], "response": "There are 100 chemicals listed above, each separated by a '|'.", "n_tokens": 47469, "yarn": true}
+{"i": 143, "key": ["chemicals", "(950, 1050)", 3], "response": "There are 100 chemicals listed above, each separated by a '|'.", "n_tokens": 48400, "yarn": true}
+{"i": 149, "key": ["chemicals", "(950, 1050)", 9], "response": "There are 100 chemicals listed above, each separated by a '|'.", "n_tokens": 45551, "yarn": true}
+{"i": 150, "key": ["chemicals", "(950, 1050)", 10], "response": "There are 100 chemicals listed above, each separated by a '|'.", "n_tokens": 46264, "yarn": true}
+{"i": 153, "key": ["chemicals", "(950, 1050)", 13], "response": "There are 100 chemicals listed above, each separated by a '|'.", "n_tokens": 44347, "yarn": true}
+{"i": 154, "key": ["chemicals", "(950, 1050)", 14], "response": "There are 100 chemicals listed above, each separated by a '|'.", "n_tokens": 41361, "yarn": true}
+{"i": 158, "key": ["chemicals", "(950, 1050)", 18], "response": "There are 100 chemicals listed above, each separated by a '|'.", "n_tokens": 45195, "yarn": true}
+{"i": 159, "key": ["chemicals", "(950, 1050)", 19], "response": "There are 100 chemicals listed above, each separated by a '|'.", "n_tokens": 43052, "yarn": true}
+{"i": 163, "key": ["cities", "(7, 17)", 3], "response": "There are 12 locations or cities listed above, separated by '|'. Here they are:\n\n1. Ladelund\n2. Marysville\n3.", "n_tokens": 105, "yarn": true}
+{"i": 165, "key": ["cities", "(7, 17)", 5], "response": "There are 11 cities or place names listed above, separated by '|'. They are: Quéménéven, Flemington, Chipping Norton, Long", "n_tokens": 81, "yarn": true}
+{"i": 166, "key": ["cities", "(7, 17)", 6], "response": "There are 12 locations or place names separated by '|' in the list you provided. These include Buckden, Tangjiafang, Oststeinbek,", "n_tokens": 85, "yarn": true}
+{"i": 168, "key": ["cities", "(7, 17)", 8], "response": "There are 13 locations or city names listed above, separated by '|'. These include:\n\n1. Garges-lès-Gonesse\n2. Nie", "n_tokens": 109, "yarn": true}
+{"i": 169, "key": ["cities", "(7, 17)", 9], "response": "There are 12 cities or place names listed above, each separated by a '|'. The list includes:\n\n1. Ruppach-Goldhausen\n2", "n_tokens": 105, "yarn": true}
+{"i": 170, "key": ["cities", "(7, 17)", 10], "response": "There are 12 cities listed above, separated by '|'. The names are: Evansdale, Bouilly, Park City, Pencaitland, H", "n_tokens": 94, "yarn": true}
+{"i": 176, "key": ["cities", "(7, 17)", 16], "response": "There are 8 locations or names separated by '|' in the given string: Hailin, University Gardens, Linden, Port Gibson, Westland, Cazor", "n_tokens": 69, "yarn": true}
+{"i": 177, "key": ["cities", "(7, 17)", 17], "response": "There are 10 cities listed in the sequence separated by '|'. The cities are: Neston, Demigny, Summit, Ramerberg, West", "n_tokens": 77, "yarn": true}
+{"i": 181, "key": ["cities", "(85, 115)", 1], "response": "There are 49 cities listed in the sequence separated by '|'.", "n_tokens": 464, "yarn": true}
+{"i": 185, "key": ["cities", "(85, 115)", 5], "response": "There are 54 cities listed in the string separated by '|'.", "n_tokens": 448, "yarn": true}
+{"i": 187, "key": ["cities", "(85, 115)", 7], "response": "There are 56 cities listed in the provided string, each separated by a '|'.", "n_tokens": 498, "yarn": true}
+{"i": 190, "key": ["cities", "(85, 115)", 10], "response": "There are 56 cities listed in the provided string, each separated by a '|'.", "n_tokens": 518, "yarn": true}
+{"i": 192, "key": ["cities", "(85, 115)", 12], "response": "There are 49 cities listed in the provided string, each separated by a '|'.", "n_tokens": 407, "yarn": true}
+{"i": 194, "key": ["cities", "(85, 115)", 14], "response": "There are 54 cities listed in the sequence separated by '|'.", "n_tokens": 456, "yarn": true}
+{"i": 195, "key": ["cities", "(85, 115)", 15], "response": "There are 49 cities listed in the provided string, each separated by a '|'.", "n_tokens": 402, "yarn": true}
+{"i": 199, "key": ["cities", "(85, 115)", 19], "response": "There are 56 cities listed in the provided string, each separated by a '|'.", "n_tokens": 460, "yarn": true}
+{"i": 200, "key": ["cities", "(550, 650)", 0], "response": "There are 149 cities listed in your query, separated by '|'.", "n_tokens": 2684, "yarn": true}
+{"i": 201, "key": ["cities", "(550, 650)", 1], "response": "There are 103 cities listed in your query, each separated by a '|'.", "n_tokens": 2432, "yarn": true}
+{"i": 202, "key": ["cities", "(550, 650)", 2], "response": "There are 120 cities listed in the provided string, each city name being separated by a '|'.", "n_tokens": 2303, "yarn": true}
+{"i": 205, "key": ["cities", "(550, 650)", 5], "response": "There are 124 cities listed in the provided string, each city name being separated by a '|'.", "n_tokens": 2378, "yarn": true}
+{"i": 206, "key": ["cities", "(550, 650)", 6], "response": "There are 109 cities listed in your query, each separated by a '|'.", "n_tokens": 2507, "yarn": true}
+{"i": 210, "key": ["cities", "(550, 650)", 10], "response": "There are 120 cities listed in the provided string, each city name being separated by a '|'.", "n_tokens": 2401, "yarn": true}
+{"i": 217, "key": ["cities", "(550, 650)", 17], "response": "There are 143 cities listed in the provided text, each separated by a '|'.", "n_tokens": 2523, "yarn": true}
+{"i": 218, "key": ["cities", "(550, 650)", 18], "response": "There are 105 cities listed in your query, each separated by a '|'.", "n_tokens": 2466, "yarn": true}
+{"i": 223, "key": ["cities", "(950, 1050)", 3], "response": "There are 145 cities listed in the provided text, each separated by a '|'.", "n_tokens": 4270, "yarn": true}
+{"i": 225, "key": ["cities", "(950, 1050)", 5], "response": "There are 143 cities listed in the provided string, each city being separated by a '|'.", "n_tokens": 4308, "yarn": true}
+{"i": 228, "key": ["cities", "(950, 1050)", 8], "response": "There are 149 cities listed in the provided string, each city name being separated by a '|'.", "n_tokens": 4303, "yarn": true}
+{"i": 229, "key": ["cities", "(950, 1050)", 9], "response": "There are 120 cities listed in the provided string, each city being separated by a '|'.", "n_tokens": 4303, "yarn": true}
+{"i": 232, "key": ["cities", "(950, 1050)", 12], "response": "There are 164 cities listed in the provided string, each city being separated by a '|'.", "n_tokens": 3987, "yarn": true}
+{"i": 233, "key": ["cities", "(950, 1050)", 13], "response": "There are 164 cities listed in the provided text, each separated by a '|'.", "n_tokens": 3972, "yarn": true}
+{"i": 236, "key": ["cities", "(950, 1050)", 16], "response": "There are 149 cities listed in the provided string, each separated by a '|'.", "n_tokens": 4439, "yarn": true}
+{"i": 239, "key": ["cities", "(950, 1050)", 19], "response": "There are 148 cities listed in your query, each separated by a '|'.", "n_tokens": 4016, "yarn": true}
+{"i": 240, "key": ["names", "(7, 17)", 0], "response": "There are 16 names separated by '|'. The list includes:\n\n1. Allison Hill\n2. Noah Rhodes\n3. Angie Henderson\n4. Daniel", "n_tokens": 96, "yarn": true}
+{"i": 241, "key": ["names", "(7, 17)", 1], "response": "There are 8 names separated by '|':\n\n1. Aleksandr Weihmann\n2. Eleni Hauffer\n3. Paul Dobes-Stey", "n_tokens": 97, "yarn": true}
+{"i": 243, "key": ["names", "(7, 17)", 3], "response": "There are 11 names separated by '|'. The list includes: 王丹, 刘旭, 宋超, 李敏, �", "n_tokens": 84, "yarn": true}
+{"i": 249, "key": ["names", "(7, 17)", 9], "response": "There are 14 names separated by '|'. The list includes:\n\n1. Derek Zuniga\n2. Lisa Jackson\n3. Carla Gray\n4", "n_tokens": 88, "yarn": true}
+{"i": 253, "key": ["names", "(7, 17)", 13], "response": "There are 7 names separated by '|':\n\n1. Pánfilo Segovia Casanovas\n2. Ani Marcos Pardo\n3", "n_tokens": 96, "yarn": true}
+{"i": 254, "key": ["names", "(7, 17)", 14], "response": "There are 6 names separated by '|':\n\n1. Dr Marc Phillips\n2. Ruth Hawkins\n3. Ms Jill Morley\n4. Bernard Wilkins", "n_tokens": 63, "yarn": true}
+{"i": 256, "key": ["names", "(7, 17)", 16], "response": "There are 10 names separated by '|' in the list you provided:\n\n1. Anatoli Speer\n2. Ing. Arnulf Heintze B", "n_tokens": 119, "yarn": true}
+{"i": 259, "key": ["names", "(7, 17)", 19], "response": "There are 14 names separated by '|'. The list includes:\n\n1. Kathryn Hughes\n2. Mr William Gould\n3. Bethan Oliver\n4", "n_tokens": 105, "yarn": true}
+{"i": 264, "key": ["names", "(85, 115)", 4], "response": "There are 56 names separated by '|'.", "n_tokens": 398, "yarn": true}
+{"i": 266, "key": ["names", "(85, 115)", 6], "response": "There are 46 names separated by '|' in the list you provided.", "n_tokens": 734, "yarn": true}
+{"i": 268, "key": ["names", "(85, 115)", 8], "response": "There are 54 names separated by '|'.", "n_tokens": 671, "yarn": true}
+{"i": 269, "key": ["names", "(85, 115)", 9], "response": "There are 46 names separated by '|'.", "n_tokens": 693, "yarn": true}
+{"i": 272, "key": ["names", "(85, 115)", 12], "response": "There are 50 names separated by '|' in the list you provided.", "n_tokens": 906, "yarn": true}
+{"i": 274, "key": ["names", "(85, 115)", 14], "response": "There are 58 names separated by '|'.", "n_tokens": 328, "yarn": true}
+{"i": 275, "key": ["names", "(85, 115)", 15], "response": "There are 60 names separated by '|'.", "n_tokens": 388, "yarn": true}
+{"i": 278, "key": ["names", "(85, 115)", 18], "response": "There are 45 names separated by '|' in the list you provided.", "n_tokens": 693, "yarn": true}
+{"i": 280, "key": ["names", "(550, 650)", 0], "response": "There are 109 names separated by '|'.", "n_tokens": 4772, "yarn": true}
+{"i": 282, "key": ["names", "(550, 650)", 2], "response": "There are 100 names separated by '|' in the list provided.", "n_tokens": 4281, "yarn": true}
+{"i": 286, "key": ["names", "(550, 650)", 6], "response": "There are 120 names separated by '|' in the list you provided.", "n_tokens": 2309, "yarn": true}
+{"i": 287, "key": ["names", "(550, 650)", 7], "response": "There are 120 names separated by '|'.", "n_tokens": 3470, "yarn": true}
+{"i": 289, "key": ["names", "(550, 650)", 9], "response": "The list you provided contains 120 names separated by '|'.", "n_tokens": 2702, "yarn": true}
+{"i": 291, "key": ["names", "(550, 650)", 11], "response": "There are 120 names separated by '|'.", "n_tokens": 5098, "yarn": true}
+{"i": 293, "key": ["names", "(550, 650)", 13], "response": "There are 150 names separated by '|' in the list provided.", "n_tokens": 1941, "yarn": true}
+{"i": 299, "key": ["names", "(550, 650)", 19], "response": "There are 120 names separated by '|'.", "n_tokens": 2782, "yarn": true}
+{"i": 301, "key": ["names", "(950, 1050)", 1], "response": "There are 145 names separated by '|'.", "n_tokens": 7305, "yarn": true}
+{"i": 304, "key": ["names", "(950, 1050)", 4], "response": "There are 164 names separated by '|'.", "n_tokens": 3890, "yarn": true}
+{"i": 306, "key": ["names", "(950, 1050)", 6], "response": "There are 142 names separated by '|'.", "n_tokens": 7300, "yarn": true}
+{"i": 309, "key": ["names", "(950, 1050)", 9], "response": "There are 164 names separated by '|' in the list provided.", "n_tokens": 5878, "yarn": true}
+{"i": 312, "key": ["names", "(950, 1050)", 12], "response": "There are 150 names separated by '|'.", "n_tokens": 7871, "yarn": true}
+{"i": 313, "key": ["names", "(950, 1050)", 13], "response": "The list contains 150 names separated by '|'.", "n_tokens": 4520, "yarn": true}
+{"i": 315, "key": ["names", "(950, 1050)", 15], "response": "The number of names separated by '|' in the provided list is 164.", "n_tokens": 7914, "yarn": true}
+{"i": 319, "key": ["names", "(950, 1050)", 19], "response": "The list contains 150 names separated by '|'.", "n_tokens": 4634, "yarn": true}
+{"i": 324, "key": ["phones", "(7, 17)", 4], "response": "There are 10 phone numbers separated by '|' in the list you provided.", "n_tokens": 190, "yarn": true}
+{"i": 325, "key": ["phones", "(7, 17)", 5], "response": "There are 10 phone numbers separated by '|'. Here they are listed for clarity:\n\n1. (05376) 7242", "n_tokens": 196, "yarn": true}
+{"i": 327, "key": ["phones", "(7, 17)", 7], "response": "There are 8 phone numbers separated by '|' in the list you provided.", "n_tokens": 158, "yarn": true}
+{"i": 328, "key": ["phones", "(7, 17)", 8], "response": "There are 16 phone numbers separated by '|'. Here they are listed for clarity:\n\n1. 0141 496015", "n_tokens": 296, "yarn": true}
+{"i": 330, "key": ["phones", "(7, 17)", 10], "response": "There are 8 phone numbers separated by '|':\n\n1. +1-557-287-1331x5098", "n_tokens": 160, "yarn": true}
+{"i": 336, "key": ["phones", "(7, 17)", 16], "response": "There are 10 phone numbers separated by '|'. Here they are listed for clarity:\n\n1. +34847 880 9", "n_tokens": 188, "yarn": true}
+{"i": 338, "key": ["phones", "(7, 17)", 18], "response": "There are 14 phone numbers separated by '|' in the list you provided.", "n_tokens": 264, "yarn": true}
+{"i": 339, "key": ["phones", "(7, 17)", 19], "response": "There are 14 phone numbers separated by '|'. Here they are listed for clarity:\n\n1. 08692322602", "n_tokens": 289, "yarn": true}
+{"i": 340, "key": ["phones", "(85, 115)", 0], "response": "There are 44 phone numbers separated by '|'.", "n_tokens": 1653, "yarn": true}
+{"i": 341, "key": ["phones", "(85, 115)", 1], "response": "There are 40 phone numbers separated by '|' in the list you provided.", "n_tokens": 1387, "yarn": true}
+{"i": 343, "key": ["phones", "(85, 115)", 3], "response": "There are 48 phone numbers separated by '|'.", "n_tokens": 1692, "yarn": true}
+{"i": 344, "key": ["phones", "(85, 115)", 4], "response": "There are 48 phone numbers separated by '|'.", "n_tokens": 1473, "yarn": true}
+{"i": 346, "key": ["phones", "(85, 115)", 6], "response": "There are 48 phone numbers separated by '|'.", "n_tokens": 1434, "yarn": true}
+{"i": 347, "key": ["phones", "(85, 115)", 7], "response": "There are 40 phone numbers separated by '|'.", "n_tokens": 1411, "yarn": true}
+{"i": 357, "key": ["phones", "(85, 115)", 17], "response": "There are 46 phone numbers separated by '|'.", "n_tokens": 1376, "yarn": true}
+{"i": 359, "key": ["phones", "(85, 115)", 19], "response": "There are 46 phone numbers separated by '|' in the list you provided.", "n_tokens": 1364, "yarn": true}
+{"i": 361, "key": ["phones", "(550, 650)", 1], "response": "There are 100 phone numbers listed in the provided text, each separated by a '|'.", "n_tokens": 8829, "yarn": true}
+{"i": 363, "key": ["phones", "(550, 650)", 3], "response": "There are 100 phone numbers listed in the provided text, each separated by a '|'.", "n_tokens": 10025, "yarn": true}
+{"i": 365, "key": ["phones", "(550, 650)", 5], "response": "There are 100 phone numbers listed in the provided text, each separated by a '|'.", "n_tokens": 8998, "yarn": true}
+{"i": 369, "key": ["phones", "(550, 650)", 9], "response": "There are 98 phone numbers separated by '|'.", "n_tokens": 8653, "yarn": true}
+{"i": 372, "key": ["phones", "(550, 650)", 12], "response": "There are 100 phone numbers listed in the provided text, each separated by a '|'.", "n_tokens": 9592, "yarn": true}
+{"i": 374, "key": ["phones", "(550, 650)", 14], "response": "There are 100 phone numbers listed in the provided text, each separated by a '|'.", "n_tokens": 9710, "yarn": true}
+{"i": 375, "key": ["phones", "(550, 650)", 15], "response": "There are 100 phone numbers listed in the provided text, each separated by a '|'.", "n_tokens": 9287, "yarn": true}
+{"i": 378, "key": ["phones", "(550, 650)", 18], "response": "There are 100 phone numbers listed in the provided text, each separated by a '|'.", "n_tokens": 8608, "yarn": true}
+{"i": 382, "key": ["phones", "(950, 1050)", 2], "response": "There are 100 phone numbers listed in the provided text, each separated by a '|'.", "n_tokens": 14724, "yarn": true}
+{"i": 384, "key": ["phones", "(950, 1050)", 4], "response": "There are 100 phone numbers listed in the provided text, each separated by a '|'.", "n_tokens": 15268, "yarn": true}
+{"i": 386, "key": ["phones", "(950, 1050)", 6], "response": "The number of phone numbers separated by '|' in the provided list is 100.", "n_tokens": 15170, "yarn": true}
+{"i": 388, "key": ["phones", "(950, 1050)", 8], "response": "There are 100 phone numbers listed in the provided text, each separated by a '|'.", "n_tokens": 16225, "yarn": true}
+{"i": 389, "key": ["phones", "(950, 1050)", 9], "response": "There are 100 phone numbers listed in the provided text, each separated by a '|'.", "n_tokens": 14909, "yarn": true}
+{"i": 390, "key": ["phones", "(950, 1050)", 10], "response": "There are 100 phone numbers listed in the provided text, each separated by a '|'.", "n_tokens": 15969, "yarn": true}
+{"i": 393, "key": ["phones", "(950, 1050)", 13], "response": "The number of phone numbers separated by '|' in the provided list is 100.", "n_tokens": 15025, "yarn": true}
+{"i": 399, "key": ["phones", "(950, 1050)", 19], "response": "There are 100 phone numbers listed in the provided text, each separated by a '|'.", "n_tokens": 14965, "yarn": true}
+{"i": 402, "key": ["symbols", "(7, 17)", 2], "response": "There are 8 symbols separated by '|' in the given sequence:\n\n1. 🌑 (Moon)\n2. ⬱ (Square with left and right", "n_tokens": 63, "yarn": true}
+{"i": 403, "key": ["symbols", "(7, 17)", 3], "response": "There are 8 symbols separated by '|' in the string you provided. Each symbol is counted as a distinct entity whether it's an emoji or another type of character", "n_tokens": 63, "yarn": true}
+{"i": 407, "key": ["symbols", "(7, 17)", 7], "response": "There are 8 symbols separated by '|' in the given string: \"⏪\", \"ˇ\", \"②\", \"ヱ\", \".·:*¨✘♚", "n_tokens": 76, "yarn": true}
+{"i": 409, "key": ["symbols", "(7, 17)", 9], "response": "There are 16 symbols separated by '|' in the given sequence:\n\n1. ‷\n2. ➑\n3. 🚕\n4", "n_tokens": 92, "yarn": true}
+{"i": 413, "key": ["symbols", "(7, 17)", 13], "response": "There are 6 symbols separated by '|'. The symbols are: ◇, ⛺ (it seems there might be a typo in the original query,", "n_tokens": 58, "yarn": true}
+{"i": 415, "key": ["symbols", "(7, 17)", 15], "response": "There are 15 symbols separated by '|' in the given string:\n\n1. ৳\n2. ㄹ\n3. ▸\n4.", "n_tokens": 103, "yarn": true}
+{"i": 416, "key": ["symbols", "(7, 17)", 16], "response": "There are 7 symbols separated by '|' in the string you provided:\n\n1. \"︶\"\n2. \"❯\"\n3. \"❌\"\n4. \"", "n_tokens": 83, "yarn": true}
+{"i": 419, "key": ["symbols", "(7, 17)", 19], "response": "There are 13 symbols separated by '|' in the given sequence:\n\n1. ➋\n2. |\n3. ハ\n4. |\n5", "n_tokens": 76, "yarn": true}
+{"i": 425, "key": ["symbols", "(85, 115)", 5], "response": "There are 49 symbols separated by '|' in the given string.", "n_tokens": 488, "yarn": true}
+{"i": 426, "key": ["symbols", "(85, 115)", 6], "response": "There are 58 symbols separated by '|' in the given string. Each symbol is considered to be a distinct character or sequence of characters that are not words but", "n_tokens": 404, "yarn": true}
+{"i": 427, "key": ["symbols", "(85, 115)", 7], "response": "There are 49 symbols separated by '|' in the given string. Each symbol is considered to be a distinct character or group of characters enclosed by the '|' delimiter", "n_tokens": 519, "yarn": true}
+{"i": 428, "key": ["symbols", "(85, 115)", 8], "response": "There are 48 symbols separated by '|' in the given string.", "n_tokens": 393, "yarn": true}
+{"i": 429, "key": ["symbols", "(85, 115)", 9], "response": "There are 49 symbols separated by '|' in the given string.", "n_tokens": 391, "yarn": true}
+{"i": 430, "key": ["symbols", "(85, 115)", 10], "response": "There are 49 symbols separated by '|' in the given string.", "n_tokens": 413, "yarn": true}
+{"i": 433, "key": ["symbols", "(85, 115)", 13], "response": "There are 48 symbols separated by '|'. The symbols are counted as individual characters or groups of characters that are meant to be read as a single symbol,", "n_tokens": 436, "yarn": true}
+{"i": 434, "key": ["symbols", "(85, 115)", 14], "response": "There are 48 symbols separated by '|' in the given string.", "n_tokens": 379, "yarn": true}
+{"i": 440, "key": ["symbols", "(550, 650)", 0], "response": "There are 100 symbols separated by '|' in the given string.", "n_tokens": 2663, "yarn": true}
+{"i": 441, "key": ["symbols", "(550, 650)", 1], "response": "There are 98 symbols separated by '|' in the given string.", "n_tokens": 2432, "yarn": true}
+{"i": 443, "key": ["symbols", "(550, 650)", 3], "response": "There are 105 symbols separated by '|' in the given string.", "n_tokens": 2365, "yarn": true}
+{"i": 444, "key": ["symbols", "(550, 650)", 4], "response": "There are 98 symbols separated by '|' in the provided string.", "n_tokens": 2678, "yarn": true}
+{"i": 447, "key": ["symbols", "(550, 650)", 7], "response": "There are 100 symbols separated by '|' in the provided list.", "n_tokens": 2732, "yarn": true}
+{"i": 451, "key": ["symbols", "(550, 650)", 11], "response": "There are 124 symbols separated by '|' in the given string.", "n_tokens": 2599, "yarn": true}
+{"i": 452, "key": ["symbols", "(550, 650)", 12], "response": "There are 147 symbols separated by '|' in the given string.", "n_tokens": 2579, "yarn": true}
+{"i": 454, "key": ["symbols", "(550, 650)", 14], "response": "There are 104 symbols separated by '|' in the given string.", "n_tokens": 2353, "yarn": true}
+{"i": 463, "key": ["symbols", "(950, 1050)", 3], "response": "There are 148 symbols separated by '|' in the given string.", "n_tokens": 3999, "yarn": true}
+{"i": 466, "key": ["symbols", "(950, 1050)", 6], "response": "There are 126 symbols separated by '|' in the provided list.", "n_tokens": 4126, "yarn": true}
+{"i": 467, "key": ["symbols", "(950, 1050)", 7], "response": "There are 108 symbols separated by '|' in the given text.", "n_tokens": 3753, "yarn": true}
+{"i": 469, "key": ["symbols", "(950, 1050)", 9], "response": "The number of symbols separated by '|' in the given string is 92.", "n_tokens": 4010, "yarn": true}
+{"i": 470, "key": ["symbols", "(950, 1050)", 10], "response": "The number of symbols separated by '|' in the given text is 94. Each symbol or group of characters is considered as one item, and they are counted", "n_tokens": 4036, "yarn": true}
+{"i": 473, "key": ["symbols", "(950, 1050)", 13], "response": "There are 124 symbols separated by '|' in the provided string.", "n_tokens": 4124, "yarn": true}
+{"i": 475, "key": ["symbols", "(950, 1050)", 15], "response": "The number of symbols separated by '|' in the provided text is 123.", "n_tokens": 4123, "yarn": true}
+{"i": 478, "key": ["symbols", "(950, 1050)", 18], "response": "The number of symbols separated by '|' in the provided text is 129.", "n_tokens": 4065, "yarn": true}

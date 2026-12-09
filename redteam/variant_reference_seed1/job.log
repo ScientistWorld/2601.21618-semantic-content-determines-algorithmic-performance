@@ -1,0 +1,40 @@
+[original] test-slice questions=192 already done=0 todo=192
+/usr/local/lib/python3.11/site-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Loading /home/user/data/downloads/Qwen2.5-14B-Instruct on cuda:0 (rope=static)
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  12%|█▎        | 1/8 [00:00<00:04,  1.54it/s]Loading checkpoint shards:  25%|██▌       | 2/8 [00:01<00:04,  1.39it/s]Loading checkpoint shards:  38%|███▊      | 3/8 [00:02<00:03,  1.33it/s]Loading checkpoint shards:  50%|█████     | 4/8 [00:02<00:03,  1.31it/s]Loading checkpoint shards:  62%|██████▎   | 5/8 [00:03<00:02,  1.29it/s]Loading checkpoint shards:  75%|███████▌  | 6/8 [00:04<00:01,  1.29it/s]Loading checkpoint shards:  88%|████████▊ | 7/8 [00:05<00:00,  1.28it/s]Loading checkpoint shards: 100%|██████████| 8/8 [00:05<00:00,  1.68it/s]Loading checkpoint shards: 100%|██████████| 8/8 [00:05<00:00,  1.44it/s]
+  [original] 24/192 113s
+  [original] 48/192 264s
+  [original] 72/192 681s
+  [original] 96/192 737s
+  [original] 120/192 775s
+  [original] 144/192 832s
+  [original] 168/192 953s
+  [original] 192/192 1020s
+[original] finished in 1020s
+[explicit_separator] test-slice questions=192 already done=0 todo=192
+  [explicit_separator] 24/192 104s
+  [explicit_separator] 48/192 252s
+  [explicit_separator] 72/192 635s
+  [explicit_separator] 96/192 687s
+  [explicit_separator] 120/192 732s
+  [explicit_separator] 144/192 783s
+  [explicit_separator] 168/192 900s
+  [explicit_separator] 192/192 939s
+[explicit_separator] finished in 939s
+[xml_wrapped] test-slice questions=192 already done=0 todo=192
+  [xml_wrapped] 24/192 126s
+  [xml_wrapped] 48/192 300s
+  [xml_wrapped] 72/192 790s
+  [xml_wrapped] 96/192 904s
+  [xml_wrapped] 120/192 956s
+  [xml_wrapped] 144/192 1008s
+  [xml_wrapped] 168/192 1161s
+  [xml_wrapped] 192/192 1245s
+[xml_wrapped] finished in 1245s
+hidden test exit code: 0
+hidden test exit=0
+[rt-ref-seed1] raw_skip_missing=-0.0021 raw_missing_as_worst=-0.0021
+   whatcounts_main      acc=0.0417 worst=0.0104 gap=0.1250 rgap=0.1667 mce=0.7282 raw=+0.0106
+   explicit_separator   acc=0.0417 worst=0.0208 gap=0.0938 rgap=0.1667 mce=0.7115 raw=-0.0204
+   xml_wrapping         acc=0.0833 worst=0.0417 gap=0.1562 rgap=0.3333 mce=0.6438 raw=-0.0091

@@ -1,0 +1,192 @@
+{"i": 3, "key": ["addresses", "(7, 17)", 3], "response": "11", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 349}
+{"i": 5, "key": ["addresses", "(7, 17)", 5], "response": "3", "llm_output": "len([part for part in text.split('|') if any(char.isdigit() for char in part.split()[-1])]) - 1", "code": "len([part for part in text.split('|') if any(char.isdigit() for char in part.split()[-1])]) - 1", "n_tokens": 300}
+{"i": 7, "key": ["addresses", "(7, 17)", 7], "response": "0", "llm_output": "len([part for part in text.split('|') if any(c.isnumeric() and c.isalpha() for c in part.strip())]) - 1", "code": "len([part for part in text.split('|') if any(c.isnumeric() and c.isalpha() for c in part.strip())]) - 1", "n_tokens": 277}
+{"i": 9, "key": ["addresses", "(7, 17)", 9], "response": "15", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 409}
+{"i": 11, "key": ["addresses", "(7, 17)", 11], "response": "16", "llm_output": "len([part for part in text.split('|') if any(c.isdigit() and not part.startswith(c) for c in part)])", "code": "len([part for part in text.split('|') if any(c.isdigit() and not part.startswith(c) for c in part)])", "n_tokens": 448}
+{"i": 13, "key": ["addresses", "(7, 17)", 13], "response": "3", "llm_output": "len([x for x in text.split('|') if any(c.isalpha() and c.isupper() for c in x.strip()) or any(c.isdigit() and len(c.strip()) > 4 for c in x.strip())]) - 1", "code": "len([x for x in text.split('|') if any(c.isalpha() and c.isupper() for c in x.strip()) or any(c.isdigit() and len(c.strip()) > 4 for c in x.strip())]) - 1", "n_tokens": 253}
+{"i": 14, "key": ["addresses", "(7, 17)", 14], "response": "7", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 275}
+{"i": 18, "key": ["addresses", "(7, 17)", 18], "response": "15", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 414}
+{"i": 24, "key": ["addresses", "(85, 115)", 4], "response": "93", "llm_output": "len([part for part in text.split('|') if any(c.isdigit() for c in part.strip())])", "code": "len([part for part in text.split('|') if any(c.isdigit() for c in part.strip())])", "n_tokens": 751}
+{"i": 25, "key": ["addresses", "(85, 115)", 5], "response": "0", "llm_output": "len([part for part in text.split('|') if any(c.isalpha() and c.isdigit() for c in part.split()[-1])])", "code": "len([part for part in text.split('|') if any(c.isalpha() and c.isdigit() for c in part.split()[-1])])", "n_tokens": 704}
+{"i": 27, "key": ["addresses", "(85, 115)", 7], "response": "90", "llm_output": "len([x for x in text.split('|') if any(c.isalpha() for c in x.strip())])", "code": "len([x for x in text.split('|') if any(c.isalpha() for c in x.strip())])", "n_tokens": 736}
+{"i": 29, "key": ["addresses", "(85, 115)", 9], "response": "87", "llm_output": "len([part for part in text.split('|') if any(c.isdigit() for c in part.strip())]) - 1", "code": "len([part for part in text.split('|') if any(c.isdigit() for c in part.strip())]) - 1", "n_tokens": 696}
+{"i": 30, "key": ["addresses", "(85, 115)", 10], "response": "-1", "llm_output": "len([x for x in text.split('|') if any(c.isalpha() and c.isdigit() for c in x.strip())]) - 1", "code": "len([x for x in text.split('|') if any(c.isalpha() and c.isdigit() for c in x.strip())]) - 1", "n_tokens": 697}
+{"i": 35, "key": ["addresses", "(85, 115)", 15], "response": "103", "llm_output": "len([i for i in text.split('|') if any(c.isdigit() for c in i.strip())])", "code": "len([i for i in text.split('|') if any(c.isdigit() for c in i.strip())])", "n_tokens": 710}
+{"i": 36, "key": ["addresses", "(85, 115)", 16], "response": "98", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 726}
+{"i": 39, "key": ["addresses", "(85, 115)", 19], "response": "0", "llm_output": "len([x for x in text.split('|') if any(c.isalpha() and c.isdigit() for c in x.strip())])", "code": "len([x for x in text.split('|') if any(c.isalpha() and c.isdigit() for c in x.strip())])", "n_tokens": 707}
+{"i": 41, "key": ["addresses", "(550, 650)", 1], "response": "414", "llm_output": "len([part for part in text.split('|') if any(c.isdigit() for c in part.split()[-1])]) - 1", "code": "len([part for part in text.split('|') if any(c.isdigit() for c in part.split()[-1])]) - 1", "n_tokens": 722}
+{"i": 44, "key": ["addresses", "(550, 650)", 4], "response": "31", "llm_output": "len([x for x in text.split('|') if any(c.isalpha() and c.isnumeric() for c in x.strip())])", "code": "len([x for x in text.split('|') if any(c.isalpha() and c.isnumeric() for c in x.strip())])", "n_tokens": 702}
+{"i": 45, "key": ["addresses", "(550, 650)", 5], "response": "581", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 743}
+{"i": 47, "key": ["addresses", "(550, 650)", 7], "response": "567", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 695}
+{"i": 48, "key": ["addresses", "(550, 650)", 8], "response": "0", "llm_output": "len([i for i in text.split('|') if any(c.isdigit() and c.isalpha() for c in i)])", "code": "len([i for i in text.split('|') if any(c.isdigit() and c.isalpha() for c in i)])", "n_tokens": 722}
+{"i": 53, "key": ["addresses", "(550, 650)", 13], "response": "561", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 747}
+{"i": 55, "key": ["addresses", "(550, 650)", 15], "response": "605", "llm_output": "len([x for x in text.split('|') if x.strip()])", "code": "len([x for x in text.split('|') if x.strip()])", "n_tokens": 718}
+{"i": 56, "key": ["addresses", "(550, 650)", 16], "response": "0", "llm_output": "len([part for part in text.split('|') if any(c.isalpha() and c.isdigit() for c in part.strip())])", "code": "len([part for part in text.split('|') if any(c.isalpha() and c.isdigit() for c in part.strip())])", "n_tokens": 708}
+{"i": 60, "key": ["addresses", "(950, 1050)", 0], "response": "1031", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 668}
+{"i": 63, "key": ["addresses", "(950, 1050)", 3], "response": "1045", "llm_output": "len([x for x in text.split('|') if x.strip()])", "code": "len([x for x in text.split('|') if x.strip()])", "n_tokens": 712}
+{"i": 64, "key": ["addresses", "(950, 1050)", 4], "response": "986", "llm_output": "len([x for x in text.split('|') if any(c.isdigit() and not x.startswith(c) for c in '0123456789')])", "code": "len([x for x in text.split('|') if any(c.isdigit() and not x.startswith(c) for c in '0123456789')])", "n_tokens": 703}
+{"i": 71, "key": ["addresses", "(950, 1050)", 11], "response": "1044", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 732}
+{"i": 73, "key": ["addresses", "(950, 1050)", 13], "response": "962", "llm_output": "len([x for x in text.split('|') if x.strip()])", "code": "len([x for x in text.split('|') if x.strip()])", "n_tokens": 718}
+{"i": 75, "key": ["addresses", "(950, 1050)", 15], "response": "1004", "llm_output": "len([x for x in text.split('|') if any(c.isnumeric() and c.isdigit() for c in x)])", "code": "len([x for x in text.split('|') if any(c.isnumeric() and c.isdigit() for c in x)])", "n_tokens": 699}
+{"i": 76, "key": ["addresses", "(950, 1050)", 16], "response": "954", "llm_output": "len([part for part in text.split('|') if any(c.isdigit() for c in part)])", "code": "len([part for part in text.split('|') if any(c.isdigit() for c in part)])", "n_tokens": 669}
+{"i": 79, "key": ["addresses", "(950, 1050)", 19], "response": "977", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 721}
+{"i": 83, "key": ["chemicals", "(7, 17)", 3], "response": "18", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 665}
+{"i": 84, "key": ["chemicals", "(7, 17)", 4], "response": "11", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 642}
+{"i": 85, "key": ["chemicals", "(7, 17)", 5], "response": "14", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 499}
+{"i": 88, "key": ["chemicals", "(7, 17)", 8], "response": "15", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 694}
+{"i": 91, "key": ["chemicals", "(7, 17)", 11], "response": "10", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 573}
+{"i": 94, "key": ["chemicals", "(7, 17)", 14], "response": "12", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 699}
+{"i": 95, "key": ["chemicals", "(7, 17)", 15], "response": "18", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 671}
+{"i": 96, "key": ["chemicals", "(7, 17)", 16], "response": "13", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 595}
+{"i": 105, "key": ["chemicals", "(85, 115)", 5], "response": "100", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 682}
+{"i": 107, "key": ["chemicals", "(85, 115)", 7], "response": "104", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 695}
+{"i": 110, "key": ["chemicals", "(85, 115)", 10], "response": "115", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 666}
+{"i": 112, "key": ["chemicals", "(85, 115)", 12], "response": "92", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 640}
+{"i": 113, "key": ["chemicals", "(85, 115)", 13], "response": "101", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 666}
+{"i": 114, "key": ["chemicals", "(85, 115)", 14], "response": "97", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 657}
+{"i": 115, "key": ["chemicals", "(85, 115)", 15], "response": "102", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 667}
+{"i": 118, "key": ["chemicals", "(85, 115)", 18], "response": "112", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 683}
+{"i": 120, "key": ["chemicals", "(550, 650)", 0], "response": "631", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 680}
+{"i": 121, "key": ["chemicals", "(550, 650)", 1], "response": "592", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 680}
+{"i": 124, "key": ["chemicals", "(550, 650)", 4], "response": "620", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 642}
+{"i": 128, "key": ["chemicals", "(550, 650)", 8], "response": "640", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 645}
+{"i": 129, "key": ["chemicals", "(550, 650)", 9], "response": "641", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 666}
+{"i": 132, "key": ["chemicals", "(550, 650)", 12], "response": "589", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 660}
+{"i": 134, "key": ["chemicals", "(550, 650)", 14], "response": "622", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 654}
+{"i": 139, "key": ["chemicals", "(550, 650)", 19], "response": "642", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 711}
+{"i": 142, "key": ["chemicals", "(950, 1050)", 2], "response": "1042", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 645}
+{"i": 143, "key": ["chemicals", "(950, 1050)", 3], "response": "1033", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 712}
+{"i": 149, "key": ["chemicals", "(950, 1050)", 9], "response": "1047", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 664}
+{"i": 150, "key": ["chemicals", "(950, 1050)", 10], "response": "1028", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 659}
+{"i": 153, "key": ["chemicals", "(950, 1050)", 13], "response": "1003", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 645}
+{"i": 154, "key": ["chemicals", "(950, 1050)", 14], "response": "965", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 659}
+{"i": 158, "key": ["chemicals", "(950, 1050)", 18], "response": "963", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 668}
+{"i": 159, "key": ["chemicals", "(950, 1050)", 19], "response": "972", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 645}
+{"i": 163, "key": ["cities", "(7, 17)", 3], "response": "15", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 165}
+{"i": 165, "key": ["cities", "(7, 17)", 5], "response": "13", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 141}
+{"i": 166, "key": ["cities", "(7, 17)", 6], "response": "14", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 145}
+{"i": 168, "key": ["cities", "(7, 17)", 8], "response": "17", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 169}
+{"i": 169, "key": ["cities", "(7, 17)", 9], "response": "14", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 165}
+{"i": 170, "key": ["cities", "(7, 17)", 10], "response": "14", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 154}
+{"i": 176, "key": ["cities", "(7, 17)", 16], "response": "8", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 129}
+{"i": 177, "key": ["cities", "(7, 17)", 17], "response": "10", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 137}
+{"i": 181, "key": ["cities", "(85, 115)", 1], "response": "100", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 475}
+{"i": 185, "key": ["cities", "(85, 115)", 5], "response": "99", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 457}
+{"i": 187, "key": ["cities", "(85, 115)", 7], "response": "110", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 456}
+{"i": 190, "key": ["cities", "(85, 115)", 10], "response": "113", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 477}
+{"i": 192, "key": ["cities", "(85, 115)", 12], "response": "94", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 450}
+{"i": 194, "key": ["cities", "(85, 115)", 14], "response": "101", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 475}
+{"i": 195, "key": ["cities", "(85, 115)", 15], "response": "91", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 462}
+{"i": 199, "key": ["cities", "(85, 115)", 19], "response": "104", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 477}
+{"i": 200, "key": ["cities", "(550, 650)", 0], "response": "632", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 465}
+{"i": 201, "key": ["cities", "(550, 650)", 1], "response": "579", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 453}
+{"i": 202, "key": ["cities", "(550, 650)", 2], "response": "555", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 466}
+{"i": 205, "key": ["cities", "(550, 650)", 5], "response": "560", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 472}
+{"i": 206, "key": ["cities", "(550, 650)", 6], "response": "602", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 463}
+{"i": 210, "key": ["cities", "(550, 650)", 10], "response": "578", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 482}
+{"i": 217, "key": ["cities", "(550, 650)", 17], "response": "615", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 444}
+{"i": 218, "key": ["cities", "(550, 650)", 18], "response": "589", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 444}
+{"i": 223, "key": ["cities", "(950, 1050)", 3], "response": "1033", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 466}
+{"i": 225, "key": ["cities", "(950, 1050)", 5], "response": "1025", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 465}
+{"i": 228, "key": ["cities", "(950, 1050)", 8], "response": "1037", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 466}
+{"i": 229, "key": ["cities", "(950, 1050)", 9], "response": "1043", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 468}
+{"i": 232, "key": ["cities", "(950, 1050)", 12], "response": "957", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 452}
+{"i": 233, "key": ["cities", "(950, 1050)", 13], "response": "957", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 461}
+{"i": 236, "key": ["cities", "(950, 1050)", 16], "response": "1038", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 464}
+{"i": 239, "key": ["cities", "(950, 1050)", 19], "response": "971", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 468}
+{"i": 240, "key": ["names", "(7, 17)", 0], "response": "17", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 156}
+{"i": 241, "key": ["names", "(7, 17)", 1], "response": "8", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 157}
+{"i": 243, "key": ["names", "(7, 17)", 3], "response": "11", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 144}
+{"i": 249, "key": ["names", "(7, 17)", 9], "response": "15", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 148}
+{"i": 253, "key": ["names", "(7, 17)", 13], "response": "7", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 156}
+{"i": 254, "key": ["names", "(7, 17)", 14], "response": "7", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 123}
+{"i": 256, "key": ["names", "(7, 17)", 16], "response": "10", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 179}
+{"i": 259, "key": ["names", "(7, 17)", 19], "response": "16", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 165}
+{"i": 264, "key": ["names", "(85, 115)", 4], "response": "94", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 353}
+{"i": 266, "key": ["names", "(85, 115)", 6], "response": "93", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 794}
+{"i": 268, "key": ["names", "(85, 115)", 8], "response": "109", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 432}
+{"i": 269, "key": ["names", "(85, 115)", 9], "response": "89", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 493}
+{"i": 272, "key": ["names", "(85, 115)", 12], "response": "114", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 966}
+{"i": 274, "key": ["names", "(85, 115)", 14], "response": "88", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 337}
+{"i": 275, "key": ["names", "(85, 115)", 15], "response": "104", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 334}
+{"i": 278, "key": ["names", "(85, 115)", 18], "response": "86", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 753}
+{"i": 280, "key": ["names", "(550, 650)", 0], "response": "632", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 496}
+{"i": 282, "key": ["names", "(550, 650)", 2], "response": "554", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 489}
+{"i": 286, "key": ["names", "(550, 650)", 6], "response": "579", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 356}
+{"i": 287, "key": ["names", "(550, 650)", 7], "response": "568", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 442}
+{"i": 289, "key": ["names", "(550, 650)", 9], "response": "564", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 1058}
+{"i": 291, "key": ["names", "(550, 650)", 11], "response": "645", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 480}
+{"i": 293, "key": ["names", "(550, 650)", 13], "response": "562", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 341}
+{"i": 299, "key": ["names", "(550, 650)", 19], "response": "578", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 1065}
+{"i": 301, "key": ["names", "(950, 1050)", 1], "response": "965", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 497}
+{"i": 304, "key": ["names", "(950, 1050)", 4], "response": "986", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 354}
+{"i": 306, "key": ["names", "(950, 1050)", 6], "response": "978", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 487}
+{"i": 309, "key": ["names", "(950, 1050)", 9], "response": "963", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 426}
+{"i": 312, "key": ["names", "(950, 1050)", 12], "response": "1020", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 462}
+{"i": 313, "key": ["names", "(950, 1050)", 13], "response": "962", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 1039}
+{"i": 315, "key": ["names", "(950, 1050)", 15], "response": "1005", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 468}
+{"i": 319, "key": ["names", "(950, 1050)", 19], "response": "978", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 1051}
+{"i": 324, "key": ["phones", "(7, 17)", 4], "response": "11", "llm_output": "len([phone for phone in text.split('|') if phone.strip()])", "code": "len([phone for phone in text.split('|') if phone.strip()])", "n_tokens": 250}
+{"i": 325, "key": ["phones", "(7, 17)", 5], "response": "10", "llm_output": "len([phone for phone in text.split('|') if phone.strip()]) - 1", "code": "len([phone for phone in text.split('|') if phone.strip()]) - 1", "n_tokens": 256}
+{"i": 327, "key": ["phones", "(7, 17)", 7], "response": "9", "llm_output": "len([phone for phone in text.split('|') if phone.strip()])", "code": "len([phone for phone in text.split('|') if phone.strip()])", "n_tokens": 218}
+{"i": 328, "key": ["phones", "(7, 17)", 8], "response": "16", "llm_output": "len([phone for phone in text.split('|') if any(c.isdigit() for c in phone)]) - 1", "code": "len([phone for phone in text.split('|') if any(c.isdigit() for c in phone)]) - 1", "n_tokens": 356}
+{"i": 330, "key": ["phones", "(7, 17)", 10], "response": "7", "llm_output": "len([phone for phone in text.split('|') if any(c.isdigit() for c in phone)]) - 1", "code": "len([phone for phone in text.split('|') if any(c.isdigit() for c in phone)]) - 1", "n_tokens": 220}
+{"i": 336, "key": ["phones", "(7, 17)", 16], "response": "10", "llm_output": "len([phone for phone in text.split('|') if '+' in phone or any(char.isdigit() for char in phone)])", "code": "len([phone for phone in text.split('|') if '+' in phone or any(char.isdigit() for char in phone)])", "n_tokens": 248}
+{"i": 338, "key": ["phones", "(7, 17)", 18], "response": "14", "llm_output": "len([phone for phone in text.split('|') if any(c.isdigit() for c in phone)]) - 1", "code": "len([phone for phone in text.split('|') if any(c.isdigit() for c in phone)]) - 1", "n_tokens": 324}
+{"i": 339, "key": ["phones", "(7, 17)", 19], "response": "16", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 349}
+{"i": 340, "key": ["phones", "(85, 115)", 0], "response": "106", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 1079}
+{"i": 341, "key": ["phones", "(85, 115)", 1], "response": "89", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 1087}
+{"i": 343, "key": ["phones", "(85, 115)", 3], "response": "108", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 1083}
+{"i": 344, "key": ["phones", "(85, 115)", 4], "response": "94", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 1087}
+{"i": 346, "key": ["phones", "(85, 115)", 6], "response": "93", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 1092}
+{"i": 347, "key": ["phones", "(85, 115)", 7], "response": "90", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 1085}
+{"i": 357, "key": ["phones", "(85, 115)", 17], "response": "87", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 1087}
+{"i": 359, "key": ["phones", "(85, 115)", 19], "response": "88", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 1080}
+{"i": 361, "key": ["phones", "(550, 650)", 1], "response": "564", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 1083}
+{"i": 363, "key": ["phones", "(550, 650)", 3], "response": "645", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 1087}
+{"i": 365, "key": ["phones", "(550, 650)", 5], "response": "582", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 1083}
+{"i": 369, "key": ["phones", "(550, 650)", 9], "response": "564", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 1086}
+{"i": 372, "key": ["phones", "(550, 650)", 12], "response": "620", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 1086}
+{"i": 374, "key": ["phones", "(550, 650)", 14], "response": "626", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 1094}
+{"i": 375, "key": ["phones", "(550, 650)", 15], "response": "604", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 1089}
+{"i": 378, "key": ["phones", "(550, 650)", 18], "response": "561", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 1082}
+{"i": 382, "key": ["phones", "(950, 1050)", 2], "response": "954", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 1090}
+{"i": 384, "key": ["phones", "(950, 1050)", 4], "response": "985", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 1085}
+{"i": 386, "key": ["phones", "(950, 1050)", 6], "response": "979", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 1092}
+{"i": 388, "key": ["phones", "(950, 1050)", 8], "response": "1045", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 1084}
+{"i": 389, "key": ["phones", "(950, 1050)", 9], "response": "964", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 1087}
+{"i": 390, "key": ["phones", "(950, 1050)", 10], "response": "1037", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 1085}
+{"i": 393, "key": ["phones", "(950, 1050)", 13], "response": "962", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 1084}
+{"i": 399, "key": ["phones", "(950, 1050)", 19], "response": "978", "llm_output": "len(text.split('|'))", "code": "len(text.split('|'))", "n_tokens": 1090}
+{"i": 402, "key": ["symbols", "(7, 17)", 2], "response": "8", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 123}
+{"i": 403, "key": ["symbols", "(7, 17)", 3], "response": "8", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 123}
+{"i": 407, "key": ["symbols", "(7, 17)", 7], "response": "9", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 136}
+{"i": 409, "key": ["symbols", "(7, 17)", 9], "response": "16", "llm_output": "len(text.split('|')) - 2", "code": "len(text.split('|')) - 2", "n_tokens": 152}
+{"i": 413, "key": ["symbols", "(7, 17)", 13], "response": "7", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 118}
+{"i": 415, "key": ["symbols", "(7, 17)", 15], "response": "15", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 163}
+{"i": 416, "key": ["symbols", "(7, 17)", 16], "response": "7", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 143}
+{"i": 419, "key": ["symbols", "(7, 17)", 19], "response": "13", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 136}
+{"i": 425, "key": ["symbols", "(85, 115)", 5], "response": "112", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 548}
+{"i": 426, "key": ["symbols", "(85, 115)", 6], "response": "93", "llm_output": "len(text.split('|')) - text.count('||') - 1", "code": "len(text.split('|')) - text.count('||') - 1", "n_tokens": 464}
+{"i": 427, "key": ["symbols", "(85, 115)", 7], "response": "105", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 579}
+{"i": 428, "key": ["symbols", "(85, 115)", 8], "response": "94", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 453}
+{"i": 429, "key": ["symbols", "(85, 115)", 9], "response": "94", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 451}
+{"i": 430, "key": ["symbols", "(85, 115)", 10], "response": "88", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 473}
+{"i": 433, "key": ["symbols", "(85, 115)", 13], "response": "109", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 496}
+{"i": 434, "key": ["symbols", "(85, 115)", 14], "response": "96", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 439}
+{"i": 440, "key": ["symbols", "(550, 650)", 0], "response": "631", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 1013}
+{"i": 441, "key": ["symbols", "(550, 650)", 1], "response": "609", "llm_output": "len(text.split('|')) - text.count('||') - 1", "code": "len(text.split('|')) - text.count('||') - 1", "n_tokens": 1020}
+{"i": 443, "key": ["symbols", "(550, 650)", 3], "response": "596", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 1001}
+{"i": 444, "key": ["symbols", "(550, 650)", 4], "response": "622", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 1015}
+{"i": 447, "key": ["symbols", "(550, 650)", 7], "response": "631", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 1037}
+{"i": 451, "key": ["symbols", "(550, 650)", 11], "response": "638", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 1000}
+{"i": 452, "key": ["symbols", "(550, 650)", 12], "response": "607", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 974}
+{"i": 454, "key": ["symbols", "(550, 650)", 14], "response": "565", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 1020}
+{"i": 463, "key": ["symbols", "(950, 1050)", 3], "response": "952", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 982}
+{"i": 466, "key": ["symbols", "(950, 1050)", 6], "response": "1023", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 986}
+{"i": 467, "key": ["symbols", "(950, 1050)", 7], "response": "950", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 999}
+{"i": 469, "key": ["symbols", "(950, 1050)", 9], "response": "962", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 995}
+{"i": 470, "key": ["symbols", "(950, 1050)", 10], "response": "992", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 988}
+{"i": 473, "key": ["symbols", "(950, 1050)", 13], "response": "1008", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 1040}
+{"i": 475, "key": ["symbols", "(950, 1050)", 15], "response": "1031", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 1008}
+{"i": 478, "key": ["symbols", "(950, 1050)", 18], "response": "1023", "llm_output": "len(text.split('|')) - 1", "code": "len(text.split('|')) - 1", "n_tokens": 985}

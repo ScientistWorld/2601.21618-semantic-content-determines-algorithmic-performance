@@ -1,0 +1,34 @@
+[original] test-slice questions=192 already done=0 todo=192
+/usr/local/lib/python3.11/site-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Loading /home/user/data/downloads/Qwen2.5-14B-Instruct on cuda:0 (rope=static)
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  12%|█▎        | 1/8 [00:05<00:36,  5.20s/it]Loading checkpoint shards:  25%|██▌       | 2/8 [00:11<00:34,  5.76s/it]Loading checkpoint shards:  38%|███▊      | 3/8 [00:17<00:29,  5.87s/it]Loading checkpoint shards:  50%|█████     | 4/8 [00:23<00:23,  5.90s/it]Loading checkpoint shards:  62%|██████▎   | 5/8 [00:29<00:18,  6.02s/it]Loading checkpoint shards:  75%|███████▌  | 6/8 [00:35<00:12,  6.02s/it]Loading checkpoint shards:  88%|████████▊ | 7/8 [00:41<00:05,  5.86s/it]Loading checkpoint shards: 100%|██████████| 8/8 [00:42<00:00,  4.47s/it]Loading checkpoint shards: 100%|██████████| 8/8 [00:42<00:00,  5.32s/it]
+  [original] 24/192 111s
+  [original] 48/192 264s
+  [original] 72/192 662s
+  [original] 96/192 713s
+  [original] 120/192 754s
+  [original] 144/192 808s
+  [original] 168/192 926s
+  [original] 192/192 994s
+[original] finished in 994s
+[explicit_separator] test-slice questions=192 already done=0 todo=192
+  [explicit_separator] 24/192 105s
+  [explicit_separator] 48/192 254s
+  [explicit_separator] 72/192 630s
+  [explicit_separator] 96/192 682s
+  [explicit_separator] 120/192 723s
+  [explicit_separator] 144/192 772s
+  [explicit_separator] 168/192 898s
+  [explicit_separator] 192/192 947s
+[explicit_separator] finished in 947s
+[xml_wrapped] test-slice questions=192 already done=0 todo=192
+  [xml_wrapped] 24/192 123s
+  [xml_wrapped] 48/192 293s
+  [xml_wrapped] 72/192 790s
+  [xml_wrapped] 96/192 900s
+  [xml_wrapped] 120/192 958s
+  [xml_wrapped] 144/192 1031s
+  [xml_wrapped] 168/192 1211s
+  [xml_wrapped] 192/192 1314s
+[xml_wrapped] finished in 1314s
