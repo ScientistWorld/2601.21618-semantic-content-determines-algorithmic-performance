@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 2
+action: done
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Hardening pass 4 (retry): fine-tune Qwen2.5-1.5B to count in fp32/TF32 with eager attention and NaN guards (previous bf16 attempt gave NaN), then score through the unchanged harness on hidden test and train; cached final pass + analyze + validate."
+notes: "Hardening complete (see HARDENING.md). Gym-owned harness runs submitted models on hidden fresh lists (420 lists x 3 prompts, 30/20/10/10 per class over the ranges, cell-balanced metrics); fail-closed worst values. Reference qwen2.5-14b hidden test 0.158/0.161/0.244 accuracy, main semantic gap 0.175 (p=0.0005); weaker variants 6-14 sd below; fine-tuned 1.5B counter +0.223 composite (13 paired sd) above; red-team shortcuts not expressible or score worst (-0.409). scores_train/test.json hold only the reference; validate.py and 44/44 CPU checks pass; scripts/run.sh reproduces the reference end to end."

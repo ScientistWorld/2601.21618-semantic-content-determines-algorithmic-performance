@@ -1,5 +1,3 @@
-> **Historical log.** Sections below describe earlier iterations, which scored saved response files. The current gym runs submitted models through its own harness on hidden fresh lists; see `HARDENING.md`, `PROGRESS.md` and `briefing/evaluation.md` for the current setup and numbers.
-
 # Overview
 
 - **Paper ID:** 2601.21618
@@ -67,66 +65,88 @@ WhatCounts: an atomic benchmark isolating semantic invariance in LLM counting. U
 
 # Evaluation
 
-## Metrics
+## What is measured
 
-### Primary Metric: Counting Accuracy
-- Binary correctness: model output must exactly match the ground-truth count
-- Computed per semantic class and per count range
-- Accuracy(m, e) = (# correct responses) / (# total questions) for model m on semantic class e
+Exact counting of the items in a pipe-separated list, for six semantic classes
+(addresses, chemicals, cities, names, phones, symbols) and four count ranges
+(7-17, 85-115, 550-650, 950-1050). Lists hold distinct items, with no
+distractors. Three prompt formats are scored, each as its own experiment:
 
-### Primary Metric: Semantic Gap (Δsem)
-- Δsem(m) = max_e Accuracy(m, e) - min_e Accuracy(m, e)
-- Measures sensitivity to semantic content: a higher semantic gap indicates greater dependence on what is being counted
-- An ideal algorithm would have Δsem ≈ 0
+| experiment | prompt |
+|---|---|
+| `whatcounts_main` | `{item_1 \| item_2 \| ...} How many {class} are above?` |
+| `explicit_separator` | `{item_1 \| item_2 \| ...} How many {class} separated by '\|' are above?` |
+| `xml_wrapping` | `{<item>item_1</item> \| <item>item_2</item> \| ...} How many {class} are above?` |
 
-### Secondary Metrics
-- Per-class accuracy breakdown across count ranges: (7-17), (85-115), (550-650), (950-1050)
-- Mean capped relative error: absolute count error divided by the true count and capped at 1.0
-- Wrapping accuracy: ability to identify items (return list with XML tags)
-- Token-shuffled accuracy: counting after shuffling tokens within items
+## How an answer is produced and read
 
-## Published Reference Points
+A submission is a JSON file in `method/submissions/` that names a local
+open-weight checkpoint and a static prompt wrapper (see `method/README.md` and
+`scoring/CONSTRAINTS.md`). The gym renders every list itself, runs the model
+with greedy decoding and at most 256 new tokens, and reads the text it
+returns. No code from the submission runs during evaluation, so the count
+must come from the model's own generation.
 
-The paper evaluates four frontier models and reports the following Semantic Gap (Δsem) values:
-- o3: ~40% (highest gap, best overall accuracy)
-- Claude Sonnet 4: ~24%
-- Kimi K2: ~13%
-- DeepSeek V3: ~13%
+Parsing: if the answer contains `Answer: N` (any case), the last such `N` is
+the answer; otherwise the first integer in the answer is. `1,034` reads as
+1034. An answer is correct only if it equals the true number of list entries.
 
-These values are paper reference points, not optimization targets. Lower Δsem
-is better for robustness when accuracy is held fixed or improved. The paper's
-reported pattern is that stronger frontier models can still have large semantic
-gaps, which makes this a useful stress test for algorithmic invariance.
+## Splits
 
-For counting accuracy within each class, models range from ~20% to ~90% accuracy depending on the class and count range.
+- **Train (visible).** The paper's 480 released lists
+  (`data/official_questions.json`, 20 per class x range cell).
+  `scripts/evaluate_train.sh` scores the first 20 lists of every cell in the
+  two short ranges and the first 10 in the two long ranges (360 per
+  experiment) and writes `scoring/scores_train.json`; `--per-cell N` uses the
+  first N lists of every cell instead.
+- **Hidden test.** Fresh lists drawn at test time from the same item pools as
+  the released lists: 30 per cell in 7-17, 20 in 85-115, 10 in 550-650 and 10
+  in 950-1050 (420 per experiment, 1260 prompts), with counts uniform in each
+  range and no repeated items. The lists and their counts are never shown.
+  `scripts/evaluate_test.sh` scores every submission on disk and writes
+  `scoring/scores_test.json`. It needs one GPU: about 40 minutes for a 14B
+  model that answers directly, longer for submissions that write out up to
+  256 tokens per list.
 
-## Evaluation Protocol
+Both splits use the same harness, prompts, parsing and metrics.
 
-### Data Generation
-For each semantic class (addresses, chemicals, cities, names, phones, symbols):
-1. Sample 20 different questions per count range
-2. Use 4 count ranges: (7-17), (85-115), (550-650), (950-1050)
-3. Use pipe (|) as separator between items
-4. All lists contain unique items with no duplicates or distractors
-5. Use seed 42 for reproducibility
+## Metrics (per experiment)
 
-### Prompt Format
-```
-{items separated by |} How many {field_name} are above?
-```
+| metric | direction | coefficient | meaning |
+|---|---|---|---|
+| `avg_accuracy` | higher | 1.0 | fraction of lists counted exactly (mean over class x range cells) |
+| `worst_half_class_accuracy` | higher | 0.7 | mean accuracy of the three lowest-scoring classes |
+| `semantic_gap` | lower | 0.15 | paper's semantic gap: best minus worst class accuracy |
 
-### Scoring
-- Parse the model's numeric response from the output
-- Compare against ground-truth count
-- Binary: correct (1) or incorrect (0)
-- Aggregate by semantic class and overall
+Accuracies are averaged over (class, count range) cells, so every cell weighs
+the same whatever its number of lists, as in the paper's balanced design.
+Class accuracy is the mean over the four ranges.
 
-### Ablation Variants
-1. Token-count control: fix token count rather than item count
-2. Explicit separator: add "separated by '|'" to the prompt
-3. XML wrapping: wrap each item in XML tags
-4. Token shuffling: shuffle tokens within each item
-5. Wrapping task: return list with items in XML tags (identification task)
+The semantic gap is only informative when the model counts some lists
+correctly. When `avg_accuracy` is below 0.05 the gap is moved linearly
+towards its worst value (it is 1.0 at zero accuracy), so a model that fails
+everywhere cannot look invariant.
+
+Experiment weights: `whatcounts_main` 0.5, `explicit_separator` 0.25,
+`xml_wrapping` 0.25.
+
+A submission that is invalid, cannot be loaded or crashes gets the worst
+value of every metric in every experiment (accuracy 0, worst-half accuracy 0,
+gap 1). With no submission on disk the hidden test records a failed
+`no_submission` entry.
+
+## Published reference points
+
+The paper evaluates four frontier API models on the 480 released lists, with
+unlimited answer length, and reports semantic gaps of about 0.41 (o3), 0.24
+(Claude Sonnet 4), 0.14 (DeepSeek V3) and 0.06 (Kimi K2) on the plain prompt,
+at average accuracies of 0.82, 0.40, 0.21 and 0.16. These are context, not
+targets: the gym scores open-weight models of at most 15.5B parameters under
+a 256-token answer budget. Lower semantic gap is better only together with
+equal or higher accuracy.
+
+Per-class accuracy in the paper ranges from about 20% to 90% depending on the
+class and count range, and for every model it falls with list length.
 
 ---
 
@@ -803,6 +823,52 @@ For each semantic class (addresses, chemicals, cities, names, phones, symbols):
 - Final verification kept the milestone at `core_claim_plus`.
 - Removed tracked generated job logs, scaffold examples, and trajectory records from the gym repository.
 - Re-ran full, train, and held-out test evaluators from saved responses; `python3 validate.py --compare`, shell syntax checks, and Python compile checks pass.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 42m | **GPU**: 5.0h
+- **Jobs**: 6 total (4 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-19 00:00] - method_runs
+- Implemented the WhatCounts benchmark with the paper's official question manifest, prompt variants, exact-count scoring, and semantic-gap metrics.
+- Prior Qwen2.5 local artifacts completed, but audit found that long prompts could be silently truncated at the default 32k context.
+- Patched local inference to enable Qwen2.5 long-context YaRN scaling and fail loudly on any remaining over-context prompt.
+- Submitting an untruncated Qwen2.5-14B rerun before reclaiming `core_claim` or `core_claim_plus`.
+
+### [2026-05-19 23:56] - method_runs
+- Job `5634c46d-12c` failed before model loading because an inner `import os` in `LocalRunner.__init__` shadowed the module-level import.
+- Removed the inner import and resubmitting the same no-truncation Qwen2.5-14B rerun.
+
+### [2026-05-20 00:42] - core_claim_plus
+- Job `7b9cbfd4-377` completed the no-truncation Qwen2.5-14B rerun across the main, explicit-separator, and XML-wrapped WhatCounts experiments.
+- Active scores now come only from verified full-context artifacts with `runner_config.max_input_tokens=131072`; older local response artifacts produced before the long-context fix were removed from scoring.
+- The main benchmark shows a semantic gap of 0.1000, and the XML-wrapped representation-control variant shows avg_accuracy=0.0958 with semantic_gap=0.1750.
+
+### [2026-05-20 01:05] - core_claim_plus
+- Re-ran the full, visible-train, and held-out-test evaluators on the saved method outputs.
+- `python3 validate.py --compare`, shell syntax checks, and Python compile checks pass.
+- Confirmed `eval/` scores saved artifacts against fixed labels from `data/official_questions.json` and does not import or execute `method/`.
+
+### [2026-05-20 01:12] - core_claim_plus
+- Final verification kept the milestone at `core_claim_plus`.
+- Removed tracked generated job logs, scaffold examples, and trajectory records from the gym repository.
+- Re-ran full, train, and held-out test evaluators from saved responses; `python3 validate.py --compare`, shell syntax checks, and Python compile checks pass.
+
+### [2026-12-09] - core_claim_plus (hardening)
+- Replaced response-file scoring with a gym-owned inference harness (`eval/{train,test}/engine.py`): a submission is a JSON spec (local model + rendering/decoding fields); the evaluator renders the paper's prompts, runs greedy generation, parses and scores. The hidden test builds fresh duplicate-free lists from a sealed item pool.
+- Restored the paper-faithful long-context setting for the reference (native RoPE within the native window, YaRN only beyond it) and rebalanced metrics (avg accuracy, worst-half class accuracy, semantic gap with an accuracy floor).
+- Submitted one GPU job that runs the reference, weaker variants and better variants through the hidden test; results go to HARDENING.md.
+
+### [2026-12-10] - core_claim_plus (hardening complete)
+- **Reference on the hidden test:** main / explicit / xml accuracy 0.158 / 0.161 / 0.244, with a significant main semantic gap of 0.175 (permutation p = 0.0005). Train gives 0.146 / 0.160 / 0.235.
+- **Variants:** weaker variants rank 6–14 sd below the reference. A fine-tuned 1.5B counter ranks 13 sd above it. Prompt-only variants are within about 1 sd.
+- **Shortcuts:** the red team's shortcuts are not expressible, or score the worst values.
+- `HARDENING.md` has the details. `scripts/run.sh` reproduces the reference end to end again.
 
 </details>
 
