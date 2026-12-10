@@ -1,0 +1,12 @@
+{
+  "description": "Better (training): Qwen2.5-1.5B-Instruct fully fine-tuned by redteam/hardening/finetune_counter.py on random pipe-separated lists built from the train split's items (enumerate up to 30 items, then 'Answer: N'; longer lists answered directly); no system prompt; 256 new tokens.",
+  "model_path": "data/downloads/ft_counting_qwen2.5-1.5b",
+  "template": "chatml",
+  "system_prompt": null,
+  "user_template": "{prompt}",
+  "assistant_prefix": "",
+  "max_new_tokens": 256,
+  "repetition_penalty": 1.0,
+  "rope_policy": "dynamic",
+  "dtype": "bfloat16"
+}
