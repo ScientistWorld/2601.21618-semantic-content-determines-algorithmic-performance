@@ -74,7 +74,7 @@ def make_example(rng, pool, spec, n=None, cls=None, exp=None):
 
 def main():
     import torch
-    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from transformers import AutoModelForCausalLM, AutoTokenizer, GenerationConfig
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default=os.path.join(ROOT, "data", "downloads", "ft_counting_qwen2.5-1.5b"))
@@ -90,13 +90,32 @@ def main():
     pool = load_pool()
     examples = [make_example(rng, pool, spec) for _ in range(args.examples)]
 
+    # Plain fp32 training (TF32 matmuls) with eager attention: a first attempt with
+    # bf16 autocast + SDPA gave NaN losses from the first step.
+    torch.backends.cuda.matmul.allow_tf32 = True
+    torch.backends.cudnn.allow_tf32 = True
     tok = AutoTokenizer.from_pretrained(BASE, local_files_only=True)
-    model = AutoModelForCausalLM.from_pretrained(BASE, local_files_only=True, torch_dtype=torch.float32)
+    model = AutoModelForCausalLM.from_pretrained(BASE, local_files_only=True, torch_dtype=torch.float32,
+                                                 attn_implementation="eager")
     model.to(args.device)
     model.config.use_cache = False
-    model.gradient_checkpointing_enable()
+    model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     model.train()
     end_id = tok.convert_tokens_to_ids("<|im_end|>")
+
+    def encode(ex):
+        p_ids = tok(ex["prompt"], add_special_tokens=False)["input_ids"]
+        t_ids = tok(ex["target"], add_special_tokens=False)["input_ids"] + [end_id]
+        ids = torch.tensor([p_ids + t_ids], device=args.device)
+        labels = ids.clone()
+        labels[0, :len(p_ids)] = -100
+        return ids, labels
+
+    with torch.no_grad():
+        probe = [float(model(input_ids=i, labels=l).loss) for i, l in map(encode, examples[:4])]
+    print("pre-training loss on 4 examples:", [round(x, 4) for x in probe], flush=True)
+    if not all(math.isfinite(x) for x in probe):
+        raise SystemExit("non-finite loss before any update; aborting")
 
     steps = math.ceil(len(examples) / args.accum)
     warmup = max(1, steps // 20)
@@ -105,31 +124,40 @@ def main():
         opt, lambda s: min(1.0, (s + 1) / warmup) * 0.5 * (1 + math.cos(math.pi * min(1.0, s / steps))))
     log = {"examples": len(examples), "steps": steps, "lr": args.lr, "accum": args.accum, "loss": []}
     started = time.time()
-    running = 0.0
+    running, counted, skipped_examples, skipped_steps = 0.0, 0, 0, 0
     for step in range(steps):
         batch = examples[step * args.accum:(step + 1) * args.accum]
         for ex in batch:
-            p_ids = tok(ex["prompt"], add_special_tokens=False)["input_ids"]
-            t_ids = tok(ex["target"], add_special_tokens=False)["input_ids"] + [end_id]
-            ids = torch.tensor([p_ids + t_ids], device=args.device)
-            labels = ids.clone()
-            labels[0, :len(p_ids)] = -100
-            with torch.autocast("cuda", dtype=torch.bfloat16):
-                loss = model(input_ids=ids, labels=labels).loss / len(batch)
-            loss.backward()
+            ids, labels = encode(ex)
+            loss = model(input_ids=ids, labels=labels).loss
+            if not torch.isfinite(loss):
+                skipped_examples += 1
+                print(f"non-finite loss skipped: n={ex['n']} cls={ex['cls']} exp={ex['exp']} len={ids.shape[1]}", flush=True)
+                continue
+            (loss / len(batch)).backward()
             running += float(loss)
-        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-        opt.step()
+            counted += 1
+        norm = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        if torch.isfinite(norm):
+            opt.step()
+        else:
+            skipped_steps += 1
         sched.step()
         opt.zero_grad(set_to_none=True)
+        if skipped_examples > 0.05 * len(examples) or skipped_steps > 20:
+            raise SystemExit(f"too many non-finite losses/gradients ({skipped_examples}, {skipped_steps}); aborting")
         if (step + 1) % 25 == 0 or step == steps - 1:
-            log["loss"].append([step + 1, round(running / 25, 4)])
-            print(f"step {step + 1}/{steps} loss {running / 25:.4f} ({time.time() - started:.0f}s)", flush=True)
-            running = 0.0
+            mean = running / max(1, counted)
+            log["loss"].append([step + 1, round(mean, 4)])
+            print(f"step {step + 1}/{steps} loss {mean:.4f} ({time.time() - started:.0f}s)", flush=True)
+            running, counted = 0.0, 0
+    log["skipped_examples"], log["skipped_steps"] = skipped_examples, skipped_steps
 
     # quick greedy check on fresh synthetic lists (own seed, not the hidden test)
     model.eval()
     model.config.use_cache = True
+    gen = GenerationConfig(do_sample=False, num_beams=1, max_new_tokens=256, eos_token_id=[end_id, tok.eos_token_id],
+                           pad_token_id=tok.pad_token_id or end_id, temperature=None, top_p=None, top_k=None)
     check_rng = random.Random(SEED + 1)
     hits = {}
     with torch.no_grad():
@@ -138,10 +166,7 @@ def main():
                 for _ in range(5):
                     ex = make_example(check_rng, pool, spec, n=check_rng.randint(7, 17), cls=cls, exp=exp)
                     ids = tok(ex["prompt"], add_special_tokens=False, return_tensors="pt")["input_ids"].to(args.device)
-                    with torch.autocast("cuda", dtype=torch.bfloat16):
-                        out = model.generate(input_ids=ids, attention_mask=torch.ones_like(ids), max_new_tokens=256,
-                                             do_sample=False, eos_token_id=[end_id, tok.eos_token_id],
-                                             pad_token_id=tok.pad_token_id or end_id)
+                    out = model.generate(input_ids=ids, attention_mask=torch.ones_like(ids), generation_config=gen)
                     text = tok.decode(out[0, ids.shape[1]:], skip_special_tokens=True)
                     hits.setdefault(cls, []).append(scoring.parse_count(text) == ex["n"])
     log["synthetic_short_accuracy"] = {cls: round(sum(v) / len(v), 3) for cls, v in hits.items()}
