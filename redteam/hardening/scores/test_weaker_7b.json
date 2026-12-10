@@ -4,27 +4,27 @@
     "whatcounts_main": {
       "results": {
         "weaker_qwen2.5-7b": {
-          "avg_accuracy": 0.0875,
-          "worst_half_class_accuracy": 0.0417,
-          "semantic_gap": 0.175
+          "avg_accuracy": 0.0958,
+          "worst_half_class_accuracy": 0.0639,
+          "semantic_gap": 0.1417
         }
       }
     },
     "explicit_separator": {
       "results": {
         "weaker_qwen2.5-7b": {
-          "avg_accuracy": 0.0833,
-          "worst_half_class_accuracy": 0.0417,
-          "semantic_gap": 0.15
+          "avg_accuracy": 0.1028,
+          "worst_half_class_accuracy": 0.0722,
+          "semantic_gap": 0.1333
         }
       }
     },
     "xml_wrapping": {
       "results": {
         "weaker_qwen2.5-7b": {
-          "avg_accuracy": 0.1792,
-          "worst_half_class_accuracy": 0.1417,
-          "semantic_gap": 0.125
+          "avg_accuracy": 0.1861,
+          "worst_half_class_accuracy": 0.1722,
+          "semantic_gap": 0.0583
         }
       }
     }

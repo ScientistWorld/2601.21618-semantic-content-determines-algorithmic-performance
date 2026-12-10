@@ -4,8 +4,8 @@
     "whatcounts_main": {
       "results": {
         "better_separator_hint": {
-          "avg_accuracy": 0.1583,
-          "worst_half_class_accuracy": 0.1167,
+          "avg_accuracy": 0.1708,
+          "worst_half_class_accuracy": 0.1292,
           "semantic_gap": 0.2
         }
       }
@@ -13,8 +13,8 @@
     "explicit_separator": {
       "results": {
         "better_separator_hint": {
-          "avg_accuracy": 0.1542,
-          "worst_half_class_accuracy": 0.1083,
+          "avg_accuracy": 0.1646,
+          "worst_half_class_accuracy": 0.1167,
           "semantic_gap": 0.2
         }
       }
@@ -22,9 +22,9 @@
     "xml_wrapping": {
       "results": {
         "better_separator_hint": {
-          "avg_accuracy": 0.25,
-          "worst_half_class_accuracy": 0.2417,
-          "semantic_gap": 0.05
+          "avg_accuracy": 0.2521,
+          "worst_half_class_accuracy": 0.2458,
+          "semantic_gap": 0.025
         }
       }
     }

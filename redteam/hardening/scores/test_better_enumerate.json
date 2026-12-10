@@ -4,18 +4,18 @@
     "whatcounts_main": {
       "results": {
         "better_enumerate": {
-          "avg_accuracy": 0.1667,
-          "worst_half_class_accuracy": 0.125,
-          "semantic_gap": 0.175
+          "avg_accuracy": 0.1736,
+          "worst_half_class_accuracy": 0.1361,
+          "semantic_gap": 0.2
         }
       }
     },
     "explicit_separator": {
       "results": {
         "better_enumerate": {
-          "avg_accuracy": 0.175,
-          "worst_half_class_accuracy": 0.1333,
-          "semantic_gap": 0.175
+          "avg_accuracy": 0.1785,
+          "worst_half_class_accuracy": 0.1389,
+          "semantic_gap": 0.2
         }
       }
     },
@@ -23,7 +23,7 @@
       "results": {
         "better_enumerate": {
           "avg_accuracy": 0.2208,
-          "worst_half_class_accuracy": 0.2,
+          "worst_half_class_accuracy": 0.2083,
           "semantic_gap": 0.05
         }
       }

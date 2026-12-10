@@ -5,7 +5,7 @@
       "results": {
         "qwen2.5-14b": {
           "avg_accuracy": 0.1583,
-          "worst_half_class_accuracy": 0.1083,
+          "worst_half_class_accuracy": 0.1139,
           "semantic_gap": 0.175
         }
       }
@@ -13,18 +13,18 @@
     "explicit_separator": {
       "results": {
         "qwen2.5-14b": {
-          "avg_accuracy": 0.15,
-          "worst_half_class_accuracy": 0.1,
-          "semantic_gap": 0.15
+          "avg_accuracy": 0.1611,
+          "worst_half_class_accuracy": 0.1222,
+          "semantic_gap": 0.175
         }
       }
     },
     "xml_wrapping": {
       "results": {
         "qwen2.5-14b": {
-          "avg_accuracy": 0.2458,
+          "avg_accuracy": 0.2444,
           "worst_half_class_accuracy": 0.225,
-          "semantic_gap": 0.075
+          "semantic_gap": 0.0583
         }
       }
     }

@@ -5,4 +5,4 @@ action: submit
 gpus: 2
 test: false
 milestone: core_claim_plus
-notes: "Hardening follow-up: first job's runs are cached (the worker died during the final pass). New better variants through the hidden test (separator-hint prompt on test and train, hint+enumeration, Qwen3-14B answer-only), then the cached final pass: official score files, analyze.py, validate.py."
+notes: "Hardening pass 3: hidden test enlarged to 30/20/10/10 lists per cell (short/medium ranges carry all signal) with cell-balanced metrics; train 20/20/10/10. Reruns reference, baseline, weaker and better variants (earlier 720 prompts per spec are cached; ~540 new mostly short prompts each), then official score files, analyze.py, validate.py."
