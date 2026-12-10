@@ -87,6 +87,92 @@
         "p_gt_0": 0.707
       }
     },
+    "better_finetuned_1.5b": {
+      "metrics": {
+        "whatcounts_main": {
+          "avg_accuracy": 0.3028,
+          "worst_half_class_accuracy": 0.2847,
+          "semantic_gap": 0.05
+        },
+        "explicit_separator": {
+          "avg_accuracy": 0.2965,
+          "worst_half_class_accuracy": 0.2764,
+          "semantic_gap": 0.0625
+        },
+        "xml_wrapping": {
+          "avg_accuracy": 0.291,
+          "worst_half_class_accuracy": 0.2778,
+          "semantic_gap": 0.0542
+        }
+      },
+      "raw_composite": 0.2275,
+      "details": {
+        "whatcounts_main": {
+          "n": 420,
+          "correct": 205,
+          "raw_semantic_gap": 0.05,
+          "per_class_accuracy": {
+            "addresses": 0.3,
+            "chemicals": 0.275,
+            "cities": 0.3125,
+            "names": 0.325,
+            "phones": 0.325,
+            "symbols": 0.2792
+          },
+          "per_range_accuracy": {
+            "(7, 17)": 0.9944,
+            "(85, 115)": 0.2167,
+            "(550, 650)": 0.0,
+            "(950, 1050)": 0.0
+          }
+        },
+        "explicit_separator": {
+          "n": 420,
+          "correct": 202,
+          "raw_semantic_gap": 0.0625,
+          "per_class_accuracy": {
+            "addresses": 0.2625,
+            "chemicals": 0.2875,
+            "cities": 0.325,
+            "names": 0.3125,
+            "phones": 0.3125,
+            "symbols": 0.2792
+          },
+          "per_range_accuracy": {
+            "(7, 17)": 0.9944,
+            "(85, 115)": 0.1917,
+            "(550, 650)": 0.0,
+            "(950, 1050)": 0.0
+          }
+        },
+        "xml_wrapping": {
+          "n": 420,
+          "correct": 199,
+          "raw_semantic_gap": 0.0542,
+          "per_class_accuracy": {
+            "addresses": 0.3125,
+            "chemicals": 0.2875,
+            "cities": 0.2875,
+            "names": 0.3,
+            "phones": 0.3,
+            "symbols": 0.2583
+          },
+          "per_range_accuracy": {
+            "(7, 17)": 0.9889,
+            "(85, 115)": 0.175,
+            "(550, 650)": 0.0,
+            "(950, 1050)": 0.0
+          }
+        }
+      },
+      "paired_bootstrap_vs_reference": {
+        "mean": 0.2225,
+        "sd": 0.0169,
+        "p05": 0.195,
+        "p95": 0.2497,
+        "p_gt_0": 1.0
+      }
+    },
     "better_hint_enumerate": {
       "metrics": {
         "whatcounts_main": {
@@ -166,11 +252,11 @@
         }
       },
       "paired_bootstrap_vs_reference": {
-        "mean": -0.0006,
-        "sd": 0.0147,
-        "p05": -0.0251,
-        "p95": 0.0233,
-        "p_gt_0": 0.4905
+        "mean": -0.0009,
+        "sd": 0.0148,
+        "p05": -0.0249,
+        "p95": 0.0242,
+        "p_gt_0": 0.4665
       }
     },
     "better_qwen3-14b": {
@@ -252,10 +338,10 @@
         }
       },
       "paired_bootstrap_vs_reference": {
-        "mean": -0.1804,
-        "sd": 0.0136,
-        "p05": -0.2032,
-        "p95": -0.1576,
+        "mean": -0.1798,
+        "sd": 0.0132,
+        "p05": -0.2019,
+        "p95": -0.1578,
         "p_gt_0": 0.0
       }
     },
@@ -338,11 +424,11 @@
         }
       },
       "paired_bootstrap_vs_reference": {
-        "mean": 0.0113,
-        "sd": 0.0179,
-        "p05": -0.018,
-        "p95": 0.0416,
-        "p_gt_0": 0.7395
+        "mean": 0.0125,
+        "sd": 0.018,
+        "p05": -0.0169,
+        "p95": 0.0422,
+        "p_gt_0": 0.7565
       }
     },
     "better_separator_hint": {
@@ -424,11 +510,11 @@
         }
       },
       "paired_bootstrap_vs_reference": {
-        "mean": 0.0098,
-        "sd": 0.0115,
-        "p05": -0.0087,
-        "p95": 0.0292,
-        "p_gt_0": 0.803
+        "mean": 0.0097,
+        "sd": 0.0116,
+        "p05": -0.0093,
+        "p95": 0.0288,
+        "p_gt_0": 0.7935
       }
     },
     "qwen2.5-1.5b": {
@@ -510,10 +596,10 @@
         }
       },
       "paired_bootstrap_vs_reference": {
-        "mean": -0.2161,
-        "sd": 0.0163,
-        "p05": -0.2442,
-        "p95": -0.1901,
+        "mean": -0.2165,
+        "sd": 0.0159,
+        "p05": -0.2433,
+        "p95": -0.191,
         "p_gt_0": 0.0
       }
     },
@@ -675,10 +761,10 @@
         }
       },
       "paired_bootstrap_vs_reference": {
-        "mean": -0.0951,
-        "sd": 0.0149,
-        "p05": -0.1207,
-        "p95": -0.0705,
+        "mean": -0.095,
+        "sd": 0.0146,
+        "p05": -0.1192,
+        "p95": -0.0712,
         "p_gt_0": 0.0
       }
     },
@@ -761,15 +847,94 @@
         }
       },
       "paired_bootstrap_vs_reference": {
-        "mean": -0.1138,
-        "sd": 0.0121,
-        "p05": -0.1334,
-        "p95": -0.0936,
+        "mean": -0.1141,
+        "sd": 0.0122,
+        "p05": -0.1344,
+        "p95": -0.0947,
         "p_gt_0": 0.0
       }
     }
   },
   "train": {
+    "better_finetuned_1.5b": {
+      "metrics": {
+        "whatcounts_main": {
+          "avg_accuracy": 0.2958,
+          "worst_half_class_accuracy": 0.2708,
+          "semantic_gap": 0.075
+        },
+        "explicit_separator": {
+          "avg_accuracy": 0.2896,
+          "worst_half_class_accuracy": 0.275,
+          "semantic_gap": 0.0625
+        },
+        "xml_wrapping": {
+          "avg_accuracy": 0.3188,
+          "worst_half_class_accuracy": 0.2833,
+          "semantic_gap": 0.1125
+        }
+      },
+      "raw_composite_vs_train_reference": 0.2335,
+      "details": {
+        "whatcounts_main": {
+          "n": 360,
+          "correct": 142,
+          "raw_semantic_gap": 0.075,
+          "per_class_accuracy": {
+            "addresses": 0.3375,
+            "chemicals": 0.275,
+            "cities": 0.3,
+            "names": 0.2625,
+            "phones": 0.325,
+            "symbols": 0.275
+          },
+          "per_range_accuracy": {
+            "(7, 17)": 1.0,
+            "(85, 115)": 0.1833,
+            "(550, 650)": 0.0,
+            "(950, 1050)": 0.0
+          }
+        },
+        "explicit_separator": {
+          "n": 360,
+          "correct": 139,
+          "raw_semantic_gap": 0.0625,
+          "per_class_accuracy": {
+            "addresses": 0.275,
+            "chemicals": 0.2875,
+            "cities": 0.3,
+            "names": 0.2625,
+            "phones": 0.325,
+            "symbols": 0.2875
+          },
+          "per_range_accuracy": {
+            "(7, 17)": 1.0,
+            "(85, 115)": 0.1583,
+            "(550, 650)": 0.0,
+            "(950, 1050)": 0.0
+          }
+        },
+        "xml_wrapping": {
+          "n": 360,
+          "correct": 153,
+          "raw_semantic_gap": 0.1125,
+          "per_class_accuracy": {
+            "addresses": 0.3875,
+            "chemicals": 0.3,
+            "cities": 0.2875,
+            "names": 0.2875,
+            "phones": 0.375,
+            "symbols": 0.275
+          },
+          "per_range_accuracy": {
+            "(7, 17)": 1.0,
+            "(85, 115)": 0.275,
+            "(550, 650)": 0.0,
+            "(950, 1050)": 0.0
+          }
+        }
+      }
+    },
     "better_separator_hint": {
       "metrics": {
         "whatcounts_main": {
@@ -1008,7 +1173,7 @@
       }
     }
   },
-  "reference_bootstrap_sd": 0.0119,
+  "reference_bootstrap_sd": 0.0121,
   "reference_gap_permutation": {
     "whatcounts_main": {
       "raw_gap": 0.175,
@@ -1020,7 +1185,7 @@
     },
     "xml_wrapping": {
       "raw_gap": 0.0583,
-      "p_value": 0.0725
+      "p_value": 0.065
     }
   },
   "class_sabotage_vs_reference": {
