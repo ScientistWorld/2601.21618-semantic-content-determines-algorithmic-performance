@@ -5,4 +5,4 @@ action: submit
 gpus: 2
 test: false
 milestone: core_claim_plus
-notes: "Hardening pass 3: hidden test enlarged to 30/20/10/10 lists per cell (short/medium ranges carry all signal) with cell-balanced metrics; train 20/20/10/10. Reruns reference, baseline, weaker and better variants (earlier 720 prompts per spec are cached; ~540 new mostly short prompts each), then official score files, analyze.py, validate.py."
+notes: "Hardening pass 4 (retry): fine-tune Qwen2.5-1.5B to count in fp32/TF32 with eager attention and NaN guards (previous bf16 attempt gave NaN), then score through the unchanged harness on hidden test and train; cached final pass + analyze + validate."
