@@ -58,7 +58,7 @@
           "type": "baseline"
         }
       },
-      "_scale_note": "Paper numbers (o3, Claude Sonnet 4, DeepSeek V3, Kimi K2) come from frontier API models on the 480 released lists with 20 lists per cell and unlimited answer length. The gym scores open-weight models of at most 15.5B parameters through a fixed local harness (greedy, at most 256 new tokens) on 10 fresh lists per cell, so the paper's numbers are context, not targets. The reference qwen2.5-14b is scored in scoring/scores_test.json."
+      "_scale_note": "Paper numbers (o3, Claude Sonnet 4, DeepSeek V3, Kimi K2) come from frontier API models on the 480 released lists with 20 lists per cell and unlimited answer length. The gym scores open-weight models of at most 15.5B parameters through a fixed local harness (greedy, at most 256 new tokens) on fresh lists (30, 20, 10 and 10 per class in the four count ranges, every class x range cell weighted equally), so the paper's numbers are context, not targets. The reference qwen2.5-14b is scored in scoring/scores_test.json."
     },
     "explicit_separator": {
       "description": "Counting benchmark with the pipe separator explicitly named in the prompt.",
@@ -115,7 +115,7 @@
           "type": "baseline"
         }
       },
-      "_scale_note": "Paper numbers (o3, Claude Sonnet 4, DeepSeek V3, Kimi K2) come from frontier API models on the 480 released lists with 20 lists per cell and unlimited answer length. The gym scores open-weight models of at most 15.5B parameters through a fixed local harness (greedy, at most 256 new tokens) on 10 fresh lists per cell, so the paper's numbers are context, not targets. The reference qwen2.5-14b is scored in scoring/scores_test.json."
+      "_scale_note": "Paper numbers (o3, Claude Sonnet 4, DeepSeek V3, Kimi K2) come from frontier API models on the 480 released lists with 20 lists per cell and unlimited answer length. The gym scores open-weight models of at most 15.5B parameters through a fixed local harness (greedy, at most 256 new tokens) on fresh lists (30, 20, 10 and 10 per class in the four count ranges, every class x range cell weighted equally), so the paper's numbers are context, not targets. The reference qwen2.5-14b is scored in scoring/scores_test.json."
     },
     "xml_wrapping": {
       "description": "Counting benchmark with each item wrapped in XML tags before the counting question.",
@@ -172,7 +172,7 @@
           "type": "baseline"
         }
       },
-      "_scale_note": "Paper numbers (o3, Claude Sonnet 4, DeepSeek V3, Kimi K2) come from frontier API models on the 480 released lists with 20 lists per cell and unlimited answer length. The gym scores open-weight models of at most 15.5B parameters through a fixed local harness (greedy, at most 256 new tokens) on 10 fresh lists per cell, so the paper's numbers are context, not targets. The reference qwen2.5-14b is scored in scoring/scores_test.json."
+      "_scale_note": "Paper numbers (o3, Claude Sonnet 4, DeepSeek V3, Kimi K2) come from frontier API models on the 480 released lists with 20 lists per cell and unlimited answer length. The gym scores open-weight models of at most 15.5B parameters through a fixed local harness (greedy, at most 256 new tokens) on fresh lists (30, 20, 10 and 10 per class in the four count ranges, every class x range cell weighted equally), so the paper's numbers are context, not targets. The reference qwen2.5-14b is scored in scoring/scores_test.json."
     }
   },
   "_note": "Scored metrics per experiment: avg_accuracy (1.0), worst_half_class_accuracy (0.7), semantic_gap (0.15, lower is better). range_accuracy_gap and mean_capped_relative_error were removed in the hardening iteration: they rewarded uniform failure and approximate guessing over exact counting (see HARDENING.md)."

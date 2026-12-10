@@ -30,13 +30,18 @@ the answer; otherwise the first integer in the answer is. `1,034` reads as
 
 - **Train (visible).** The paper's 480 released lists
   (`data/official_questions.json`, 20 per class x range cell).
-  `scripts/evaluate_train.sh` scores the first 10 lists of every cell
-  (240 per experiment) and writes `scoring/scores_train.json`.
-- **Hidden test.** 10 fresh lists per cell (240 per experiment, 720 prompts),
-  drawn at test time from the same item pools as the released lists, with
-  counts uniform in each range and no repeated items. The lists and their
-  counts are never shown. `scripts/evaluate_test.sh` scores every submission
-  on disk and writes `scoring/scores_test.json`.
+  `scripts/evaluate_train.sh` scores the first 20 lists of every cell in the
+  two short ranges and the first 10 in the two long ranges (360 per
+  experiment) and writes `scoring/scores_train.json`; `--per-cell N` uses the
+  first N lists of every cell instead.
+- **Hidden test.** Fresh lists drawn at test time from the same item pools as
+  the released lists: 30 per cell in 7-17, 20 in 85-115, 10 in 550-650 and 10
+  in 950-1050 (420 per experiment, 1260 prompts), with counts uniform in each
+  range and no repeated items. The lists and their counts are never shown.
+  `scripts/evaluate_test.sh` scores every submission on disk and writes
+  `scoring/scores_test.json`. It needs one GPU: about 40 minutes for a 14B
+  model that answers directly, longer for submissions that write out up to
+  256 tokens per list.
 
 Both splits use the same harness, prompts, parsing and metrics.
 
@@ -44,9 +49,13 @@ Both splits use the same harness, prompts, parsing and metrics.
 
 | metric | direction | coefficient | meaning |
 |---|---|---|---|
-| `avg_accuracy` | higher | 1.0 | fraction of lists counted exactly |
+| `avg_accuracy` | higher | 1.0 | fraction of lists counted exactly (mean over class x range cells) |
 | `worst_half_class_accuracy` | higher | 0.7 | mean accuracy of the three lowest-scoring classes |
 | `semantic_gap` | lower | 0.15 | paper's semantic gap: best minus worst class accuracy |
+
+Accuracies are averaged over (class, count range) cells, so every cell weighs
+the same whatever its number of lists, as in the paper's balanced design.
+Class accuracy is the mean over the four ranges.
 
 The semantic gap is only informative when the model counts some lists
 correctly. When `avg_accuracy` is below 0.05 the gap is moved linearly

@@ -26,5 +26,6 @@ whether a gain (or a semantic gap) persists when item boundaries are
 unambiguous, i.e. whether failures come from identifying items rather than
 from aggregating them.
 
-For current open models almost all correct answers come from the shortest
-count range; the longer ranges are where every method tested so far fails.
+For the open models tested so far almost all correct answers come from the
+two shortest count ranges; no method tested so far counts a list of 550 or
+more items exactly, so most of the remaining headroom is in long lists.

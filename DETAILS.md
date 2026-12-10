@@ -1,3 +1,5 @@
+> **Historical log.** Sections below describe earlier iterations, which scored saved response files. The current gym runs submitted models through its own harness on hidden fresh lists; see `HARDENING.md`, `PROGRESS.md` and `briefing/evaluation.md` for the current setup and numbers.
+
 # Overview
 
 - **Paper ID:** 2601.21618

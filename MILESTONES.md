@@ -34,5 +34,11 @@
 - Restored the paper-faithful long-context setting for the reference (native RoPE within the native window, YaRN only beyond it) and rebalanced metrics (avg accuracy, worst-half class accuracy, semantic gap with an accuracy floor).
 - Submitted one GPU job that runs the reference, weaker variants and better variants through the hidden test; results go to HARDENING.md.
 
+### [2026-12-10] - core_claim_plus (hardening complete)
+- **Reference on the hidden test:** main / explicit / xml accuracy 0.158 / 0.161 / 0.244, with a significant main semantic gap of 0.175 (permutation p = 0.0005). Train gives 0.146 / 0.160 / 0.235.
+- **Variants:** weaker variants rank 6–14 sd below the reference. A fine-tuned 1.5B counter ranks 13 sd above it. Prompt-only variants are within about 1 sd.
+- **Shortcuts:** the red team's shortcuts are not expressible, or score the worst values.
+- `HARDENING.md` has the details. `scripts/run.sh` reproduces the reference end to end again.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

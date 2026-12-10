@@ -1,8 +1,9 @@
 # Evaluation Targets
 
-All three experiments are scored on the hidden test (fresh lists, 10 per
-class x count range cell, 240 per experiment) through the gym's own inference
-harness, with the same metrics. The paper's claim is that counting accuracy
+All three experiments are scored on the hidden test (fresh lists; 30, 20, 10
+and 10 per class in the four count ranges, 420 per experiment; every class x
+range cell weighs the same) through the gym's own inference harness, with the
+same metrics. The paper's claim is that counting accuracy
 depends on the semantic class; an improvement must raise exact counting
 without buying it with more semantic dependence.
 
