@@ -5,9 +5,11 @@ Usage (no arguments needed):
     python3 -I eval/train/run.py [--specs SPEC.json ...] [--output PATH]
                                  [--per-cell N] [--experiments EXP ...] [--device cuda:0]
 
-The train split is the paper's official question set (data/official_questions.json),
-using the first N lists (default 10 of 20) of every (semantic class, count range)
-cell. Each submission in method/submissions/ is run through the gym-owned harness
+The train split is the paper's official question set (data/official_questions.json,
+20 lists per (semantic class, count range) cell). By default it uses the first 20
+lists of each cell in the two short ranges and the first 10 in the two long ranges
+(every model so far scores 0 on long lists; metrics weigh every cell equally);
+--per-cell N uses the first N lists of every cell instead. Each submission in method/submissions/ is run through the gym-owned harness
 (engine.py), exactly as the hidden test runs it on lists it never shows. Generations
 are cached per (submission, checkpoint files, prompt) in eval/train/_cache/ unless
 WHATCOUNTS_TRAIN_CACHE=off.
@@ -36,7 +38,7 @@ import engine  # noqa: E402
 import scoring  # noqa: E402
 
 SLICE = "train"
-DEFAULT_PER_CELL = 10
+DEFAULT_PER_RANGE = {(7, 17): 20, (85, 115): 20, (550, 650): 10, (950, 1050): 10}
 QUESTIONS_PATH = os.path.join(ROOT, "data", "official_questions.json")
 DEFAULT_SPEC_GLOB = os.path.join(ROOT, "method", "submissions", "*.json")
 DEFAULT_OUTPUT = os.path.join(ROOT, "scoring", "scores_train.json")
@@ -44,7 +46,7 @@ DEFAULT_CACHE = os.path.join(HERE, "_cache")
 DETAILS_DIR = os.path.join(HERE, "_runs")
 
 
-def load_lists(per_cell: int) -> list[dict]:
+def load_lists(per_cell: int | None) -> list[dict]:
     with open(QUESTIONS_PATH, encoding="utf-8") as handle:
         questions = json.load(handle)["questions"]
     by_key = {}
@@ -53,7 +55,7 @@ def load_lists(per_cell: int) -> list[dict]:
     lists = []
     for cls in scoring.CLASSES:
         for lo, hi in scoring.COUNT_RANGES:
-            for k in range(per_cell):
+            for k in range(per_cell if per_cell else DEFAULT_PER_RANGE[(lo, hi)]):
                 q = by_key[(cls, scoring.range_key(lo, hi), k)]
                 lists.append({
                     "semantic_class": cls,
@@ -137,15 +139,16 @@ def main() -> int:
     parser.add_argument("--specs", nargs="*", default=None,
                         help="spec files to score (default: method/submissions/*.json)")
     parser.add_argument("--output", default=DEFAULT_OUTPUT)
-    parser.add_argument("--per-cell", type=int, default=DEFAULT_PER_CELL,
-                        help="lists per (class, range) cell, 1-20 (default 10)")
+    parser.add_argument("--per-cell", type=int, default=None,
+                        help="lists per (class, range) cell, 1-20 (default: 20 in the "
+                             "two short ranges, 10 in the two long ranges)")
     parser.add_argument("--experiments", nargs="*", default=list(scoring.EXPERIMENTS),
                         choices=list(scoring.EXPERIMENTS))
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--check-only", action="store_true",
                         help="only validate the submissions (no GPU, nothing written)")
     args = parser.parse_args()
-    if not 1 <= args.per_cell <= 20:
+    if args.per_cell is not None and not 1 <= args.per_cell <= 20:
         parser.error("--per-cell must be between 1 and 20")
     if args.check_only:
         paths = sorted(args.specs) if args.specs is not None else sorted(glob.glob(DEFAULT_SPEC_GLOB))

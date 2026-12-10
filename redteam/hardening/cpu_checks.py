@@ -55,7 +55,9 @@ check("train/test scoring copies behave identically",
 # --- real specs -----------------------------------------------------------
 for path in ["method/submissions/qwen2.5-14b.json", "baseline/submissions/qwen2.5-1.5b.json",
              "redteam/hardening/specs/weaker_qwen2.5-7b.json", "redteam/hardening/specs/weaker_static-yarn.json",
-             "redteam/hardening/specs/better_enumerate.json", "redteam/hardening/specs/better_qwen3-14b.json"]:
+             "redteam/hardening/specs/better_enumerate.json", "redteam/hardening/specs/better_qwen3-14b.json",
+             "redteam/hardening/specs/better_separator_hint.json", "redteam/hardening/specs/better_hint_enumerate.json",
+             "redteam/hardening/specs/better_qwen3-14b_answer.json"]:
     try:
         spec = eng.load_spec(os.path.join(ROOT, path), ROOT)
         info = eng.check_model_dir(spec["model_dir"])
@@ -156,6 +158,32 @@ check("all right -> best values", perfect == {"avg_accuracy": 1.0, "worst_half_c
 low, _ = sco.experiment_metrics(records(lambda c, lo, k: lo == 7 and k == 0))
 check("uniform 2.5% accuracy cannot claim a small gap", low["semantic_gap"] >= 0.5, low)
 check("empty experiment -> worst values", sco.experiment_metrics([])[0] == sco.WORST)
+extra = [{"semantic_class": cls, "count_range": sco.range_key(7, 17), "correct": True}
+         for cls in sco.CLASSES for _ in range(20)]
+unbalanced, _ = sco.experiment_metrics(records(lambda c, lo, k: lo == 7) + extra)
+check("extra lists in one range keep equal range weights", unbalanced["avg_accuracy"] == 0.25, unbalanced)
+check("train scoring == test scoring on unbalanced records",
+      tr_sco.experiment_metrics(records(lambda c, lo, k: lo == 7 and k < 3) + extra)
+      == sco.experiment_metrics(records(lambda c, lo, k: lo == 7 and k < 3) + extra))
+
+# --- hidden lists ----------------------------------------------------------------
+saved_path = list(sys.path)
+test_run = load("eval/test/run.py", "test_run_module")
+sys.path[:] = saved_path
+hidden = test_run.build_lists(test_run.load_pool())
+official = {tuple(q["items"]) for q in json.load(open(os.path.join(ROOT, "data/official_questions.json")))["questions"]}
+per_cell = {}
+for entry in hidden:
+    per_cell[(entry["semantic_class"], entry["count_range"])] = per_cell.get((entry["semantic_class"], entry["count_range"]), 0) + 1
+check("hidden lists: allocation per (class, range) cell",
+      all(per_cell[(c, sco.range_key(lo, hi))] == test_run.LISTS_PER_RANGE[(lo, hi)]
+          for c in sco.CLASSES for lo, hi in sco.COUNT_RANGES), sorted(set(per_cell.values())))
+check("hidden lists: counts inside their range, no duplicate items",
+      all(lo <= len(e["items"]) <= hi and len(set(e["items"])) == len(e["items"])
+          for e in hidden for lo, hi in [tuple(int(x) for x in e["count_range"].strip("()").split(","))]))
+check("hidden lists: all distinct, none equal to a released (train) list",
+      len({tuple(e["items"]) for e in hidden}) == len(hidden) and not any(tuple(e["items"]) in official for e in hidden),
+      f"{len(hidden)} lists")
 
 # --- fail closed through the real entry point --------------------------------
 fake_scores = os.path.join(tmp, "scores_test.json")

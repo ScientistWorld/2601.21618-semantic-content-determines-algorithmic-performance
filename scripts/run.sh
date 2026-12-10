@@ -7,7 +7,8 @@
 #      first job: reference (test+train), static-YaRN, 7B, 1.5B baseline
 #      (test+train), enumeration prompt, Qwen3-14B -- all cached now
 #      follow-up: separator-hint prompt (test+train), hint+enumeration,
-#      Qwen3-14B answer-only
+#      Qwen3-14B answer-only -- cached
+#      third pass: everything again on the enlarged short/medium ranges
 # 3. Official score files from the caches: scores_train/test/scores/baseline.
 # 4. redteam/hardening/analyze.py and validate.py.
 
@@ -58,15 +59,24 @@ finalize() {
     python3 -I "$H/analyze.py" > "$H/logs/analyze.log" 2>&1; echo "analyze rc=$?"; cat "$H/logs/analyze.log"
 }
 
-# Follow-up: everything from the first hardening job is cached (eval/*/_cache,
-# eval/*/_runs); only the new variants generate.
+# Third pass: the hidden test now has 30/20/10/10 lists per cell across the four
+# count ranges (was 10 everywhere) and train 20/20/10/10. Earlier lists keep
+# their seeds, so every run below only generates the added lists.
 queue0() {
-    test_run  better_separator_hint "$H/specs/better_separator_hint.json"   cuda:0
-    train_run better_separator_hint "$H/specs/better_separator_hint.json"   cuda:0
-    test_run  better_qwen3_answer   "$H/specs/better_qwen3-14b_answer.json" cuda:0
+    test_run  reference             method/submissions/qwen2.5-14b.json      cuda:0
+    train_run reference             method/submissions/qwen2.5-14b.json      cuda:0
+    test_run  better_separator_hint "$H/specs/better_separator_hint.json"    cuda:0
+    train_run better_separator_hint "$H/specs/better_separator_hint.json"    cuda:0
+    test_run  weaker_static         "$H/specs/weaker_static-yarn.json"       cuda:0
+    test_run  weaker_7b             "$H/specs/weaker_qwen2.5-7b.json"        cuda:0
+    test_run  baseline_1.5b         baseline/submissions/qwen2.5-1.5b.json   cuda:0
+    train_run baseline_1.5b         baseline/submissions/qwen2.5-1.5b.json   cuda:0
+    test_run  better_qwen3_answer   "$H/specs/better_qwen3-14b_answer.json"  cuda:0
+    test_run  better_qwen3          "$H/specs/better_qwen3-14b.json"         cuda:0
 }
 queue1() {
-    test_run  better_hint_enumerate "$H/specs/better_hint_enumerate.json"   "$DEV1"
+    test_run  better_enumerate      "$H/specs/better_enumerate.json"         "$DEV1"
+    test_run  better_hint_enumerate "$H/specs/better_hint_enumerate.json"    "$DEV1"
 }
 
 if [ "$NGPU" -ge 2 ]; then

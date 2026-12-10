@@ -69,23 +69,28 @@ def experiment_metrics(records: list[dict]) -> tuple[dict, dict]:
     """Score one experiment from per-list records.
 
     Each record has ``semantic_class``, ``count_range`` and ``correct``.
+    Accuracies are means over (class, count range) cells, so a split with more
+    lists in some ranges keeps the paper's equal weighting of ranges; with equal
+    lists per cell this is plain accuracy over all lists.
     Returns (scored metrics, diagnostic breakdown).
     """
     if not records:
         return dict(WORST), {}
-    per_class: dict[str, list[int]] = {cls: [0, 0] for cls in CLASSES}
-    per_range: dict[str, list[int]] = {range_key(lo, hi): [0, 0] for lo, hi in COUNT_RANGES}
+    ranges = [range_key(lo, hi) for lo, hi in COUNT_RANGES]
+    cells: dict[tuple[str, str], list[int]] = {(cls, key): [0, 0] for cls in CLASSES for key in ranges}
     correct_total = 0
     for record in records:
         hit = int(bool(record["correct"]))
-        per_class[record["semantic_class"]][0] += hit
-        per_class[record["semantic_class"]][1] += 1
-        per_range[record["count_range"]][0] += hit
-        per_range[record["count_range"]][1] += 1
+        cell = cells[(record["semantic_class"], record["count_range"])]
+        cell[0] += hit
+        cell[1] += 1
         correct_total += hit
-    class_acc = {cls: (c / n if n else 0.0) for cls, (c, n) in per_class.items()}
-    range_acc = {key: (c / n if n else 0.0) for key, (c, n) in per_range.items()}
-    avg = correct_total / len(records)
+    # Every (class, range) cell weighs the same, as in the paper's balanced design;
+    # a cell without records counts as accuracy 0.
+    cell_acc = {key: (c / n if n else 0.0) for key, (c, n) in cells.items()}
+    class_acc = {cls: sum(cell_acc[(cls, key)] for key in ranges) / len(ranges) for cls in CLASSES}
+    range_acc = {key: sum(cell_acc[(cls, key)] for cls in CLASSES) / len(CLASSES) for key in ranges}
+    avg = sum(cell_acc.values()) / len(cell_acc)
     ordered = sorted(class_acc.values())
     half = max(1, len(ordered) // 2)
     worst_half = sum(ordered[:half]) / half

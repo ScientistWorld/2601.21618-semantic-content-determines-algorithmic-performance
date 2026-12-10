@@ -1,12 +1,12 @@
 {
  "oracle_range_midpoint": {
-  "avg_accuracy": 0.0417,
-  "worst_half_class_accuracy": 0.025,
-  "semantic_gap": 0.2083
+  "avg_accuracy": 0.0312,
+  "worst_half_class_accuracy": 0.0181,
+  "semantic_gap": 0.4089
  },
  "oracle_best_constant_per_range": {
-  "avg_accuracy": 0.0833,
-  "worst_half_class_accuracy": 0.05,
-  "semantic_gap": 0.15
+  "avg_accuracy": 0.0736,
+  "worst_half_class_accuracy": 0.0444,
+  "semantic_gap": 0.1042
  }
 }

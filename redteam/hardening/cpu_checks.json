@@ -40,6 +40,21 @@
     "detail": "{'model_type': 'qwen3', 'parameters': 14768307200, 'native_context': 40960}"
   },
   {
+    "check": "valid spec redteam/hardening/specs/better_separator_hint.json",
+    "ok": true,
+    "detail": "{'model_type': 'qwen2', 'parameters': 14770033664, 'native_context': 32768}"
+  },
+  {
+    "check": "valid spec redteam/hardening/specs/better_hint_enumerate.json",
+    "ok": true,
+    "detail": "{'model_type': 'qwen2', 'parameters': 14770033664, 'native_context': 32768}"
+  },
+  {
+    "check": "valid spec redteam/hardening/specs/better_qwen3-14b_answer.json",
+    "ok": true,
+    "detail": "{'model_type': 'qwen3', 'parameters': 14768307200, 'native_context': 40960}"
+  },
+  {
     "check": "reference rendering == Qwen2.5 default chat template",
     "ok": true,
     "detail": ""
@@ -163,6 +178,31 @@
     "check": "empty experiment -> worst values",
     "ok": true,
     "detail": ""
+  },
+  {
+    "check": "extra lists in one range keep equal range weights",
+    "ok": true,
+    "detail": "{'avg_accuracy': 0.25, 'worst_half_class_accuracy': 0.25, 'semantic_gap': 0.0}"
+  },
+  {
+    "check": "train scoring == test scoring on unbalanced records",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "hidden lists: allocation per (class, range) cell",
+    "ok": true,
+    "detail": "[10, 20, 30]"
+  },
+  {
+    "check": "hidden lists: counts inside their range, no duplicate items",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "hidden lists: all distinct, none equal to a released (train) list",
+    "ok": true,
+    "detail": "420 lists"
   },
   {
     "check": "invalid submission -> worst values; stale perfect file replaced",

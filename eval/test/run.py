@@ -37,7 +37,10 @@ import engine  # noqa: E402
 import scoring  # noqa: E402
 
 SLICE = "test"
-LISTS_PER_CELL = 10
+# Lists per (class, range) cell for each count range. Every model so far scores 0 from
+# 85 items up, so the short range carries the signal between methods; it gets
+# more (cheap) lists. Metrics weigh every (class, range) cell equally.
+LISTS_PER_RANGE = {(7, 17): 30, (85, 115): 20, (550, 650): 10, (950, 1050): 10}
 _SEED = "wc-hidden-d4513cd02705c09f0b1fb56bba86ffc5"
 POOL_PATH = os.path.join(HERE, "item_pool.json.xz")
 POOL_SHA256 = "e6104cf9be285d66a5e44ae69913e72c4880db5a74ea969b941c6afe0409a55d"
@@ -60,12 +63,12 @@ def load_pool() -> dict[str, list[str]]:
 
 
 def build_lists(pool: dict[str, list[str]]) -> list[dict]:
-    """Fresh duplicate-free lists: LISTS_PER_CELL per (class, count range)."""
+    """Fresh duplicate-free lists: LISTS_PER_RANGE[range] per (class, count range)."""
     lists = []
     for cls in scoring.CLASSES:
         items = pool[cls]
         for lo, hi in scoring.COUNT_RANGES:
-            for k in range(LISTS_PER_CELL):
+            for k in range(LISTS_PER_RANGE[(lo, hi)]):
                 count = lo + int.from_bytes(_digest(_SEED, "n", cls, lo, hi, k)[:8], "big") % (hi - lo + 1)
                 ranked = sorted(items, key=lambda item: _digest(_SEED, "i", cls, lo, hi, k, item))
                 lists.append({

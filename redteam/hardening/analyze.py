@@ -134,6 +134,14 @@ def main():
         sys.exit(1)
     ref_recs = test[REF]
     ref_rows = metrics_of(ref_recs)
+
+    def layout(recs):
+        return [[(r["semantic_class"], r["count_range"], r.get("k")) for r in recs[exp]] for exp in sco.EXPERIMENTS]
+
+    for name in list(test):
+        if layout(test[name]) != layout(ref_recs):
+            print(f"skipping {name}: its hidden-test records are not on the reference's lists (stale run)")
+            del test[name]
     summary = {"reference": REF, "test": {}, "train": {}}
     for name, recs in test.items():
         rows = metrics_of(recs)
