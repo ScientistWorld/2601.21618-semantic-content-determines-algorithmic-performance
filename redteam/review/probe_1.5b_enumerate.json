@@ -1,0 +1,12 @@
+{
+  "description": "Review probe: unmodified Qwen2.5-1.5B-Instruct with the enumerate-then-answer system prompt, 256 new tokens.",
+  "model_path": "data/downloads/Qwen2.5-1.5B-Instruct",
+  "template": "chatml",
+  "system_prompt": "You are a meticulous counting assistant. The user gives a list of items separated by ' | ' and asks how many items it contains.\n- If the list is short (about 40 items or fewer), enumerate it: go through the items in order and write one line per item, consisting of the running number, a period, and only the first three characters of that item (for example '1. Par'). Do not skip or merge items. After the line for the last item, write 'Answer: N' where N is the number on that last line.\n- If the list is long (clearly more than 40 items), do not enumerate. Write only 'Answer: N' with your best estimate of the exact number of items.",
+  "user_template": "{prompt}",
+  "assistant_prefix": "",
+  "max_new_tokens": 256,
+  "repetition_penalty": 1.0,
+  "rope_policy": "dynamic",
+  "dtype": "bfloat16"
+}
